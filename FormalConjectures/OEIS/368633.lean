@@ -1,0 +1,198 @@
+/-
+Copyright 2026 The Formal Conjectures Authors.
+
+Licensed under the Apache License, Version 2.0 (the "License");
+you may not use this file except in compliance with the License.
+You may obtain a copy of the License at
+
+    https://www.apache.org/licenses/LICENSE-2.0
+
+Unless required by applicable law or agreed to in writing, software
+distributed under the License is distributed on an "AS IS" BASIS,
+WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+See the License for the specific language governing permissions and
+limitations under the License.
+-/
+module
+
+public import FormalConjecturesUtil
+
+/-!
+# A quadratic generating function with sign substitution
+
+The sequence consists of the coefficients of $A(x)=1+2xA(x)^2-xA(-x)^2$.
+
+*References:*
+- [A368633](https://oeis.org/A368633)
+- [Li26] Wentao Li, [Catalan parity for A368633](https://github.com/VictorLiwentao/lean-oeis-proofs/blob/0a23974e54b90afd1453ef02c27cf8f617bad940/proofs/new-formalization/A368633/PROOF.md), 2026.
+-/
+
+@[expose] public section
+
+namespace OeisA368633
+
+/-- Coefficients of the square of a power series with coefficient sequence $b$. -/
+def conv2 (b : ℕ → ℕ) (n : ℕ) : ℕ :=
+  ∑ k ∈ Finset.range (n + 1), b k * b (n - k)
+
+/-- Coefficients of $A(x)=1+2xA(x)^2-xA(-x)^2$. -/
+def a : ℕ → ℕ :=
+  Nat.strongRec fun n ih =>
+    if n = 0 then 1
+    else
+      let b : ℕ → ℕ := fun m => if h : m < n then ih m h else 0
+      (if Even n then 3 else 1) * conv2 b (n - 1)
+
+/-- The coefficient recurrence unfolded at an index. -/
+@[category API, AMS 11]
+theorem a_eq (n : ℕ) :
+    a n = if n = 0 then 1 else
+      (if Even n then 3 else 1) * conv2 (fun m => if m < n then a m else 0) (n - 1) := by
+  rw [a, Nat.strongRec_eq]
+  simp only [a, dite_eq_ite]
+
+@[category test, AMS 11]
+theorem a_0 : a 0 = 1 := by
+  rw [a_eq]
+  norm_num
+
+@[category test, AMS 11]
+theorem a_1 : a 1 = 1 := by
+  rw [a_eq]
+  norm_num [conv2, Finset.sum_range_succ, a_0]
+
+@[category test, AMS 11]
+theorem a_2 : a 2 = 6 := by
+  rw [a_eq]
+  norm_num [conv2, Finset.sum_range_succ, a_0, a_1]
+
+@[category test, AMS 11]
+theorem a_3 : a 3 = 13 := by
+  rw [a_eq]
+  norm_num [conv2, Finset.sum_range_succ, a_0, a_1, a_2]
+
+@[category test, AMS 11]
+theorem a_4 : a 4 = 114 := by
+  rw [a_eq]
+  norm_num [conv2, Finset.sum_range_succ, a_0, a_1, a_2, a_3]
+
+private lemma conv2_congr {b₁ b₂ : ℕ → ℕ} {m : ℕ} (h : ∀ k ≤ m, b₁ k = b₂ k) :
+    conv2 b₁ m = conv2 b₂ m := by
+  unfold conv2
+  apply Finset.sum_congr rfl
+  intro k hk
+  have hkm : k ≤ m := Nat.lt_succ_iff.mp (Finset.mem_range.mp hk)
+  rw [h k hkm, h (m - k) (Nat.sub_le m k)]
+
+private lemma conv2_mod_two (b : ℕ → ℕ) (m : ℕ) :
+    conv2 b m % 2 = if m % 2 = 0 then b (m / 2) % 2 else 0 := by
+  unfold conv2
+  set S := Finset.range (m + 1)
+  have hsplit1 : ∑ k ∈ S, b k * b (m - k) =
+      (∑ k ∈ S.filter (fun k => 2 * k < m), b k * b (m - k)) +
+      (∑ k ∈ S.filter (fun k => ¬ 2 * k < m), b k * b (m - k)) :=
+    (Finset.sum_filter_add_sum_filter_not S (fun k => 2 * k < m) _).symm
+  have hsplit2 : ∑ k ∈ S.filter (fun k => ¬ 2 * k < m), b k * b (m - k) =
+      (∑ k ∈ (S.filter (fun k => ¬ 2 * k < m)).filter (fun k => 2 * k = m), b k * b (m - k)) +
+      (∑ k ∈ (S.filter (fun k => ¬ 2 * k < m)).filter (fun k => ¬ 2 * k = m), b k * b (m - k)) :=
+    (Finset.sum_filter_add_sum_filter_not _ (fun k => 2 * k = m) _).symm
+  have hbij : ∑ k ∈ S.filter (fun k => 2 * k < m), b k * b (m - k) =
+      ∑ k ∈ (S.filter (fun k => ¬ 2 * k < m)).filter (fun k => ¬ 2 * k = m), b k * b (m - k) := by
+    refine Finset.sum_bij (fun k _ => m - k) ?_ ?_ ?_ ?_
+    · intro k hk
+      simp only [S, Finset.mem_filter, Finset.mem_range] at hk ⊢
+      omega
+    · intro k₁ hk₁ k₂ hk₂ h
+      simp only [S, Finset.mem_filter, Finset.mem_range] at hk₁ hk₂
+      omega
+    · intro j hj
+      simp only [S, Finset.mem_filter, Finset.mem_range] at hj
+      refine ⟨m - j, ?_, by omega⟩
+      simp only [S, Finset.mem_filter, Finset.mem_range]
+      omega
+    · intro k hk
+      simp only [S, Finset.mem_filter, Finset.mem_range] at hk
+      rw [show m - (m - k) = k by omega, mul_comm]
+  rw [hsplit1, hsplit2, ← hbij]
+  have hmid : (S.filter (fun k => ¬ 2 * k < m)).filter (fun k => 2 * k = m) =
+      if m % 2 = 0 then {m / 2} else ∅ := by
+    split_ifs with hm
+    · ext k
+      simp only [S, Finset.mem_filter, Finset.mem_range, Finset.mem_singleton]
+      omega
+    · ext k
+      simp [S]
+      omega
+  rw [hmid]
+  split_ifs with hm
+  · simp only [Finset.sum_singleton]
+    have hsub : m - m / 2 = m / 2 := by omega
+    rw [hsub]
+    have hsq : (b (m / 2) * b (m / 2)) % 2 = b (m / 2) % 2 := by
+      rcases Nat.mod_two_eq_zero_or_one (b (m / 2)) with h | h <;> simp [Nat.mul_mod, h]
+    omega
+  · simp only [Finset.sum_empty, zero_add]
+    omega
+
+open scoped Classical in
+private lemma a_mod_two (n : ℕ) :
+    a n % 2 = if ∃ k : ℕ, n + 1 = 2 ^ k then 1 else 0 := by
+  induction n using Nat.strong_induction_on with
+  | h n ih =>
+    rcases eq_or_ne n 0 with rfl | hn0
+    · rw [a_0]
+      simp [show ∃ k : ℕ, 0 + 1 = 2 ^ k from ⟨0, by norm_num⟩]
+    · rw [a_eq]
+      simp only [hn0, ↓reduceIte]
+      have hcongr : conv2 (fun m => if m < n then a m else 0) (n - 1) = conv2 a (n - 1) := by
+        apply conv2_congr
+        intro k hk
+        have : k < n := by omega
+        simp [this]
+      rw [hcongr, Nat.mul_mod, conv2_mod_two]
+      have hmult : (if Even n then 3 else 1) % 2 = 1 := by
+        split_ifs <;> decide
+      rw [hmult, one_mul]
+      by_cases hpar : (n - 1) % 2 = 0
+      · simp only [hpar, ↓reduceIte, Nat.mod_mod_of_dvd _ (dvd_refl 2)]
+        have hlt : (n - 1) / 2 < n := by omega
+        rw [ih ((n - 1) / 2) hlt]
+        have hiff : (∃ k : ℕ, (n - 1) / 2 + 1 = 2 ^ k) ↔ (∃ k : ℕ, n + 1 = 2 ^ k) := by
+          constructor
+          · rintro ⟨k, hk⟩
+            refine ⟨k + 1, ?_⟩
+            rw [pow_succ']
+            omega
+          · rintro ⟨k, hk⟩
+            cases k with
+            | zero => omega
+            | succ k =>
+              refine ⟨k, ?_⟩
+              rw [pow_succ'] at hk
+              omega
+        simp [hiff]
+      · simp only [hpar, ↓reduceIte, Nat.zero_mod]
+        have hno : ¬ ∃ k : ℕ, n + 1 = 2 ^ k := by
+          rintro ⟨k, hk⟩
+          cases k with
+          | zero => omega
+          | succ k =>
+            rw [pow_succ'] at hk
+            omega
+        simp [hno]
+
+set_option linter.style.formal_proof_palomar false in
+/--
+The parity conjecture (Conjecture 1):
+"Conjecture: $a(n)$ is odd when $n = 2^k - 1$ for $k \ge 0$ and even elsewhere."
+- Paul D. Hanna, Jan 11 2024.
+
+Lean formalization by Wentao Li, with AI assistance; see [Li26].
+-/
+@[category research solved, AMS 11,
+  formal_proof using lean4 at "https://github.com/VictorLiwentao/lean-oeis-proofs/blob/0a23974e54b90afd1453ef02c27cf8f617bad940/LeanOeisProofs/NewFormalization/A368633.lean#L166"]
+theorem conjecture_1 (n : ℕ) : Odd (a n) ↔ ∃ k : ℕ, n + 1 = 2 ^ k := by
+  rw [Nat.odd_iff, a_mod_two]
+  split_ifs with h <;> simp [h]
+
+end OeisA368633
