@@ -13,14 +13,12 @@ Every declaration compiles cleanly with `lake --wfail build`:
 
 ## Verified Results
 
-Submitted in `google-deepmind/formal-conjectures` PR #8598.
-
-| File | OEIS | Declaration | Result | Method | PR |
+| File | OEIS | Declaration | Result | Method | Status / PR |
 | --- | --- | --- | --- | --- | --- |
-| [`Proofs/OEIS_189286.lean`](Proofs/OEIS_189286.lean) | [A189286](https://oeis.org/A189286) | `OeisA189286.conjecture_3` (+ `conjecture_1`) | **Proved** | Exact 2-adic valuation of binomial sums ($a(n)/8$ odd iff $n = 2^k$) | PR #8598 |
-| [`Proofs/OEIS_212334.lean`](Proofs/OEIS_212334.lean) | [A212334](https://oeis.org/A212334) | `OeisA212334.conjecture_1` | **Proved** | Wolstenholme's theorem + Chu-Vandermonde ($a(p) \equiv 1 \pmod{p^5}$ for primes $p \ge 5$) | PR #8598 |
-| [`Proofs/OEIS_189409.lean`](Proofs/OEIS_189409.lean) | [A189409](https://oeis.org/A189409) | `OeisA189409.conjecture_1` | **Disproved** | Explicit counterexample $n = 9$: $29^2 \mid (p_9\#)^2 + 1 = 49770428644836901$ | PR #8598 |
-| [`Proofs/OEIS_86766.lean`](Proofs/OEIS_86766.lean) | [A086766](https://oeis.org/A086766) | `OeisA86766.conjecture2` | **Disproved** | Algebraic difference-of-squares factorization at $n = 104040$ | PR #8598 |
+| [`Proofs/OEIS_189286.lean`](Proofs/OEIS_189286.lean) | [A189286](https://oeis.org/A189286) | `OeisA189286.conjecture_3` (+ `conjecture_1`) | **Proved** | Exact 2-adic valuation of binomial sums ($a(n)/8$ odd iff $n = 2^k$) | Standalone |
+| [`Proofs/OEIS_212334.lean`](Proofs/OEIS_212334.lean) | [A212334](https://oeis.org/A212334) | `OeisA212334.conjecture_1` | **Proved** | Wolstenholme's theorem + Chu-Vandermonde ($a(p) \equiv 1 \pmod{p^5}$ for primes $p \ge 5$) | Standalone |
+| [`Proofs/OEIS_189409.lean`](Proofs/OEIS_189409.lean) | [A189409](https://oeis.org/A189409) | `OeisA189409.conjecture_1` | **Disproved** | Explicit counterexample $n = 9$: $29^2 \mid (p_9\#)^2 + 1 = 49770428644836901$ | google-deepmind/formal-conjectures#8598 |
+| [`Proofs/OEIS_86766.lean`](Proofs/OEIS_86766.lean) | [A086766](https://oeis.org/A086766) | `OeisA86766.conjecture2` | **Disproved** | Algebraic difference-of-squares factorization at $n = 104040$ | Standalone |
 
 ## How to Verify Locally
 
