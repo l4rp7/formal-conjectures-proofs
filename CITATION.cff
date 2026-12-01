@@ -1,7 +1,7 @@
 cff-version: 1.2.0
 message: "If you use or reference these Lean 4 proofs or open conjecture resolutions, please cite this archive."
 title: "Kernel-Verified Lean 4 Proofs and Open Conjecture Resolutions (Formal Conjectures & OEIS)"
-version: "1.0.0"
+version: "1.0.1"
 date-released: "2026-12-01"
 authors:
   - family-names: "Bendkule"
