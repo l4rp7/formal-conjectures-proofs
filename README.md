@@ -12,6 +12,8 @@
 
 <p align="center">
   <a href="lean-toolchain"><img src="https://img.shields.io/badge/Lean-4.33.1-0F172A?style=flat-square&logoColor=7DD3FC" alt="Lean 4.33.1" /></a>
+
+[![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.24713498.svg)](https://doi.org/10.5281/zenodo.24713498)
   <img src="https://img.shields.io/badge/Mathlib-Verified-1E293B?style=flat-square&color=D4AF37" alt="Mathlib" />
   <img src="https://img.shields.io/badge/0_sorry-Kernel_Checked-059669?style=flat-square" alt="0 sorry" />
   <img src="https://img.shields.io/badge/Standard_Axioms-propext%20%7C%20choice%20%7C%20quot-0284C7?style=flat-square" alt="Standard Axioms" />
