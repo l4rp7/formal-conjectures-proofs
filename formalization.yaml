@@ -1,0 +1,21 @@
+schema_version: "1.0"
+title: "Kernel-Verified Lean 4.33.1 Proofs and Open Conjecture Resolutions"
+authors:
+  - name: "Shlok Bendkule"
+    github: "l4rp7"
+toolchain: "leanprover/lean4:v4.33.1"
+verification:
+  warning_as_error: true
+  sorry_count: 0
+  admit_count: 0
+  native_decide_count: 0
+  axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+upstream_merged:
+  - repo: "google-deepmind/formal-conjectures"
+    pr: 8692
+    theorem: "maxwell_conjecture.variants.two_charges"
+    url: "https://github.com/google-deepmind/formal-conjectures/pull/8692"
+repository: "https://github.com/l4rp7/formal-conjectures-proofs"
