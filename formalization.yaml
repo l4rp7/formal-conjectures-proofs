@@ -3,6 +3,7 @@ title: "Kernel-Verified Lean 4.33.1 Proofs and Open Conjecture Resolutions"
 authors:
   - name: "Shlok Bendkule"
     github: "l4rp7"
+    orcid: "0009-0004-8376-4387"
 toolchain: "leanprover/lean4:v4.33.1"
 verification:
   warning_as_error: true
