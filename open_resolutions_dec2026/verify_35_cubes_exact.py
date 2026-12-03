@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """Exact symbolic Q(sqrt(2)) SAT verification of 35 unit cubes in a cube of side 3 + 2*sqrt(2)/3 < 4.
-Author: Shlok Bendkule (ORCID: 0009-0004-8376-4387), Dec 2, 2026.
+Author: Shlok (l4rp7) (ORCID: 0009-0004-8376-4387), Dec 2, 2026.
 """
 import sympy as sp
 

@@ -1,0 +1,258 @@
+%PDF-1.4
+%‚„œ”
+1 0 obj
+<<
+/Producer (pypdf)
+/Author (Shlok \050l4rp7\051)
+>>
+endobj
+2 0 obj
+<<
+/Type /Pages
+/Count 1
+/Kids [ 4 0 R ]
+>>
+endobj
+3 0 obj
+<<
+/Type /Catalog
+/Pages 2 0 R
+>>
+endobj
+4 0 obj
+<<
+/Contents 5 0 R
+/MediaBox [ 0 0 612 792 ]
+/Resources <<
+/Font 6 0 R
+/ProcSet [ /PDF /Text /ImageB /ImageC /ImageI ]
+>>
+/Rotate 0
+/Trans <<
+>>
+/Type /Page
+/Parent 2 0 R
+>>
+endobj
+5 0 obj
+<<
+/Length 5796
+>>
+stream
+1 0 0 1 0 0 cm  BT /F1 12 Tf 14.4 TL ET
+q
+1 0 0 1 63.6 694 cm
+q
+BT 1 0 0 1 0 23 Tm 19 TL /F2 15 Tf .105882 .231373 .435294 rg (Packing 35 Unit Cubes in a Cube of Side 3 + 2sqrt\(2\)/3 < 4: An Exact) Tj T* (Symbolic Construction in Q\(sqrt\(2\)\)) Tj T* ET
+Q
+Q
+q
+1 0 0 1 63.6 664 cm
+q
+.321569 .337255 .368627 rg
+BT 1 0 0 1 0 16.5 Tm /F3 9.5 Tf 13 TL (Shlok \(l4rp7\) \(ORCID: 0009-0004-8376-4387\) \267 December 2, 2026 \267 https://l4rp7.github.io/ \267) Tj T* (https://github.com/l4rp7/formal-conjectures-proofs) Tj T* ET
+Q
+Q
+q
+1 0 0 1 63.6 653.25 cm
+q
+.75 w
+1 J
+.4 .262745 .321569 RG
+n 0 0 m 484.8 0 l S
+Q
+Q
+q
+1 0 0 1 63.6 644.25 cm
+Q
+q
+1 0 0 1 63.6 574.25 cm
+q
+BT 1 0 0 1 0 60 Tm 14 TL /F2 10 Tf .078431 .082353 .090196 rg (Abstract.) Tj /F3 10 Tf ( We establish the strict nontrivial upper bound s\(35\) <) Tj (= 3 + 2*sqrt\(2\)/3 ) Tj /F4 10 Tf 14 TL (\273) Tj /F3 10 Tf 14 TL ( 3.942809041582 < 4 for packing 35) Tj T* (interior-disjoint unit cubes into a cube, improving the trivial cubic-lattice bound s\(35\) <) Tj (= 4 \(open on Erich Friedman's) Tj T* /F5 10 Tf (Cubes in Cubes) Tj /F3 10 Tf ( table since 1998\) by 1 - 2*sqrt\(2\)/3 ) Tj /F4 10 Tf 14 TL (\273) Tj /F3 10 Tf 14 TL ( 0.057191 \(1.4298%\). All 35 cubes have exact coordinates in) Tj T* (Q\(sqrt\(2\)\), use only 0\260 and 45\260 single-axis rotations, and are certified overlap-free in exact symbolic arithmetic via the) Tj T* (3D Separating Axis Theorem.) Tj T* ET
+Q
+Q
+q
+1 0 0 1 63.6 549.25 cm
+q
+.105882 .231373 .435294 rg
+BT 1 0 0 1 0 3.5 Tm /F2 11.5 Tf 15 TL (1. Slab Decomposition \(11 + 11 + 12 + 1 = 35 Unit Cubes\)) Tj T* ET
+Q
+Q
+q
+1 0 0 1 63.6 517.25 cm
+q
+.078431 .082353 .090196 rg
+BT 1 0 0 1 0 18 Tm /F3 10 Tf 14 TL -0.005517 Tw (Set h = sqrt\(2\)/2, s = 3 + 2*sqrt\(2\)/3, and W = s - 1 = 2 + 2*sqrt\(2\)/3. Partition [0, s]^3 by the horizontal planes z = 1 and) Tj T* 0 Tw (z = 2 into three interior-disjoint slabs:) Tj T* ET
+Q
+Q
+q
+1 0 0 1 63.6 469.25 cm
+q
+BT 1 0 0 1 0 32 Tm 14 TL /F2 10 Tf .078431 .082353 .090196 rg (Bottom & Middle Slabs \(z in [0, 1] and z in [1, 2]\):) Tj /F3 10 Tf ( Each slab holds 11 unit cubes extruded vertically from the same) Tj T* -0.021 Tw (exact 0\260/45\260 packing of 11 unit squares in [0, s]^2 \(6 axis-aligned squares A1..A6 and 5 squares T0..T4 rotated 45\260 about) Tj T* 0 Tw (the z-axis\), contributing 22 unit cubes.) Tj T* ET
+Q
+Q
+q
+1 0 0 1 63.6 351.25 cm
+q
+BT 1 0 0 1 0 102 Tm 14 TL /F2 10 Tf .078431 .082353 .090196 rg (Top Pinwheel Slab \(z in [2, s], height H = 1 + 2*sqrt\(2\)/3\):) Tj /F3 10 Tf ( Partition [0, s]^2 \\ [1, W]^2 into four congruent W x 1) Tj T* -0.0244 Tw (pinwheel arms around the central cavity [1, W]^2. In Arm 1 \([0, W] x [0, 1] x [2, s]\), place two axis-aligned cubes at x in) Tj T* 0 Tw ([0, 1] and x in [W-1, W] \(z in [2, 3]\), plus one cube rotated 45\260 about the y-axis with center \(W/2, 1/2, s - h\). On the first) Tj T* (axis-aligned cube, max\(x + z\) = 1 + 3 = 4; on the tilted cube, min\(x + z\) = W/2 + \(s - h\) - h = \(3s - 1\)/2 - sqrt\(2\) = 4,) Tj T* (giving exact tangent separation along x + z = 4. By reflection x -) Tj (> W - x, the plane \(W - x\) + z = 4 separates the tilted) Tj T* (cube from the second cube. Rotating Arm 1 by 0\260, 90\260, 180\260, 270\260 about \(s/2, s/2\) places 4 x 3 = 12 unit cubes; the) Tj T* -0.011333 Tw (central cavity [1, W]^2 x [2, s] has side W - 1 = 1 + 2*sqrt\(2\)/3 > 1 and holds 1 axis-aligned unit cube [1, 2] x [1, 2] x [2,) Tj T* 0 Tw (3]. Total: 11 + 11 + 12 + 1 = 35.) Tj T* ET
+Q
+Q
+q
+1 0 0 1 63.6 326.25 cm
+q
+.105882 .231373 .435294 rg
+BT 1 0 0 1 0 3.5 Tm /F2 11.5 Tf 15 TL (2. Exact Q\(sqrt\(2\)\) Coordinates of the 11-Square Base Layer) Tj T* ET
+Q
+Q
+q
+1 0 0 1 61.2 242.25 cm
+q
+.105882 .231373 .435294 rg
+n 0 80 489.6 -20 re f*
+1 1 1 rg
+BT /F2 8.2 Tf 12 TL ET
+BT 1 0 0 1 6 67.8 Tm (Cube) Tj T* ET
+BT 1 0 0 1 78 67.8 Tm (Rotation) Tj T* ET
+BT 1 0 0 1 157.2 67.8 Tm (Exact Center \(cx, cy\) in Q\(sqrt\(2\)\)^2) Tj T* ET
+0 0 0 rg
+BT /F6 8.2 Tf 12 TL ET
+BT 1 0 0 1 6 47.8 Tm (A1 .. A6) Tj T* ET
+BT 1 0 0 1 78 47.8 Tm (I_3 \(0 deg\)) Tj T* ET
+BT 1 0 0 1 157.2 47.8 Tm (\(1/2, 1/2\), \(1/2, s-1/2\), \(3/2, s-1/2\), \(s-1/2, s-1/2\), \(s-1/2, s-3/2\), \(s-1/2, 1/2\)) Tj T* ET
+BT 1 0 0 1 6 27.8 Tm (T0, T1) Tj T* ET
+BT 1 0 0 1 78 27.8 Tm (R_z\(45 deg\)) Tj T* ET
+BT 1 0 0 1 157.2 27.8 Tm (\(101/50, h\), \(101/50 - h, 2h\)) Tj T* ET
+BT 1 0 0 1 6 7.8 Tm (T2, T3, T4) Tj T* ET
+BT 1 0 0 1 78 7.8 Tm (R_z\(45 deg\)) Tj T* ET
+BT 1 0 0 1 157.2 7.8 Tm (\(h, s - 1 - h\), \(67/25, 37/25\), \(11/5, 243/100\)) Tj T* ET
+q
+1 J
+1 j
+.4 .262745 .321569 RG
+.4 w
+n 0 80 m 489.6 80 l S
+n 0 0 m 489.6 0 l S
+n 0 0 m 0 80 l S
+n 489.6 0 m 489.6 80 l S
+n 0 60 m 489.6 60 l S
+n 0 40 m 489.6 40 l S
+n 0 20 m 489.6 20 l S
+n 72 0 m 72 80 l S
+n 151.2 0 m 151.2 80 l S
+Q
+Q
+Q
+q
+1 0 0 1 63.6 234.25 cm
+Q
+q
+1 0 0 1 63.6 209.25 cm
+q
+.105882 .231373 .435294 rg
+BT 1 0 0 1 0 3.5 Tm /F2 11.5 Tf 15 TL (3. Independent Exact Symbolic Verification) Tj T* ET
+Q
+Q
+q
+1 0 0 1 63.6 149.25 cm
+q
+BT 1 0 0 1 0 46 Tm 14 TL /F3 10 Tf .078431 .082353 .090196 rg (The companion Python/SymPy script verify_35_cubes_exact.py checks in exact Q\(sqrt\(2\)\) arithmetic \(zero) Tj T* (floating-point tolerance\): \(i\) R_i^T R_i = I_3 for all 35 cubes; \(ii\) all 280 cube vertices satisfy 0 <) Tj (= v_x, v_y, v_z <) Tj (= 3 +) Tj T* -0.098095 Tw (2*sqrt\(2\)/3; and \(iii\) all C\(35, 2\) = 595 cube pairs admit an exact Separating Axis Theorem plane with symbolic gap >) Tj (= 0) Tj T* 0 Tw (\(0 overlaps, 118 exact tangent contacts\).) Tj T* ET
+Q
+Q
+q
+1 0 0 1 63.6 117.25 cm
+q
+.321569 .337255 .368627 rg
+BT 1 0 0 1 0 16.5 Tm /F3 9.5 Tf 13 TL (References: E. Friedman, Cubes in Cubes, https://erich-friedman.github.io/packing/cubincub/ \(1998-2026\); E. W. Weisstein,) Tj T* (Cube Packing, Wolfram MathWorld.) Tj T* ET
+Q
+Q
+ 
+
+endstream
+endobj
+6 0 obj
+<<
+/F1 7 0 R
+/F2 8 0 R
+/F3 9 0 R
+/F4 10 0 R
+/F5 11 0 R
+/F6 12 0 R
+>>
+endobj
+7 0 obj
+<<
+/BaseFont /Helvetica
+/Encoding /WinAnsiEncoding
+/Name /F1
+/Subtype /Type1
+/Type /Font
+>>
+endobj
+8 0 obj
+<<
+/BaseFont /Times-Bold
+/Encoding /WinAnsiEncoding
+/Name /F2
+/Subtype /Type1
+/Type /Font
+>>
+endobj
+9 0 obj
+<<
+/BaseFont /Times-Roman
+/Encoding /WinAnsiEncoding
+/Name /F3
+/Subtype /Type1
+/Type /Font
+>>
+endobj
+10 0 obj
+<<
+/BaseFont /Symbol
+/Name /F4
+/Subtype /Type1
+/Type /Font
+>>
+endobj
+11 0 obj
+<<
+/BaseFont /Times-Italic
+/Encoding /WinAnsiEncoding
+/Name /F5
+/Subtype /Type1
+/Type /Font
+>>
+endobj
+12 0 obj
+<<
+/BaseFont /Courier
+/Encoding /WinAnsiEncoding
+/Name /F6
+/Subtype /Type1
+/Type /Font
+>>
+endobj
+xref
+0 13
+0000000000 65535 f 
+0000000015 00000 n 
+0000000084 00000 n 
+0000000143 00000 n 
+0000000192 00000 n 
+0000000381 00000 n 
+0000006229 00000 n 
+0000006313 00000 n 
+0000006420 00000 n 
+0000006528 00000 n 
+0000006637 00000 n 
+0000006715 00000 n 
+0000006826 00000 n 
+trailer
+<<
+/Size 13
+/Root 3 0 R
+/Info 1 0 R
+>>
+startxref
+6932
+%%EOF

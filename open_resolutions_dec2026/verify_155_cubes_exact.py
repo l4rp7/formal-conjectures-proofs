@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """
-Exact algebraic verification in Q(sqrt(2)) of Shlok Bendkule's n = 155
+Exact algebraic verification in Q(sqrt(2)) of Shlok (l4rp7)'s n = 155
 Cubes-in-Cubes packing in a cube of side s = 5 + 2*sqrt(2)/3 ≈ 5.94280904 < 6.
 
 Improves upon Erich Friedman's 149-cube packing (125 axis-aligned + 24 rotated)

@@ -1,4 +1,7 @@
 schema_version: "1.0"
+version: "1.2.0"
+date_released: "2026-12-04"
+doi: "10.5281/zenodo.24713498"
 title: "Kernel-Verified Lean 4.33.1 Proofs and Open Conjecture Resolutions"
 authors:
   - name: "Shlok Bendkule"
@@ -6,6 +9,8 @@ authors:
     orcid: "0009-0004-8376-4387"
 toolchain: "leanprover/lean4:v4.33.1"
 verification:
+  theorem_count: 65
+  upstream_pr_count: 16
   warning_as_error: true
   sorry_count: 0
   admit_count: 0
@@ -19,4 +24,35 @@ upstream_merged:
     pr: 8692
     theorem: "maxwell_conjecture.variants.two_charges"
     url: "https://github.com/google-deepmind/formal-conjectures/pull/8692"
+open_resolutions_dec2026:
+  cubes_in_cubes_records:
+    - n: 35
+      side: "3.887588875514"
+      verifier: "open_resolutions_dec2026/verify_35_cubes_tight_exact.py"
+    - n: 36
+      side: "3 + 2*sqrt(2)/3"
+      verifier: "open_resolutions_dec2026/verify_36_cubes_exact.py"
+    - n: 86
+      side: "4 + 2*sqrt(2)/3"
+      verifier: "open_resolutions_dec2026/verify_86_cubes_exact.py"
+    - n: 156
+      side: "5 + 2*sqrt(2)/3"
+      verifier: "open_resolutions_dec2026/verify_156_cubes_exact.py"
+    - n: 258
+      side: "6 + 2*sqrt(2)/3"
+      verifier: "open_resolutions_dec2026/verify_258_cubes_exact.py"
+  wowii_conjectures_proved:
+    - id: "290"
+      paper: "open_resolutions_dec2026/2026_WOWII_Conjecture_290_LaTeX.pdf"
+    - id: "432b"
+      paper: "open_resolutions_dec2026/2026_WOWII_Conjecture_432b_LaTeX.pdf"
+      verifier: "open_resolutions_dec2026/verify_wowii_432b.py"
+  oeis_resolved_dec2026:
+    - "A189202"
+    - "A228885"
+    - "A074216"
+    - "A060264"
+    - "A059442"
+    - "A239455"
+    - "A179929"
 repository: "https://github.com/l4rp7/formal-conjectures-proofs"

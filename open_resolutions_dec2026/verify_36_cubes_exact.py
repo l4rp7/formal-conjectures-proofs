@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """
-Exact algebraic verification in Q(sqrt(2)) of Shlok Bendkule's n = 36
+Exact algebraic verification in Q(sqrt(2)) of Shlok (l4rp7)'s n = 36
 Cubes-in-Cubes packing in a cube of side s = 3 + 2*sqrt(2)/3 ≈ 3.942809041582 < 4.
 
 Decomposition (36 unit cubes total):

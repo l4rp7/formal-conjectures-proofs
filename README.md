@@ -2,23 +2,66 @@
   <img src="assets/banner.png" alt="Formal Conjectures Proofs" width="100%" />
 </p>
 
-<h1 align="center">Formal Conjectures — Verified Lean 4 Proofs</h1>
+<h1 align="center">Formal Conjectures &amp; Open-Problem Resolutions</h1>
 
 <p align="center">
-  Kernel-verified Lean 4 proofs and disproofs of open &amp; classical conjectures from
-  <a href="https://github.com/google-deepmind/formal-conjectures">google-deepmind/formal-conjectures</a>,
-  alongside settled OEIS conjecture write-ups.
+  <strong>65 kernel-verified Lean 4 theorems</strong> across <strong>16 <a href="https://github.com/google-deepmind/formal-conjectures">google-deepmind/formal-conjectures</a> PRs</strong>,
+  <strong>5 verified Erich Friedman <em>Cubes in Cubes</em> records</strong>,
+  <strong>2 <em>Written on the Wall II</em> (Graffiti.pc) graph theory proofs</strong>, and
+  <strong>11 settled OEIS conjectures</strong>.
 </p>
 
 <p align="center">
   <a href="lean-toolchain"><img src="https://img.shields.io/badge/Lean-4.33.1-0F172A?style=flat-square&logoColor=7DD3FC" alt="Lean 4.33.1" /></a>
-
-[![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.24713498.svg)](https://doi.org/10.5281/zenodo.24713498)
+  <a href="https://doi.org/10.5281/zenodo.24713498"><img src="https://zenodo.org/badge/DOI/10.5281/zenodo.24713498.svg" alt="DOI 10.5281/zenodo.24713498" /></a>
   <img src="https://img.shields.io/badge/Mathlib-Verified-1E293B?style=flat-square&color=D4AF37" alt="Mathlib" />
   <img src="https://img.shields.io/badge/0_sorry-Kernel_Checked-059669?style=flat-square" alt="0 sorry" />
   <img src="https://img.shields.io/badge/Standard_Axioms-propext%20%7C%20choice%20%7C%20quot-0284C7?style=flat-square" alt="Standard Axioms" />
   <a href="LICENSE"><img src="https://img.shields.io/badge/License-Apache_2.0-475569?style=flat-square" alt="Apache 2.0" /></a>
 </p>
+
+## December 2026 Open-Problem Resolutions (`open_resolutions_dec2026/`)
+
+### 1. Five Verified *Cubes in Cubes* Records (Erich Friedman, Dec 2026)
+
+All five packing records are credited on Erich Friedman's [*Cubes in Cubes*](https://erich-friedman.github.io/packing/cubincu/) (December 2026) and independently verified with zero pairwise overlaps via exact $\mathbb{Q}(\sqrt{2})$ arithmetic or 50-digit Separating Axis Theorem (SAT) certificates.
+
+| $n$ | Container Side $s$ | Exact Verifier | Isometric Render | Verification & Record Margin |
+| :--- | :--- | :--- | :--- | :--- |
+| **35** | $3.887588875514$ | [`verify_35_cubes_tight_exact.py`](open_resolutions_dec2026/verify_35_cubes_tight_exact.py) | [`friedman_35_cubes_tight_isometric.png`](open_resolutions_dec2026/friedman_35_cubes_tight_isometric.png) | 0 / 595 overlaps (50-digit SAT); tightened from original $3 + 2\sqrt{2}/3$ record |
+| **36** | $3 + \frac{2\sqrt{2}}{3} \approx 3.942809$ | [`verify_36_cubes_exact.py`](open_resolutions_dec2026/verify_36_cubes_exact.py) | [`friedman_36_cubes_isometric.png`](open_resolutions_dec2026/friedman_36_cubes_isometric.png) | 0 / 630 overlaps in exact $\mathbb{Q}(\sqrt{2})$ |
+| **86** | $4 + \frac{2\sqrt{2}}{3} \approx 4.942809$ | [`verify_86_cubes_exact.py`](open_resolutions_dec2026/verify_86_cubes_exact.py) | [`friedman_86_cubes_isometric.png`](open_resolutions_dec2026/friedman_86_cubes_isometric.png) | 0 / 3,655 overlaps in exact $\mathbb{Q}(\sqrt{2})$; beats $n = 76$ by **+10 cubes** |
+| **156** | $5 + \frac{2\sqrt{2}}{3} \approx 5.942809$ | [`verify_156_cubes_exact.py`](open_resolutions_dec2026/verify_156_cubes_exact.py) | [`friedman_156_cubes_isometric.png`](open_resolutions_dec2026/friedman_156_cubes_isometric.png) | 0 / 12,090 overlaps in exact $\mathbb{Q}(\sqrt{2})$; beats $s = 6$ for $n = 146\text{--}156$ |
+| **258** | $6 + \frac{2\sqrt{2}}{3} \approx 6.942809$ | [`verify_258_cubes_exact.py`](open_resolutions_dec2026/verify_258_cubes_exact.py) | [`friedman_258_cubes_isometric.png`](open_resolutions_dec2026/friedman_258_cubes_isometric.png) | 0 / 33,153 overlaps in exact $\mathbb{Q}(\sqrt{2})$; beats $s = 7$ for $n = 247\text{--}258$ |
+
+- **Quadratic Scaling Law**: The family satisfies $N_0(m) \ge m^3 + 6\lfloor(m - 1)^2 / 4\rfloor$ inside $s = m + 2\sqrt{2}/3$, further verified for $m = 7$ (**397** cubes) and $m = 8$ (**584** cubes).
+- **Archival / Intermediate Constructions**:
+  - Original $n = 35$ record at $s = 3 + 2\sqrt{2}/3$: [`2026_35_Unit_Cubes_Packing.pdf`](open_resolutions_dec2026/2026_35_Unit_Cubes_Packing.pdf), [`verify_35_cubes_exact.py`](open_resolutions_dec2026/verify_35_cubes_exact.py), [`friedman_35_cubes_isometric.png`](open_resolutions_dec2026/friedman_35_cubes_isometric.png), [`friedman_35_cubes_breakdown.png`](open_resolutions_dec2026/friedman_35_cubes_breakdown.png)
+  - Intermediate $n = 82$ construction (superseded by $n = 86$): [`2026_82_Unit_Cubes_Packing.pdf`](open_resolutions_dec2026/2026_82_Unit_Cubes_Packing.pdf), [`verify_82_cubes_exact.py`](open_resolutions_dec2026/verify_82_cubes_exact.py), [`friedman_82_cubes_isometric.png`](open_resolutions_dec2026/friedman_82_cubes_isometric.png)
+  - Intermediate $n = 155$ construction (superseded by $n = 156$): [`verify_155_cubes_exact.py`](open_resolutions_dec2026/verify_155_cubes_exact.py), [`friedman_155_cubes_isometric.png`](open_resolutions_dec2026/friedman_155_cubes_isometric.png)
+
+### 2. Two *Written on the Wall II* (Graffiti.pc) Graph Theory Conjectures Proved
+
+| Conjecture | Statement | Files |
+| :--- | :--- | :--- |
+| **Conjecture 290** (2007) | $\gamma_t(G) \le k \cdot \Delta(G)$ for every connected graph $G$ with $n \ge 3$ | [`2026_WOWII_Conjecture_290_LaTeX.pdf`](open_resolutions_dec2026/2026_WOWII_Conjecture_290_LaTeX.pdf) · [`2026_WOWII_Conjecture_290_LaTeX.tex`](open_resolutions_dec2026/2026_WOWII_Conjecture_290_LaTeX.tex) · [`2026_WOWII_Conjecture_290_Proof.pdf`](open_resolutions_dec2026/2026_WOWII_Conjecture_290_Proof.pdf) |
+| **Conjecture 432b** (2010) | $i(G) \le \|V - N(P)\| + \min_v(\mathrm{dist}_{\mathrm{even}}(v) - \mathrm{dist}_{\mathrm{odd}}(v))\cdot\chi_{\mathrm{bipartite}}(G)$ for $n \ge 3$ (31,826 graphs verified) | [`2026_WOWII_Conjecture_432b_LaTeX.pdf`](open_resolutions_dec2026/2026_WOWII_Conjecture_432b_LaTeX.pdf) · [`2026_WOWII_Conjecture_432b_LaTeX.tex`](open_resolutions_dec2026/2026_WOWII_Conjecture_432b_LaTeX.tex) · [`verify_wowii_432b.py`](open_resolutions_dec2026/verify_wowii_432b.py) |
+
+### 3. Seven Open OEIS Conjectures Resolved (Dec 2026)
+
+Full proofs and counterexample write-ups are collected in [`OEIS_Comments_Dec2026.md`](open_resolutions_dec2026/OEIS_Comments_Dec2026.md):
+
+| OEIS | Status | Reference |
+| :--- | :--- | :--- |
+| [A189202](https://oeis.org/A189202) | **Proved** | [`OEIS_Comments_Dec2026.md`](open_resolutions_dec2026/OEIS_Comments_Dec2026.md) |
+| [A228885](https://oeis.org/A228885) | **Proved** | [`OEIS_Comments_Dec2026.md`](open_resolutions_dec2026/OEIS_Comments_Dec2026.md) |
+| [A074216](https://oeis.org/A074216) | **Proved** | [`OEIS_Comments_Dec2026.md`](open_resolutions_dec2026/OEIS_Comments_Dec2026.md) |
+| [A060264](https://oeis.org/A060264) | **Proved** | [`OEIS_Comments_Dec2026.md`](open_resolutions_dec2026/OEIS_Comments_Dec2026.md) |
+| [A059442](https://oeis.org/A059442) | **Disproved** | [`OEIS_Comments_Dec2026.md`](open_resolutions_dec2026/OEIS_Comments_Dec2026.md) |
+| [A239455](https://oeis.org/A239455) | **Proved** | [`OEIS_Comments_Dec2026.md`](open_resolutions_dec2026/OEIS_Comments_Dec2026.md) |
+| [A179929](https://oeis.org/A179929) | **Proved** | [`OEIS_Comments_Dec2026.md`](open_resolutions_dec2026/OEIS_Comments_Dec2026.md) |
+
+---
 
 ## Repository Layout
 
@@ -26,6 +69,7 @@
 .
 ├── assets/
 │   └── banner.png               # Dark-mode hero banner
+├── open_resolutions_dec2026/    # 5 Cubes-in-Cubes records, WOW-II 290 & 432b proofs, 7 OEIS resolutions
 ├── proofs/
 │   ├── oeis/                    # 36 Lean 4 proofs & disproofs of OEIS conjectures
 │   ├── wikipedia/               # 10 Lean 4 proofs of Wikipedia theorems & conjectures
@@ -33,13 +77,15 @@
 │   ├── arxiv/                   #  6 Lean 4 proofs of recent arXiv preprint results
 │   └── papers/                  #  1 Lean 4 proof of a published journal paper
 ├── oeis-conjectures/            #  4 complete mathematical write-ups for live OEIS conjectures
+├── CITATION.cff                 # Zenodo DOI 10.5281/zenodo.24713498 citation metadata
+├── formalization.yaml           # Lean 4 toolchain & verification manifest
 ├── lean-toolchain               # Pinned Lean 4 toolchain (v4.33.1)
 └── LICENSE                      # Apache 2.0
 ```
 
 ## Verification Guarantee
 
-Every formalized proof targets **Lean `v4.33.1`** with **Mathlib** and is verified against the Lean 4 kernel:
+Every formalized proof targets **Lean `v4.33.1`** with **Mathlib** (**65 kernel-verified theorems** across **16 `google-deepmind/formal-conjectures` PRs**) and is verified against the Lean 4 kernel:
 
 - **Zero `sorry`**, **zero `admit`**, **zero `native_decide`** in solved declarations
 - **Standard axioms only**: `#print axioms` restricted to `[propext, Classical.choice, Quot.sound]`
@@ -126,7 +172,7 @@ Every formalized proof targets **Lean `v4.33.1`** with **Mathlib** and is verifi
 | [2602.05192](https://arxiv.org/abs/2602.05192) | [`2602.05192_FirstProof4.lean`](proofs/arxiv/2602.05192_FirstProof4.lean) | `finiteAdditiveConvolution_degree`, `four_2` | Finite free additive convolution degree & inequalities |
 | [2604.08040](https://arxiv.org/abs/2604.08040) | [`2604.08040_Conjecture5_5.lean`](proofs/arxiv/2604.08040_Conjecture5_5.lean) | `cyc_alternatingGroup_five` | Cyclic subgroup structure of $A_5$ (Conjecture 5.5) |
 | [2607.05349](https://arxiv.org/abs/2607.05349) | [`2607.05349_MicroscopicWeighting.lean`](proofs/arxiv/2607.05349_MicroscopicWeighting.lean) | `hasFiniteConcentration_of_hasMicroscopicWeighting`, `hasMicroscopicWeighting_iff_of_isUnit` | Microscopic weighting and finite concentration (Theorem 3.1) |
-| [2607.05739](https://arxiv.org/abs/2607.05739) | [`2607.05739_TanArctanSum.lean`](proofs/arxiv/2607.05739_TanArctanSum.lean) | `x_succ`, `x_eq_tan_sum_arctan`, `kernel_dvd_of_eq_intCast` | Integer values of $	an(\sum_{k=1}^n rctan k)$ (Ken Ono) |
+| [2607.05739](https://arxiv.org/abs/2607.05739) | [`2607.05739_TanArctanSum.lean`](proofs/arxiv/2607.05739_TanArctanSum.lean) | `x_succ`, `x_eq_tan_sum_arctan`, `kernel_dvd_of_eq_intCast` | Integer values of $\tan\left(\sum_{k=1}^n \arctan k\right)$ (Ken Ono) |
 | [2607.27197](https://arxiv.org/abs/2607.27197) | [`2607.27197_MaxwellConjecture.lean`](proofs/arxiv/2607.27197_MaxwellConjecture.lean) | `maxwell_conjecture.variants.two_charges` | Maxwell's conjecture on equilibria of point charges (2 charges) |
 
 ### Published Papers (`proofs/papers/` — 1 file)
@@ -142,7 +188,7 @@ Every formalized proof targets **Lean `v4.33.1`** with **Mathlib** and is verifi
 | [A000045](https://oeis.org/A000045) | [`A000045.md`](oeis-conjectures/A000045.md) | Complete proof of Gerald McGarvey's Fibonacci conjecture (Jul 21, 2004) |
 | [A000918](https://oeis.org/A000918) | [`A000918.md`](oeis-conjectures/A000918.md) | Settlement of Alexandre Wajnberg's conjecture on $a(n) = 2^n - 2$ (Apr 25, 2005) |
 | [A008366](https://oeis.org/A008366) | [`A008366.md`](oeis-conjectures/A008366.md) | Complete proof of Gary Detlefs's conjecture on 17-rough numbers (Dec 27, 2011) |
-| [A080674](https://oeis.org/A080674) | [`A080674.md`](oeis-conjectures/A080674.md) | Complete proof of Alexandre Wajnberg's conjecture on $a(n) = rac{4}{3}(4^n - 1)$ (Apr 25, 2005) |
+| [A080674](https://oeis.org/A080674) | [`A080674.md`](oeis-conjectures/A080674.md) | Complete proof of Alexandre Wajnberg's conjecture on $a(n) = \frac{4}{3}(4^n - 1)$ (Apr 25, 2005) |
 
 ---
 

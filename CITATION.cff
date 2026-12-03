@@ -1,9 +1,9 @@
 cff-version: 1.2.0
 message: "If you use or reference these Lean 4 proofs or open conjecture resolutions, please cite this archive."
-title: "Kernel-Verified Lean 4 Proofs and Open Conjecture Resolutions (Formal Conjectures & OEIS)"
-version: "1.0.1"
+title: "Kernel-Verified Lean 4 Proofs and Open Conjecture Resolutions (Formal Conjectures, Cubes in Cubes, WOW-II & OEIS)"
+version: "1.2.0"
 doi: "10.5281/zenodo.24713498"
-date-released: "2026-12-01"
+date-released: "2026-12-04"
 authors:
   - family-names: "Bendkule"
     given-names: "Shlok"
@@ -19,3 +19,7 @@ keywords:
   - "OEIS"
   - "Erdos problems"
   - "number theory"
+  - "cube packing"
+  - "Cubes in Cubes"
+  - "Written on the Wall II"
+  - "graph theory"

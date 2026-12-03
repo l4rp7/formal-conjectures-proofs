@@ -1,9 +1,9 @@
 #!/usr/bin/env python3
 """
-Exact algebraic verification in Q(sqrt(2)) of Shlok Bendkule's n = 86
+Exact algebraic verification in Q(sqrt(2)) of Shlok (l4rp7)'s n = 86
 Cubes-in-Cubes packing in a cube of side s = 4 + 2*sqrt(2)/3 ≈ 4.94280904 < 5.
 
-Improves upon Shlok Bendkule's previous 82-cube packing (64 axis-aligned + 18 rotated)
+Improves upon Shlok (l4rp7)'s previous 82-cube packing (64 axis-aligned + 18 rotated)
 in the exact same side length s = 4 + 2*sqrt(2)/3 by +4 cubes (vacating 2 axis-aligned
 cells to pack +6 additional 45-degree rotated cubes), using the exact same C_3 x Z_2
 axis-vacation mechanism that achieved 155 cubes in s = 5 + 2*sqrt(2)/3.

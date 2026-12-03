@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """
 High-precision (50-digit mpmath) Separating Axis Theorem (SAT) verification of
-Shlok Bendkule's n = 35 tight Cubes-in-Cubes packing in a cube of side
+Shlok (l4rp7)'s n = 35 tight Cubes-in-Cubes packing in a cube of side
 s = 3.887588875514 (< 3 + 2*sqrt(2)/3 ≈ 3.942809041582 < 4).
 
 Verifies with 50-digit arbitrary-precision decimal arithmetic (mpmath, dps = 50):
