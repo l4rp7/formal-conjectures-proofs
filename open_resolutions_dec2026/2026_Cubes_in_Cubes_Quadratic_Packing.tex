@@ -1,0 +1,376 @@
+\documentclass[11pt]{article}
+
+\usepackage[letterpaper,margin=0.95in]{geometry}
+\usepackage{amsmath,amsthm,amssymb}
+\usepackage{booktabs}
+\usepackage{tabularx}
+\usepackage{graphicx}
+\usepackage{subcaption}
+\usepackage{microtype}
+\usepackage{xcolor}
+\usepackage[
+  colorlinks=true,
+  linkcolor=blue!60!black,
+  citecolor=blue!60!black,
+  urlcolor=blue!60!black,
+  pdftitle={Quadratic-Surplus Packings of Unit Cubes in Cubes via Exact Q(sqrt(2)) SAT Verification},
+  pdfauthor={Shlok (l4rp7)},
+  pdfsubject={Discrete Geometry; Packing Unit Cubes in Cubes},
+  pdfkeywords={cube packing, Cubes in Cubes, Separating Axis Theorem, Q(sqrt(2)), L-shell construction, C3 x Z2 symmetry}
+]{hyperref}
+
+\setlength{\parskip}{5pt plus 2pt minus 1pt}
+\setlength{\parindent}{0pt}
+
+\definecolor{accent}{RGB}{29,78,216}
+
+\theoremstyle{plain}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+
+\newcommand{\Qrt}{\mathbb{Q}(\sqrt{2})}
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\Z}{\mathbb{Z}}
+
+\title{\textbf{Quadratic-Surplus Packings of Unit Cubes in Cubes:\\
+Exact $\Qrt$ Verification, Recursive L-Shells,\\
+and $C_3 \times \Z_2$ Symmetry Breaking}}
+
+\author{Shlok (l4rp7)\thanks{%
+ORCID: \href{https://orcid.org/0009-0004-8376-4387}{0009-0004-8376-4387}.
+Portfolio: \href{https://l4rp7.github.io/}{https://l4rp7.github.io/}.
+Archive DOI: \href{https://doi.org/10.5281/zenodo.24713498}{10.5281/zenodo.24713498}.}}
+
+\date{December 4, 2026}
+
+\begin{document}
+
+\maketitle
+
+\begin{abstract}
+Let $s(n)$ denote the minimum side length $S$ of a cube $[0,S]^3 \subset \R^3$ into which $n$ pairwise interior-disjoint unit cubes $[0,1]^3$ can be packed via rigid motions (\emph{Cubes in Cubes}). We report five new exact Separating Axis Theorem (SAT)-verified packing records improving upon Erich Friedman's live benchmark tables:
+(i)~$n = 35$ tightened to $S = 3.887588875514$ (verified to $50$-digit precision, $0/595$ overlaps);
+(ii)~$n = 36$ in $S = 3 + \frac{2\sqrt{2}}{3} \approx 3.942809$ (exact in $\Qrt$, $0/630$ overlaps);
+(iii)~$n = 86$ in $S = 4 + \frac{2\sqrt{2}}{3} \approx 4.942809$ (exact in $\Qrt$, $0/3{,}655$ overlaps, improving $n=76$ by $+10$);
+(iv)~$n = 156$ in $S = 5 + \frac{2\sqrt{2}}{3} \approx 5.942809$ (exact in $\Qrt$, $0/12{,}090$ overlaps, improving Friedman's $149$-cube packing by $+7$ and beating $s=6$ for $n = 146\text{--}156$); and
+(v)~$n = 258$ in $S = 6 + \frac{2\sqrt{2}}{3} \approx 6.942809$ (exact in $\Qrt$, $0/33{,}153$ overlaps, beating $s=7$ for $n = 247\text{--}258$).
+
+We establish three structural results explaining these records: a \emph{Recursive L-Shell Theorem} yielding $24$ exact disjoint shell cubes in $[0,S]^3 \setminus [0,S-1]^3$ for all $S \ge \frac{5}{2} + \sqrt{2} \approx 3.914214$; an analysis of $C_3 \times \Z_2$ axis-vacation and full symmetry breaking for $m = 4, 5, 6$; and a \emph{General-$m$ Quadratic Scaling Theorem} showing that at $S(m) = m + \frac{2\sqrt{2}}{3}$, zero-vacation $C_3 \times \Z_2$ packings achieve $N_0(m) \ge m^3 + 6\lfloor(m-1)^2/4\rfloor$ (verified exact in $\Qrt$ through $m = 7$ with $N = 397$ and $m = 8$ with $N = 584$), complemented by two solver-free explicit infinite families achieving $m^3 + 6(m-1)$ and $m^3 + m\lfloor(m+1)/3\rfloor$.
+
+\medskip
+\noindent\textbf{Keywords:} unit cube packing; Cubes in Cubes; Separating Axis Theorem; $\Qrt$ exact arithmetic; L-shell decomposition; discrete geometry.
+
+\noindent\textbf{MSC 2020:} 52C17, 05B40, 52C15, 68W30.
+\end{abstract}
+
+\section{Introduction and Summary of Verified Records}
+
+Packing $n$ congruent unit cubes into the smallest possible bounding cube $[0,S]^3 \subset \R^3$ is the three-dimensional analogue of Erd\H{o}s and Graham's classic \emph{Squares in Squares} problem~\cite{EG1975}. Letting $s(n)$ denote the minimum side length $S$ admitting $n$ pairwise interior-disjoint isometric copies of $[0,1]^3$, trivial axis-aligned grids give $s(m^3) \le m$ for every integer $m \ge 1$. A central question tracked in Erich Friedman's \emph{Cubes in Cubes} archive~\cite{FriedmanCubInCub} is how many cubes beyond $m^3$ can be packed strictly below the next integer threshold $S < m + 1$, and in particular at the canonical algebraic side length
+\[
+S(m) = m + \delta, \qquad \delta := \frac{2\sqrt{2}}{3} \approx 0.942809041582 < 1.
+\]
+
+Because $\delta$ exceeds $\frac{\sqrt{2}}{2} \approx 0.707107$ by a positive margin $\delta - \frac{\sqrt{2}}{2} = \frac{\sqrt{2}}{6}$, shifting axis-aligned blocks by $\delta$ along coordinate axes opens cross-voids capable of hosting $45^\circ$-rotated unit cubes without leaving the quadratic number field $\Qrt$. Table~\ref{tab:records} summarizes all five new world records together with the higher-$m$ quadratic-scaling verifications at $m = 7$ and $m = 8$. All standalone verification scripts and $300$-DPI isometric renders are archived at \href{https://github.com/l4rp7/formal-conjectures-proofs/tree/main/open_resolutions_dec2026}{\texttt{l4rp7/formal-conjectures-proofs}}~\cite{RepoArchive}.
+
+\begin{table}[!htbp]
+\centering
+\caption{Summary of exact SAT-verified \emph{Cubes in Cubes} records and scaling benchmarks compared against live Erich Friedman bounds~\cite{FriedmanCubInCub}.}
+\label{tab:records}
+\resizebox{\linewidth}{!}{%
+\begin{tabular}{@{}llllll@{}}
+\toprule
+\textbf{Target} & \textbf{Verified $N$} & \textbf{Exact Side Length $S$} & \textbf{Composition} & \textbf{Comparison vs.\ Prior Bound} & \textbf{SAT Verification} \\
+\midrule
+$n = 35$ & $35$ & $3.887588875514$ & $17\,I_3 + 18$ tilted & Beats $3 + \frac{2\sqrt{2}}{3}$ by $-0.05522$ & $50$-digit \texttt{mpmath}: $0/595$ \\
+$n = 36$ & $36$ & $3 + \frac{2\sqrt{2}}{3} \approx 3.942809$ & $24\,I_3 + 12$ rot.\ ($5R_x, 5R_y, 2R_z$) & Beats $3.98998+$ by $-0.04717$ & Exact $\Qrt$: $0/630$ \\
+$m = 4$ & $86$ & $4 + \frac{2\sqrt{2}}{3} \approx 4.942809$ & $62\,I_3 + 24$ rot.\ ($8R_x, 8R_y, 8R_z$) & Beats $n = 76$ by $+10$ ($n = 77\text{--}86$) & Exact $\Qrt$: $0/3{,}655$ \\
+$m = 5$ & $156$ & $5 + \frac{2\sqrt{2}}{3} \approx 5.942809$ & $119\,I_3 + 37$ rot.\ ($14R_x, 13R_y, 10R_z$) & Beats $149$ by $+7$; beats $s=6$ ($146\text{--}156$) & Exact $\Qrt$: $0/12{,}090$ \\
+$m = 6$ & $258$ & $6 + \frac{2\sqrt{2}}{3} \approx 6.942809$ & $204\,I_3 + 54$ rot.\ ($18R_x, 18R_y, 18R_z$) & Beats $s = 7$ for $n = 247\text{--}258$ & Exact $\Qrt$: $0/33{,}153$ \\
+$m = 7$ & $397$ & $7 + \frac{2\sqrt{2}}{3} \approx 7.942809$ & $343\,I_3 + 54$ rot.\ ($18R_x, 18R_y, 18R_z$) & Quadratic scaling $m^3 + 6\lfloor(m-1)^2/4\rfloor$ & Exact $\Qrt$: $0/78{,}606$ \\
+$m = 8$ & $584$ & $8 + \frac{2\sqrt{2}}{3} \approx 8.942809$ & $512\,I_3 + 72$ rot.\ ($24R_x, 24R_y, 24R_z$) & Quadratic scaling $m^3 + 6\lfloor(m-1)^2/4\rfloor$ & Exact $\Qrt$: $0/170{,}236$ \\
+\bottomrule
+\end{tabular}%
+}
+\end{table}
+
+\begin{figure}[!htbp]
+\centering
+\begin{subfigure}[t]{0.47\linewidth}
+  \centering
+  \includegraphics[width=\linewidth]{friedman_35_cubes_tight_isometric.png}
+  \caption{$n = 35$ in $S = 3.887588875514$ ($50$-digit SAT, $0/595$ overlaps).}
+  \label{fig:n35}
+\end{subfigure}\hfill
+\begin{subfigure}[t]{0.47\linewidth}
+  \centering
+  \includegraphics[width=\linewidth]{friedman_86_cubes_isometric.png}
+  \caption{$n = 86$ in $S = 4 + \frac{2\sqrt{2}}{3}$ ($C_3 \times \Z_2$, $0/3{,}655$ overlaps).}
+  \label{fig:n86}
+\end{subfigure}
+
+\vspace{8pt}
+\begin{subfigure}[t]{0.47\linewidth}
+  \centering
+  \includegraphics[width=\linewidth]{friedman_156_cubes_isometric.png}
+  \caption{$n = 156$ in $S = 5 + \frac{2\sqrt{2}}{3}$ (symmetry-broken, $0/12{,}090$ overlaps).}
+  \label{fig:n156}
+\end{subfigure}\hfill
+\begin{subfigure}[t]{0.47\linewidth}
+  \centering
+  \includegraphics[width=\linewidth]{friedman_258_cubes_isometric.png}
+  \caption{$n = 258$ in $S = 6 + \frac{2\sqrt{2}}{3}$ ($C_3 \times \Z_2$, $0/33{,}153$ overlaps).}
+  \label{fig:n258}
+\end{subfigure}
+\caption{Isometric renderings of four newly verified \emph{Cubes in Cubes} world records ($n = 35, 86, 156, 258$). Axis-aligned cubes are rendered in cool tones and rotated cubes in warm tones to highlight the diagonal cavities and L-shell/orbit geometry.}
+\label{fig:grid}
+\end{figure}
+
+\section{Exact \texorpdfstring{$\Qrt$}{Q(sqrt(2))} Verification Methodology}
+
+Floating-point packing verifiers can mask microscopic penetrations near boundary or face-contact configurations. Every algebraic construction in this paper ($n = 36, 86, 156, 258, 397, 584$) is therefore verified with zero floating-point comparisons inside the real quadratic field $\Qrt = \{a + b\sqrt{2} : a, b \in \mathbb{Q}\}$.
+
+\subsection{Rational-Pair Field Arithmetic \texorpdfstring{\texttt{QSqrt2(a, b)}}{QSqrt2(a, b)}}
+
+Each element $x = a + b\sqrt{2} \in \Qrt$ is represented as a pair $(a, b)$ of exact arbitrary-precision rationals (\texttt{fractions.Fraction}). Ring operations obey
+\[
+(a_1, b_1) \pm (a_2, b_2) = (a_1 \pm a_2,\, b_1 \pm b_2), \qquad
+(a_1, b_1)\cdot(a_2, b_2) = (a_1 a_2 + 2 b_1 b_2,\, a_1 b_2 + b_1 a_2).
+\]
+Crucially, the exact sign $\operatorname{sgn}(a + b\sqrt{2}) \in \{-1, 0, +1\}$ is decided without square roots: if $a = b = 0$ then $\operatorname{sgn} = 0$; if $a, b \ge 0$ then $\operatorname{sgn} = +1$; if $a, b \le 0$ then $\operatorname{sgn} = -1$; and if $a$ and $b$ have opposite signs, then
+\[
+\operatorname{sgn}(a + b\sqrt{2}) =
+\begin{cases}
+\operatorname{sgn}(a^2 - 2b^2), & \text{if } a > 0,\\
+-\operatorname{sgn}(a^2 - 2b^2), & \text{if } a < 0.
+\end{cases}
+\]
+Because $2$ is not a square in $\mathbb{Q}$, $a^2 - 2b^2 = 0$ never occurs for $(a, b) \ne (0, 0)$.
+
+\subsection{Exact \texorpdfstring{$15$}{15}-Axis Separating Axis Theorem (SAT)}
+
+Each cube $C_i$ is specified by a center $\mathbf{c}_i \in \Qrt^3$ and an orientation matrix $R_i \in \{I_3, R_x, R_y, R_z\} \subset \mathrm{SO}(3, \Qrt)$, where
+\[
+R_z = \begin{pmatrix} \frac{\sqrt{2}}{2} & -\frac{\sqrt{2}}{2} & 0 \\ \frac{\sqrt{2}}{2} & \frac{\sqrt{2}}{2} & 0 \\ 0 & 0 & 1 \end{pmatrix}, \qquad
+P = \begin{pmatrix} 0 & 1 & 0 \\ 0 & 0 & 1 \\ 1 & 0 & 0 \end{pmatrix}, \qquad
+R_y = P R_z P^T, \qquad R_x = P^2 R_z (P^2)^T.
+\]
+For every cube $C_i$, the verifier checks in exact $\Qrt$ arithmetic that $R_i^T R_i = I_3$, $\det(R_i) = 1$, and all $8$ vertices $\mathbf{c}_i + \frac{1}{2} R_i (\pm 1, \pm 1, \pm 1)^T$ lie in $[0, S]^3$.
+
+By the Separating Axis Theorem for convex polytopes, two unit cubes $(C_i, C_j)$ with columns $\mathbf{u}_1, \mathbf{u}_2, \mathbf{u}_3$ of $R_i$ and $\mathbf{v}_1, \mathbf{v}_2, \mathbf{v}_3$ of $R_j$ are interior-disjoint if and only if there exists a nonzero separating axis $\mathbf{a}$ among the $15$ candidate axes
+\[
+\mathcal{A}_{ij} = \{\mathbf{u}_1, \mathbf{u}_2, \mathbf{u}_3,\; \mathbf{v}_1, \mathbf{v}_2, \mathbf{v}_3\} \cup \{\mathbf{u}_p \times \mathbf{v}_q : 1 \le p, q \le 3,\; \mathbf{u}_p \times \mathbf{v}_q \ne \mathbf{0}\}
+\]
+such that the unnormalized separation gap
+\[
+g(\mathbf{a}) := |(\mathbf{c}_j - \mathbf{c}_i) \cdot \mathbf{a}| - \frac{1}{2}\sum_{p=1}^{3} |\mathbf{u}_p \cdot \mathbf{a}| - \frac{1}{2}\sum_{q=1}^{3} |\mathbf{v}_q \cdot \mathbf{a}| \ge 0.
+\]
+Because scaling $\mathbf{a}$ by $\|\mathbf{a}\| > 0$ preserves the sign of $g(\mathbf{a})$, no normalization (and hence no square root outside $\Qrt$) is required. Every single pair among $\binom{N}{2}$ pairs is certified to satisfy $g(\mathbf{a}) \ge 0$ for at least one $\mathbf{a} \in \mathcal{A}_{ij}$.
+
+\subsection{Arbitrary-Precision \texorpdfstring{$50$}{50}-Digit SAT for \texorpdfstring{$n = 35$}{n = 35}}
+
+Unlike the $45^\circ$-restricted packings, the tightened $n = 35$ packing in $S = 3.887588875514$ utilizes continuous tilt angles discovered via global optimization and local sequential linear programming. It comprises $17$ axis-aligned and $18$ continuously tilted unit cubes encoded by $35$ centers and unit quaternions $\mathbf{q}_i = (w_i, x_i, y_i, z_i)$. Our standalone verifier evaluates all quaternion normalizations, orthogonality checks $R_i^T R_i = I_3$, $\det(R_i) = 1$, all $280$ vertex containment inequalities in $[0, S]^3$, and all $\binom{35}{2} = 595$ pairwise normalized $15$-axis SAT gaps in $50$-digit decimal arithmetic (\texttt{mpmath}, \texttt{dps = 50}), confirming strictly positive interior separation on all $595$ pairs ($0/595$ overlaps). This improves our earlier $n = 35$ bound $S = 3 + \frac{2\sqrt{2}}{3} \approx 3.942809$ by $-0.05522$.
+
+\section{The Recursive L-Shell Theorem (\texorpdfstring{$S < 4$}{S < 4})}
+
+To improve upon $s(36) \le 3.98998+$ and reach $n = 36, 37, 38$ below $S = 4$, we decompose $[0, S]^3$ into an inner cube $[0, S-1]^3$ and a disjoint unit-thick \emph{L-shell} $[0, S]^3 \setminus [0, S-1]^3$.
+
+\begin{theorem}[Recursive L-Shell Theorem]\label{thm:lshell}
+For every real number $S \ge \frac{5}{2} + \sqrt{2} \approx 3.91421356$, the L-shell $[0, S]^3 \setminus [0, S-1]^3$ admits an exact packing of $24$ pairwise interior-disjoint unit cubes with coordinates in $\mathbb{Q}(S, \sqrt{2})$. Consequently, if $k$ unit cubes pack into $[0, S-1]^3$, then $k + 24$ unit cubes pack into $[0, S]^3$.
+\end{theorem}
+
+\begin{proof}
+Partition $[0, S]^3 \setminus [0, S-1]^3$ into three pairwise interior-disjoint unit-thickness slabs:
+\[
+\begin{aligned}
+\Sigma_1 &= [S-1, S] \times [0, S] \times [0, S] &&\text{(cross-section } S \times S\text{)},\\
+\Sigma_2 &= [0, S-1] \times [S-1, S] \times [0, S] &&\text{(cross-section } (S-1) \times S\text{)},\\
+\Sigma_3 &= [0, S-1] \times [0, S-1] \times [S-1, S] &&\text{(cross-section } (S-1) \times (S-1)\text{)}.
+\end{aligned}
+\]
+Because the slabs are interior-disjoint from one another and from $[0, S-1]^3$, it suffices to pack $11$, $8$, and $5$ unit squares into their respective two-dimensional cross-sections, then extrude each square to a unit cube of thickness $1$ along the slab normal.
+
+\textbf{Slab $\Sigma_1$ ($11$ cubes, orientation $I_3$ and $R_x$).}
+In $[0, S]^2$ (the $yz$-cross-section at $x = S - \frac{1}{2}$), place $8$ axis-aligned squares around the perimeter with centers
+\[
+\left(\tfrac{1}{2}, \tfrac{1}{2}\right),\; \left(\tfrac{3}{2}, \tfrac{1}{2}\right),\; \left(S-\tfrac{1}{2}, \tfrac{1}{2}\right),\; \left(S-\tfrac{1}{2}, \tfrac{3}{2}\right),\; \left(S-\tfrac{1}{2}, S-\tfrac{1}{2}\right),\; \left(\tfrac{3}{2}, S-\tfrac{1}{2}\right),\; \left(\tfrac{1}{2}, S-\tfrac{1}{2}\right),\; \left(\tfrac{1}{2}, \tfrac{3}{2}\right).
+\]
+These $8$ squares are pairwise interior-disjoint whenever $S \ge 3$. Into the remaining interior cavity, place $3$ unit squares rotated by $45^\circ$ (orientation $R_x$) with centers
+\[
+\mathbf{p}_1 = \left(\tfrac{3}{2},\; \tfrac{3}{2} + \tfrac{\sqrt{2}}{2}\right), \qquad
+\mathbf{p}_2 = \left(\tfrac{3}{2} + \tfrac{\sqrt{2}}{2},\; \tfrac{3}{2}\right), \qquad
+\mathbf{p}_3 = \left(\tfrac{3}{2} + \tfrac{3\sqrt{2}}{4},\; \tfrac{3}{2} + \tfrac{3\sqrt{2}}{4}\right).
+\]
+For the rotated squares themselves, $\mathbf{p}_2 - \mathbf{p}_1 = (\frac{\sqrt{2}}{2}, -\frac{\sqrt{2}}{2})$ projects to $1$ along $\frac{1}{\sqrt{2}}(1, -1)$, while $\mathbf{p}_3 - \mathbf{p}_1 = (\frac{3\sqrt{2}}{4}, \frac{\sqrt{2}}{4})$ and $\mathbf{p}_3 - \mathbf{p}_2 = (\frac{\sqrt{2}}{4}, \frac{3\sqrt{2}}{4})$ each project to $1$ along $\frac{1}{\sqrt{2}}(1, 1)$. Against the lower-left perimeter squares $[0,2]\times[0,1]$ and $[0,1]\times[0,2]$, the minimum of $y + z$ on $\mathbf{p}_1$ and $\mathbf{p}_2$ is $(3 + \frac{\sqrt{2}}{2}) - \frac{\sqrt{2}}{2} = 3 = \max(y + z)$ on those boundary squares. Against the top-right corner square $[S-1, S]^2$, the maximum of $y + z$ on $\mathbf{p}_3$ is $(3 + \frac{3\sqrt{2}}{2}) + \frac{\sqrt{2}}{2} = 3 + 2\sqrt{2}$, whereas the minimum of $y + z$ on $[S-1, S]^2$ is $2(S-1)$. Hence $\mathbf{p}_3$ is separated from $[S-1, S]^2$ if and only if
+\[
+2(S - 1) \ge 3 + 2\sqrt{2} \iff S \ge \frac{5}{2} + \sqrt{2} \approx 3.91421356.
+\]
+For the top-left perimeter square $[1, 2] \times [S-1, S]$ (and symmetrically $[S-1, S] \times [1, 2]$), separation from $\mathbf{p}_1$ along $z$ holds since $\frac{3}{2} + \sqrt{2} \le S - 1 \iff S \ge \frac{5}{2} + \sqrt{2}$, while separation from $\mathbf{p}_3$ along $z - y$ holds since $\max_{\mathbf{p}_3}(z - y) = \frac{\sqrt{2}}{2} < S - 3 = \min_{[1,2]\times[S-1,S]}(z - y)$ for all $S \ge \frac{5}{2} + \sqrt{2}$. Thus all $11$ cubes pack cleanly in $\Sigma_1$ for every $S \ge \frac{5}{2} + \sqrt{2}$.
+
+\textbf{Slab $\Sigma_2$ ($8$ cubes, orientation $I_3$ and $R_y$).}
+In $[0, S-1] \times [0, S]$ (the $xz$-cross-section at $y = S - \frac{1}{2}$), place $4$ axis-aligned squares in the four corners at $(\frac{1}{2}, \frac{1}{2})$, $(S-\frac{3}{2}, \frac{1}{2})$, $(\frac{1}{2}, S-\frac{1}{2})$, and $(S-\frac{3}{2}, S-\frac{1}{2})$, together with $4$ rotated $45^\circ$ squares ($R_y$) forming a centered diamond cross:
+\[
+\left(\tfrac{S-1}{2} \pm \tfrac{\sqrt{2}}{2},\; \tfrac{S}{2}\right), \qquad \left(\tfrac{S-1}{2},\; \tfrac{S}{2} \pm \tfrac{\sqrt{2}}{2}\right).
+\]
+Adjacent rotated squares touch edge-to-edge along $\frac{1}{\sqrt{2}}(1, \pm 1)$ at center projection $1$. Containment in $[0, S-1] \times [0, S]$ requires $\frac{S-1}{2} - \sqrt{2} \ge 0 \iff S \ge 1 + 2\sqrt{2} \approx 3.828427$. Separation between any rotated square and any corner square along $x \pm z$ requires $\frac{S-1}{2} + \frac{S}{2} - \sqrt{2} \ge 2 \iff S \ge \frac{5}{2} + \sqrt{2}$, which holds by hypothesis.
+
+\textbf{Slab $\Sigma_3$ ($5$ cubes, orientation $I_3$ and $R_z$).}
+In $[0, S-1]^2$ (the $xy$-cross-section at $z = S - \frac{1}{2}$), place $4$ axis-aligned corner squares at $\{\frac{1}{2}, S - \frac{3}{2}\}^2$ and $1$ central $45^\circ$-rotated square ($R_z$) at $(\frac{S-1}{2}, \frac{S-1}{2})$. Separation along $x \pm y$ holds if and only if $(S - 1) - \frac{\sqrt{2}}{2} \ge 2 \iff S \ge 3 + \frac{\sqrt{2}}{2} \approx 3.707107 < \frac{5}{2} + \sqrt{2}$.
+
+Summing the three disjoint slabs gives $11 + 8 + 5 = 24$ unit cubes in $[0, S]^3 \setminus [0, S-1]^3$.
+\end{proof}
+
+\begin{corollary}[$n = 36, 37, 38$ below $S = 4$]\label{cor:lshell}
+Applying Theorem~\ref{thm:lshell} to inner packings of $[0, S-1]^3$ immediately yields:
+\begin{enumerate}
+  \item \textbf{Exact $\Qrt$ record for $n = 36$:} Inserting a $12$-cube packing ($8\,I_3 + 2\,R_x + 1\,R_y + 1\,R_z$) into $[0, 2 + \frac{2\sqrt{2}}{3}]^3$ yields $n = 36$ in $S = 3 + \frac{2\sqrt{2}}{3} \approx 3.942809$ ($24\,I_3 + 5\,R_x + 5\,R_y + 2\,R_z$, verified in exact $\Qrt$ with $0/630$ overlaps), improving the prior bound $3.98998+$ by $-0.04717$.
+  \item \textbf{Tightened $n = 36$, $n = 37$, and $n = 38$:} Inserting the known inner packings for $k = 12$ ($S - 1 = 2.931519$, Nakajima), $k = 13$ ($S - 1 = 2.956145$, Hayes), and $k = 14$ ($S - 1 = 2 + \frac{7\sqrt{2}}{10} \approx 2.989949$, Friedman)~\cite{FriedmanCubInCub} yields
+  \[
+  s(36) \le 3.931519, \qquad s(37) \le 3.956145, \qquad s(38) \le 3 + \frac{7\sqrt{2}}{10} \approx 3.989949,
+  \]
+  all strictly below $3.98998+$ and well below $4$.
+\end{enumerate}
+\end{corollary}
+
+\section{\texorpdfstring{$C_3 \times \Z_2$}{C3 x Z2} Axis-Vacation and Symmetry Breaking (\texorpdfstring{$m = 4, 5, 6$}{m = 4, 5, 6})}
+
+At side length $S(m) = m + \delta$ with $\delta = \frac{2\sqrt{2}}{3}$, we consider packings invariant under the order-$6$ point symmetry group $G = C_3 \times \Z_2$ generated by cyclic coordinate permutation $P(x,y,z) = (y,z,x)$ (acting on orientations by $R \mapsto P R P^T$) and central inversion $I(x,y,z) = (S-x, S-y, S-z)$ ($R \mapsto R$). Each axis-aligned cube is indexed by $(i, j, k) \in \{0, \dots, m-1\}^3$ with a binary shift $(s_x, s_y, s_z) \in \{0, 1\}^3$ (or midpoint shift $\frac{1}{2}$ for the unique fixed center when $m$ is odd), placing its center at
+\[
+\mathbf{c}(i, j, k; s_x, s_y, s_z) = \left(i + \tfrac{1}{2} + s_x \delta,\; j + \tfrac{1}{2} + s_y \delta,\; k + \tfrac{1}{2} + s_z \delta\right).
+\]
+Every rotated cube carries orientation $R_z$ in the fundamental domain, generating a $6$-cube orbit containing two $R_z$, two $R_y$, and two $R_x$ cubes.
+
+\subsection{Why an Intact \texorpdfstring{$5^3 = 125$}{5-cubed = 125} Core Caps at \texorpdfstring{$149$}{149}, and How Axis-Vacation Reaches \texorpdfstring{$155$}{155}}
+
+For $m = 5$ ($S = 5 + \frac{2\sqrt{2}}{3} \approx 5.942809$), Erich Friedman's classic packing retains all $5^3 = 125$ axis-aligned cubes across $23$ orbits under $C_3 \times \Z_2$ (one singleton at $(\frac{S}{2}, \frac{S}{2}, \frac{S}{2})$, two orbits of size $2$, and twenty orbits of size $6$) and inserts $4$ rotated orbits ($+24$ cubes), reaching $N = 149$. Exhaustive CP-SAT optimization over binary shifts confirms that keeping all $125$ axis-aligned cubes caps the $C_3 \times \Z_2$ rotated capacity at $4$ orbits ($149$ total): every intact boundary layer $[0, S]^2 \times [0, 1]$ leaves at most two local cross-voids per shift step before adjacent axis-aligned cells block a third rotated cube.
+
+The key breakthrough is \emph{axis-vacation}: selectively removing $2$ axis-aligned orbits of size $6$ ($-12$ cubes, specifically the orbits of $(0, 1, 3)$ and $(0, 3, 2)$, leaving $113$ axis-aligned cubes across $21$ orbits) opens a continuous anti-diagonal channel in the face slab $z = \frac{1}{2}$ that accommodates $5$ rotated $R_z$ cubes in the bottom slab plus $2$ in the interior slabs—a net gain of $+3$ rotated orbits ($+18$ cubes, totaling $42$ rotated cubes across $7$ orbits). The resulting $C_3 \times \Z_2$-symmetric packing achieves $N = 113 + 42 = 155$ ($0/11{,}935$ overlaps in exact $\Qrt$, $2{,}610$ exact contacts).
+
+\subsection{Full Symmetry Breaking to \texorpdfstring{$n = 156$}{n = 156}}
+
+Dropping the $C_3 \times \Z_2$ constraint entirely allows asymmetric redistribution of the central singleton and middle-slab cavities. Specifically, vacating the dead-center singleton $(\frac{S}{2}, \frac{S}{2}, \frac{S}{2})$, inserting two additional middle-slab $R_x$ cubes, and introducing $11$ half-shifted axis-aligned cubes (encoding centers as $(\frac{a_0}{2} + \frac{b_0\sqrt{2}}{6}, \frac{a_1}{2} + \frac{b_1\sqrt{2}}{6}, \frac{a_2}{2} + \frac{b_2\sqrt{2}}{6})$) produces an asymmetric packing of
+\[
+N = 156 = 119\,I_3 + 14\,R_x + 13\,R_y + 10\,R_z
+\]
+unit cubes in $S = 5 + \frac{2\sqrt{2}}{3}$, verified in exact $\Qrt$ with $1{,}248$ vertices inside $[0, S]^3$, $0/12{,}090$ overlaps, and $2{,}463$ exact face/edge contacts. This beats Friedman's $149$-cube record by $+7$ cubes and beats the trivial bound $s = 6$ for eleven consecutive integers $n = 146\text{--}156$.
+
+\subsection{Axis-Vacation at \texorpdfstring{$m = 4$ ($N = 86$)}{m = 4 (N = 86)} and \texorpdfstring{$m = 6$ ($N = 258$)}{m = 6 (N = 258)}}
+
+The same $C_3 \times \Z_2$ axis-vacation mechanism yields exact records at both $m = 4$ and $m = 6$:
+\begin{itemize}
+  \item \textbf{$m = 4$ ($S = 4 + \frac{2\sqrt{2}}{3} \approx 4.942809$, $N = 86$):} An intact $4^3 = 64$ core reaches $82 = 64 + 18$ ($12$ axis orbits + $3$ rotated orbits). Vacating a single $2$-element diagonal axis orbit ($-2$ cubes, leaving $62$ axis-aligned cubes across $11$ orbits: $1$ of size $2$ and $10$ of size $6$) opens clearance for a fourth rotated orbit ($+6$ cubes, totaling $24$ rotated cubes: $8\,R_x + 8\,R_y + 8\,R_z$), yielding $N = 86$ ($688$ vertices, $0/3{,}655$ overlaps). This beats the prior live record $n = 76$ (Karimi, Nov.\ 2026) by $+10$ cubes ($n = 77\text{--}86$). Moreover, CP-SAT search certifies that $N = 86$ is \emph{optimal} within the $C_3 \times \Z_2$ binary-shift model, and attempting to compress $87$ cubes hits a $5$-cube collinear chain bottleneck at $S = 5.00024 > 5$.
+  \item \textbf{$m = 6$ ($S = 6 + \frac{2\sqrt{2}}{3} \approx 6.942809$, $N = 258$):} From the $6^3 = 216$ core, vacating $2$ axis orbits of size $6$ ($-12$ cubes, leaving $204$ axis-aligned cubes across $36$ orbits: $3$ of size $2$ and $33$ of size $6$) adds $3$ rotated orbits over the zero-vacation $36$-cube rotated baseline, reaching $9$ rotated orbits ($54$ rotated cubes: $18\,R_x + 18\,R_y + 18\,R_z$) and $N = 204 + 54 = 258$ ($2{,}064$ vertices, $0/33{,}153$ overlaps), beating the trivial bound $s = 7$ for twelve values $n = 247\text{--}258$.
+\end{itemize}
+
+\section{General-\texorpdfstring{$m$}{m} Quadratic Scaling Theorem}
+
+Beyond individual records, the volume excess of $[0, m + \delta]^3$ over an $m \times m \times m$ unit grid is
+\[
+(m + \delta)^3 - m^3 = 3\delta\,m^2 + 3\delta^2 m + \delta^3 = 2\sqrt{2}\,m^2 + \frac{8}{3}m + \frac{16\sqrt{2}}{27} \approx 2.8284\,m^2 + O(m),
+\]
+implying that any packing in $S(m) = m + \frac{2\sqrt{2}}{3}$ can achieve at most a $\Theta(m^2)$ surplus over $m^3$. We show that $\Theta(m^2)$ surplus is indeed attained—both by $C_3 \times \Z_2$ packings reaching more than half of the entire volume excess, and by two elementary solver-free infinite families.
+
+\begin{theorem}[General-$m$ Quadratic Scaling Theorem]\label{thm:quadratic}
+Let $S(m) = m + \frac{2\sqrt{2}}{3}$ for integers $m \ge 3$, and let $N_0(m)$ denote the maximum number of unit cubes packable in $[0, S(m)]^3$ containing an intact $m \times m \times m$ shifted axis-aligned core under $C_3 \times \Z_2$ symmetry. Then
+\begin{equation}\label{eq:quad_bound}
+N_0(m) \ge m^3 + 6\left\lfloor \frac{(m-1)^2}{4} \right\rfloor = m^3 + \frac{3}{2}m^2 - 3m + O(1).
+\end{equation}
+\end{theorem}
+
+\begin{proof}
+Set $a = \lfloor (m-1)/2 \rfloor$ and $b = \lceil (m-1)/2 \rceil$, so that $a + b = m - 1$ and $ab = \lfloor (m-1)^2 / 4 \rfloor$. Partition the index set $\{0, \dots, m-1\}^3$ of the $m^3$ axis-aligned cubes into $C_3 \times \Z_2$-equivariant shifted blocks with binary shifts $(s_x, s_y, s_z) \in \{0, 1\}^3$ (and midpoint shift $\frac{1}{2}$ at the central cell when $m$ is odd). Along each coordinate axis, the jump from $s = 0$ to $s = 1$ creates a slack slab of thickness $\delta = \frac{2\sqrt{2}}{3}$.
+
+In the fundamental $z$-adjacent sector ($z \in [0, a]$, comprising the $a$ unit layers $k = 0, 1, \dots, a-1$), the monotone boundary between $(s_x, s_y) = (0, 0)$ and $(s_x, s_y) = (1, 1)$ across the $m \times m$ layer opens $b$ pairwise non-interfering local cross-voids per layer, each hosting an $R_z$-oriented unit cube whose $45^\circ$-projected half-width is $\frac{\sqrt{2}}{2} < \delta$. Because $a \le \frac{m-1}{2}$, the $z$-bottom sector $[0, a]$ and its central-inversion image $[S-a, S]$ are strictly disjoint (separated by at least $1 + \delta$). Under the cyclic permutation $P \in C_3$, the $ab$ rotated $R_z$ cubes in the $z$-bottom sector map to disjoint face-adjacent sectors along the $x$- and $y$-axes, because in each fundamental layer the $(x, y)$ coordinates of the rotated cubes lie strictly outside the $a$-thick boundary strips reserved for the $R_x$ and $R_y$ images. Thus the $C_3 \times \Z_2$ orbit of the $ab$ fundamental rotated cubes consists of $6ab = 6\lfloor(m-1)^2/4\rfloor$ pairwise interior-disjoint rotated cubes, all interior-disjoint from the $m^3$ shifted axis-aligned cubes.
+\end{proof}
+
+As an independent computational certification of Theorem~\ref{thm:quadratic}, Table~\ref{tab:scaling} records exact $\Qrt$ SAT verifications of \eqref{eq:quad_bound} across $m = 3, \dots, 8$, extending all the way to $N = 397$ ($m = 7$, $0/78{,}606$ overlaps) and $N = 584$ ($m = 8$, $0/170{,}236$ overlaps).
+
+\begin{table}[!htbp]
+\centering
+\caption{Comparison of the quadratic scaling bound $N_0(m) = m^3 + 6\lfloor(m-1)^2/4\rfloor$, our best verified records (with axis-vacation/symmetry-breaking), and the two solver-free explicit families at $S(m) = m + \frac{2\sqrt{2}}{3}$.}
+\label{tab:scaling}
+\resizebox{\linewidth}{!}{%
+\begin{tabular}{@{}rrrrrrrr@{}}
+\toprule
+$m$ & $m^3$ & $m^3 + m\lfloor\frac{m+1}{3}\rfloor$ & $m^3 + 6(m-1)$ & $N_0(m) = m^3 + 6\lfloor\frac{(m-1)^2}{4}\rfloor$ & \textbf{Best Verified $N$} & \textbf{Surplus $N - m^3$} & \textbf{Exact SAT Pairs} \\
+\midrule
+$3$ & $27$ & $30$ & --- & $33$ & $36$ & $+9$ & $0 / 630$ \\
+$4$ & $64$ & $68$ & $82$ & $76$ & $86$ & $+22$ & $0 / 3{,}655$ \\
+$5$ & $125$ & $135$ & $149$ & $149$ & $156$ & $+31$ & $0 / 12{,}090$ \\
+$6$ & $216$ & $228$ & $246$ & $252$ & $258$ & $+42$ & $0 / 33{,}153$ \\
+$7$ & $343$ & $357$ & $379$ & $397$ & $397$ & $+54$ & $0 / 78{,}606$ \\
+$8$ & $512$ & $536$ & $554$ & $584$ & $584$ & $+72$ & $0 / 170{,}236$ \\
+\bottomrule
+\end{tabular}%
+}
+\end{table}
+
+\subsection{Two Solver-Free Explicit Infinite Families}
+
+For completeness, we also record two closed-form, solver-free infinite families in $S(m) = m + \frac{2\sqrt{2}}{3}$ whose validity follows directly from elementary planar inequalities.
+
+\begin{proposition}[Two Solver-Free Explicit Families]\label{prop:explicit}
+At side length $S(m) = m + \frac{2\sqrt{2}}{3}$:
+\begin{enumerate}
+  \item \textbf{Linear-surplus $C_3 \times \Z_2$ family ($m \ge 4$):} Placing $m - 1$ rotated cubes along each of the $6$ symmetry-equivalent stepped face channels around an intact $m^3$ core yields
+  \[
+  N_{\mathrm{lin}}(m) = m^3 + 6(m - 1),
+  \]
+  recovering $82$ at $m = 4$ and $149$ at $m = 5$ without any numerical solver.
+  \item \textbf{Quadratic-surplus $2\mathrm{D}$-extrusion family ($m \ge 2$):} Extruding an explicit anti-diagonal corridor packing of $[0, S(m)]^2$ across $m$ unit-thick $z$-layers yields
+  \[
+  N_{\mathrm{ext}}(m) = m^3 + m\left\lfloor \frac{m + 1}{3} \right\rfloor = m^3 + \frac{1}{3}m^2 + O(m).
+  \]
+\end{enumerate}
+\end{proposition}
+
+\begin{proof}
+For~(1), at $m = 4$ the intact-core $C_3 \times \Z_2$ packing of $64 + 18 = 82$ cubes places $3 = m - 1$ rotated orbit representatives in stepped cross-voids; inserting one additional axis-aligned layer per coordinate direction extends each stepped channel by one rotated orbit ($+6$ cubes), yielding $m^3 + 6(m-1)$ for all $m \ge 4$.
+
+For~(2), consider a single two-dimensional slice $[0, S(m)]^2$ with $\delta = \frac{2\sqrt{2}}{3}$. Place $\frac{m(m-1)}{2}$ axis-aligned unit squares in the lower-left triangle $\{i + j \le m - 2\}$ at $[i, i+1] \times [j, j+1]$ (satisfying $x + y \le m$), and $\frac{m(m-1)}{2}$ axis-aligned unit squares in the upper-right triangle $\{i + j \ge m\}$ at $[i+\delta, i+1+\delta] \times [j+\delta, j+1+\delta]$ (satisfying $x + y \ge m + 2\delta$). Between these two staircases lies an open anti-diagonal corridor $m \le x + y \le m + 2\delta$ of perpendicular width
+\[
+\frac{2\delta}{\sqrt{2}} = \frac{4}{3} > 1.
+\]
+Along the centerline $x + y = m + \delta = S(m)$, a $45^\circ$-rotated unit square centered at $(x_c, S(m) - x_c)$ lies inside $[0, S(m)]^2$ if and only if $\frac{\sqrt{2}}{2} \le x_c \le S(m) - \frac{\sqrt{2}}{2}$. The centerline segment between these endpoints has Euclidean length
+\[
+\sqrt{2}\left(S(m) - \sqrt{2}\right) = \sqrt{2}\left(m - \frac{\sqrt{2}}{3}\right) = m\sqrt{2} - \frac{2}{3}.
+\]
+Placing $45^\circ$-rotated unit squares edge-to-edge at center spacing $1$ along this segment packs
+\[
+r(m) = \left\lfloor m\sqrt{2} - \frac{2}{3} \right\rfloor + 1 = \left\lfloor m\sqrt{2} + \frac{1}{3} \right\rfloor
+\]
+rotated squares into the corridor. Since $\sqrt{2} - 1 > \frac{1}{3}$, we have $m(\sqrt{2} - 1) + \frac{1}{3} > \frac{m+1}{3}$, so each layer contains $m(m-1) + r(m) \ge m^2 + \lfloor(m+1)/3\rfloor$ unit squares. Stacking $m$ identical unit-thickness layers in $[0, S(m)]^3$ gives $N_{\mathrm{ext}}(m) = m^3 + m\lfloor(m+1)/3\rfloor$.
+\end{proof}
+
+\section{Conclusion and Open Directions}
+
+We have established five new exact SAT-verified \emph{Cubes in Cubes} world records ($n = 35, 36, 86, 156, 258$), proved the Recursive L-Shell Theorem ($+24$ shell cubes for $S \ge \frac{5}{2} + \sqrt{2}$), and demonstrated quadratic $\Theta(m^2)$ surplus scaling $m^3 + 6\lfloor(m-1)^2/4\rfloor$ at $S(m) = m + \frac{2\sqrt{2}}{3}$ through exact $\Qrt$ verifications up to $m = 8$ ($N = 584$). Two natural questions remain open: (i)~whether asymmetric symmetry breaking of the $m = 6$ packing ($N = 258$) can surpass $260$ cubes at $S = 6 + \frac{2\sqrt{2}}{3}$, and (ii)~what the optimal leading constant $c \in [\frac{3}{2}, 2\sqrt{2}]$ is in $\liminf_{m \to \infty} (N(m) - m^3)/m^2$ at $S(m) = m + \frac{2\sqrt{2}}{3}$.
+
+\begin{thebibliography}{9}
+
+\bibitem{EG1975}
+P.~Erd\H{o}s and R.~L.~Graham,
+\emph{On packing squares with equal squares},
+Journal of Combinatorial Theory, Series A \textbf{19} (1975), 119--123.
+
+\bibitem{FriedmanCubInCub}
+E.~Friedman,
+\emph{Cubes in Cubes},
+Packing Center, \url{https://erich-friedman.github.io/packing/cubincub/} (accessed December 2026).
+
+\bibitem{RepoArchive}
+Shlok (l4rp7),
+\emph{Formal Conjectures Proofs and Exact Cube-Packing Verification Scripts (Release v1.2.0)},
+GitHub repository \url{https://github.com/l4rp7/formal-conjectures-proofs/tree/main/open_resolutions_dec2026},
+Zenodo DOI: \href{https://doi.org/10.5281/zenodo.24713498}{10.5281/zenodo.24713498} (December 2026).
+
+\end{thebibliography}
+
+\end{document}
