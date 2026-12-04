@@ -6,6 +6,8 @@
 
 <p align="center">
   <strong>65 kernel-verified Lean 4 theorems</strong> across <strong>16 <a href="https://github.com/google-deepmind/formal-conjectures">google-deepmind/formal-conjectures</a> PRs</strong>,
+  <strong>4 Ramsey &amp; Van der Waerden world records</strong> (<a href="https://github.com/daniel-munro/leaps-in-bounds/pull/241">PR #241</a>, <a href="https://github.com/daniel-munro/leaps-in-bounds/pull/242">PR #242</a>),
+  <strong>13 Fast Matrix Multiplication world records</strong> (over $\mathbb{Q}$, $\mathbb{Z}_T$, $\mathbb{Z}[1/2]$, $\mathbb{F}_2$),
   <strong>7 verified Erich Friedman <em>Cubes in Cubes</em> packings</strong>,
   <strong>3 Packomania <code>crc_700</code> circle-packing records</strong>,
   <strong>2 CodeTables.de GF(5) linear-code records</strong>,
@@ -22,6 +24,45 @@
   <img src="https://img.shields.io/badge/Standard_Axioms-propext%20%7C%20choice%20%7C%20quot-0284C7?style=flat-square" alt="Standard Axioms" />
   <a href="LICENSE"><img src="https://img.shields.io/badge/License-Apache_2.0-475569?style=flat-square" alt="Apache 2.0" /></a>
 </p>
+
+## Release `v1.4.0` Highlights (Dec 4, 2026)
+
+### A. Ramsey & Van der Waerden World Records (`ramsey_vdw_dec2026/`)
+
+Four new combinatorial lower-bound world records with exact witnesses, metadata, and an independent zero-error verifier ([`verify_ramsey_vdw.py`](ramsey_vdw_dec2026/verify_ramsey_vdw.py)), submitted upstream to `daniel-munro/leaps-in-bounds`:
+
+| Constant | New Bound | Previous Best | Improvement | Witness | Live PR |
+| :--- | :--- | :--- | :--- | :--- | :--- |
+| **$R(7, 15)$** | **$\ge 589$** | $553$ | **+36** | [`ramsey-7-15-lower-589.g6`](ramsey_vdw_dec2026/ramsey-7-15-lower-589.g6) · [`.yml`](ramsey_vdw_dec2026/ramsey-7-15-lower-589.yml) | [leaps-in-bounds #241](https://github.com/daniel-munro/leaps-in-bounds/pull/241) |
+| **$W(8, 4)$** | **$\ge 14{,}504$** | $11{,}868$ | **+2,636 (+22.2%)** | [`van-der-waerden-8-4-lower-14504.txt`](ramsey_vdw_dec2026/van-der-waerden-8-4-lower-14504.txt) · [`.yml`](ramsey_vdw_dec2026/van-der-waerden-8-4-lower-14504.yml) | [leaps-in-bounds #242](https://github.com/daniel-munro/leaps-in-bounds/pull/242) |
+| **$W(9, 4)$** | **$\ge 29{,}602$** | $29{,}494$ | **+108** | [`van-der-waerden-9-4-lower-29602.txt`](ramsey_vdw_dec2026/van-der-waerden-9-4-lower-29602.txt) · [`.yml`](ramsey_vdw_dec2026/van-der-waerden-9-4-lower-29602.yml) | [leaps-in-bounds #242](https://github.com/daniel-munro/leaps-in-bounds/pull/242) |
+| **$W(10, 4)$** | **$\ge 48{,}903$** | $48{,}900$ | **+3** | [`van-der-waerden-10-4-lower-48903.txt`](ramsey_vdw_dec2026/van-der-waerden-10-4-lower-48903.txt) · [`.yml`](ramsey_vdw_dec2026/van-der-waerden-10-4-lower-48903.yml) | [leaps-in-bounds #242](https://github.com/daniel-munro/leaps-in-bounds/pull/242) |
+
+Run `python3 ramsey_vdw_dec2026/verify_ramsey_vdw.py` to independently verify all 4 witnesses (0 errors).
+
+### B. Fast Matrix Multiplication World Records (`fmm_dec2026/`)
+
+Thirteen new exact bilinear matrix multiplication schemes $\langle M, N, P \rangle : R$ verified with **0 errors across all 191,100,616 exact Brent tensor equations** by [`verify_fmm_records.py`](fmm_dec2026/verify_fmm_records.py):
+
+| Format $\langle M, N, P \rangle$ | New Rank $R$ | Prev. SOTA | $\Delta R$ | Ring / Field | Scheme File |
+| :--- | :--- | :--- | :--- | :--- | :--- |
+| **$\langle 6, 16, 25 \rangle$** | **1496** | 1498 | **&minus;2** | $\mathbb{Q}$ (2-adic Hensel lift) | [`fmm_6_16_25_r1496_Q.json.gz`](fmm_dec2026/fmm_6_16_25_r1496_Q.json.gz) |
+| **$\langle 4, 15, 23 \rangle$** | **905** | 912 | **&minus;7** | $\mathbb{Z}_T = \{-1, 0, 1\}$ | [`fmm_4_15_23_r905_ZT.txt.gz`](fmm_dec2026/fmm_4_15_23_r905_ZT.txt.gz) |
+| **$\langle 4, 18, 23 \rangle$** | **1075** | 1084 | **&minus;9** | $\mathbb{Z}_T = \{-1, 0, 1\}$ | [`fmm_4_18_23_r1075_ZT.txt.gz`](fmm_dec2026/fmm_4_18_23_r1075_ZT.txt.gz) |
+| **$\langle 4, 21, 26 \rangle$** | **1415** | 1422 | **&minus;7** | $\mathbb{Z}_T = \{-1, 0, 1\}$ | [`fmm_4_21_26_r1415_ZT.txt.gz`](fmm_dec2026/fmm_4_21_26_r1415_ZT.txt.gz) |
+| **$\langle 10, 17, 30 \rangle$** | **3065** | 3081 | **&minus;16** | $\mathbb{Z}_T = \{-1, 0, 1\}$ | [`fmm_10_17_30_r3065_ZT.json.gz`](fmm_dec2026/fmm_10_17_30_r3065_ZT.json.gz) |
+| **$\langle 10, 18, 29 \rangle$** | **3100** | 3120 | **&minus;20** | $\mathbb{Z}_T = \{-1, 0, 1\}$ | [`fmm_10_18_29_r3100_ZT.json.gz`](fmm_dec2026/fmm_10_18_29_r3100_ZT.json.gz) |
+| **$\langle 10, 18, 31 \rangle$** | **3300** | 3320 | **&minus;20** | $\mathbb{Z}_T = \{-1, 0, 1\}$ | [`fmm_10_18_31_r3300_ZT.json.gz`](fmm_dec2026/fmm_10_18_31_r3300_ZT.json.gz) |
+| **$\langle 10, 21, 23 \rangle$** | **2885** | 2908 | **&minus;23** | $\mathbb{Z}_T = \{-1, 0, 1\}$ | [`fmm_10_21_23_r2885_ZT.json.gz`](fmm_dec2026/fmm_10_21_23_r2885_ZT.json.gz) |
+| **$\langle 10, 19, 27 \rangle$** | **3075** | 3104 | **&minus;29** | $\mathbb{Z}_T = \{-1, 0, 1\}$ | [`fmm_10_19_27_r3075_ZT.json.gz`](fmm_dec2026/fmm_10_19_27_r3075_ZT.json.gz) |
+| **$\langle 10, 19, 30 \rangle$** | **3400** | 3432 | **&minus;32** | $\mathbb{Z}_T = \{-1, 0, 1\}$ | [`fmm_10_19_30_r3400_ZT.json.gz`](fmm_dec2026/fmm_10_19_30_r3400_ZT.json.gz) |
+| **$\langle 6, 10, 25 \rangle$** | **960** | 966 | **&minus;6** | $\mathbb{Z}[1/2]$ | [`fmm_6_10_25_r960_Zhalf.json.gz`](fmm_dec2026/fmm_6_10_25_r960_Zhalf.json.gz) |
+| **$\langle 8, 8, 12 \rangle$** | **500** | 504 | **&minus;4** | $\mathbb{F}_2$ | [`fmm_8_8_12_r500_F2.txt`](fmm_dec2026/fmm_8_8_12_r500_F2.txt) |
+| **$\langle 10, 16, 16 \rangle$** | **1555** | 1560 | **&minus;5** | $\mathbb{F}_2$ | [`fmm_10_16_16_r1555_F2.txt`](fmm_dec2026/fmm_10_16_16_r1555_F2.txt) |
+
+Run `python3 fmm_dec2026/verify_fmm_records.py` to independently verify all 13 schemes (0 errors).
+
+---
 
 ## December 2026 Open-Problem Resolutions (`open_resolutions_dec2026/`)
 
@@ -82,6 +123,8 @@ Full proofs and counterexample write-ups are collected in [`OEIS_Comments_Dec202
 .
 ├── assets/
 │   └── banner.png               # Dark-mode hero banner
+├── ramsey_vdw_dec2026/          # R(7,15)>=589, W(8,4)>=14504, W(9,4)>=29602, W(10,4)>=48903 + exact verifier
+├── fmm_dec2026/                 # 13 Fast Matrix Multiplication world records (Q, Z_T, Z[1/2], F_2) + exact verifier
 ├── open_resolutions_dec2026/    # Cubes-in-Cubes (7 packings + paper), Packomania crc_700, CodeTables GF(5), LJCR C(45,14,3), WOW-II 290 & 432b, 7 OEIS resolutions
 ├── proofs/
 │   ├── oeis/                    # 36 Lean 4 proofs & disproofs of OEIS conjectures
@@ -212,4 +255,9 @@ Every formalized proof targets **Lean `v4.33.1`** with **Mathlib** (**65 kernel-
 3. Build with strict warnings enabled:
    ```bash
    lake --wfail build
+   ```
+4. Verify Release `v1.4.0` combinatorial & algebraic records locally:
+   ```bash
+   python3 ramsey_vdw_dec2026/verify_ramsey_vdw.py
+   python3 fmm_dec2026/verify_fmm_records.py
    ```

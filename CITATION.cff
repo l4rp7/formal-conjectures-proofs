@@ -1,7 +1,7 @@
 cff-version: 1.2.0
 message: "If you use or reference these Lean 4 proofs or open conjecture resolutions, please cite this archive."
-title: "Kernel-Verified Lean 4 Proofs and Open Conjecture Resolutions (Formal Conjectures, Cubes in Cubes, WOW-II & OEIS)"
-version: "1.2.0"
+title: "Kernel-Verified Lean 4 Proofs and Open Conjecture Resolutions (Formal Conjectures, Ramsey/VdW, Fast Matrix Multiplication, Cubes in Cubes, WOW-II & OEIS)"
+version: "1.4.0"
 doi: "10.5281/zenodo.24713498"
 date-released: "2026-12-04"
 authors:
@@ -16,6 +16,9 @@ keywords:
   - "Lean 4"
   - "formal verification"
   - "formal-conjectures"
+  - "Ramsey theory"
+  - "Van der Waerden numbers"
+  - "fast matrix multiplication"
   - "OEIS"
   - "Erdos problems"
   - "number theory"
