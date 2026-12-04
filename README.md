@@ -6,7 +6,10 @@
 
 <p align="center">
   <strong>65 kernel-verified Lean 4 theorems</strong> across <strong>16 <a href="https://github.com/google-deepmind/formal-conjectures">google-deepmind/formal-conjectures</a> PRs</strong>,
-  <strong>5 verified Erich Friedman <em>Cubes in Cubes</em> records</strong>,
+  <strong>7 verified Erich Friedman <em>Cubes in Cubes</em> packings</strong>,
+  <strong>3 Packomania <code>crc_700</code> circle-packing records</strong>,
+  <strong>2 CodeTables.de GF(5) linear-code records</strong>,
+  <strong>1 LJCR covering-design record (<em>C</em>(45, 14, 3) &le; 58)</strong>,
   <strong>2 <em>Written on the Wall II</em> (Graffiti.pc) graph theory proofs</strong>, and
   <strong>11 settled OEIS conjectures</strong>.
 </p>
@@ -22,9 +25,9 @@
 
 ## December 2026 Open-Problem Resolutions (`open_resolutions_dec2026/`)
 
-### 1. Five Verified *Cubes in Cubes* Records (Erich Friedman, Dec 2026)
+### 1. Verified *Cubes in Cubes* Records & Quadratic Scaling Family (Erich Friedman, Dec 2026)
 
-All five packing records are credited on Erich Friedman's [*Cubes in Cubes*](https://erich-friedman.github.io/packing/cubincu/) (December 2026) and independently verified with zero pairwise overlaps via exact $\mathbb{Q}(\sqrt{2})$ arithmetic or 50-digit Separating Axis Theorem (SAT) certificates.
+All packings below are independently verified with zero pairwise overlaps via exact $\mathbb{Q}(\sqrt{2})$ arithmetic or 50-digit Separating Axis Theorem (SAT) certificates, with $n = 35, 36, 86, 156, 258$ credited on Erich Friedman's [*Cubes in Cubes*](https://erich-friedman.github.io/packing/cubincu/) (December 2026).
 
 | $n$ | Container Side $s$ | Exact Verifier | Isometric Render | Verification & Record Margin |
 | :--- | :--- | :--- | :--- | :--- |
@@ -33,21 +36,31 @@ All five packing records are credited on Erich Friedman's [*Cubes in Cubes*](htt
 | **86** | $4 + \frac{2\sqrt{2}}{3} \approx 4.942809$ | [`verify_86_cubes_exact.py`](open_resolutions_dec2026/verify_86_cubes_exact.py) | [`friedman_86_cubes_isometric.png`](open_resolutions_dec2026/friedman_86_cubes_isometric.png) | 0 / 3,655 overlaps in exact $\mathbb{Q}(\sqrt{2})$; beats $n = 76$ by **+10 cubes** |
 | **156** | $5 + \frac{2\sqrt{2}}{3} \approx 5.942809$ | [`verify_156_cubes_exact.py`](open_resolutions_dec2026/verify_156_cubes_exact.py) | [`friedman_156_cubes_isometric.png`](open_resolutions_dec2026/friedman_156_cubes_isometric.png) | 0 / 12,090 overlaps in exact $\mathbb{Q}(\sqrt{2})$; beats $s = 6$ for $n = 146\text{--}156$ |
 | **258** | $6 + \frac{2\sqrt{2}}{3} \approx 6.942809$ | [`verify_258_cubes_exact.py`](open_resolutions_dec2026/verify_258_cubes_exact.py) | [`friedman_258_cubes_isometric.png`](open_resolutions_dec2026/friedman_258_cubes_isometric.png) | 0 / 33,153 overlaps in exact $\mathbb{Q}(\sqrt{2})$; beats $s = 7$ for $n = 247\text{--}258$ |
+| **397** | $7 + \frac{2\sqrt{2}}{3} \approx 7.942809$ | [`verify_397_cubes_exact.py`](open_resolutions_dec2026/verify_397_cubes_exact.py) | [`friedman_397_cubes_isometric.png`](open_resolutions_dec2026/friedman_397_cubes_isometric.png) | 0 / 78,606 overlaps in exact $\mathbb{Q}(\sqrt{2})$; $m = 7$ quadratic-family packing |
+| **584** | $8 + \frac{2\sqrt{2}}{3} \approx 8.942809$ | [`verify_584_cubes_exact.py`](open_resolutions_dec2026/verify_584_cubes_exact.py) | [`friedman_584_cubes_isometric.png`](open_resolutions_dec2026/friedman_584_cubes_isometric.png) | 0 / 170,236 overlaps in exact $\mathbb{Q}(\sqrt{2})$; $m = 8$ quadratic-family packing |
 
-- **Quadratic Scaling Law**: The family satisfies $N_0(m) \ge m^3 + 6\lfloor(m - 1)^2 / 4\rfloor$ inside $s = m + 2\sqrt{2}/3$, further verified for $m = 7$ (**397** cubes) and $m = 8$ (**584** cubes).
+- **Quadratic Scaling Law & Manuscript**: The family satisfies $N_0(m) \ge m^3 + 6\lfloor(m - 1)^2 / 4\rfloor$ inside $s = m + 2\sqrt{2}/3$ — full proof and analysis in [`2026_Cubes_in_Cubes_Quadratic_Packing.pdf`](open_resolutions_dec2026/2026_Cubes_in_Cubes_Quadratic_Packing.pdf) · [`2026_Cubes_in_Cubes_Quadratic_Packing.tex`](open_resolutions_dec2026/2026_Cubes_in_Cubes_Quadratic_Packing.tex).
 - **Archival / Intermediate Constructions**:
   - Original $n = 35$ record at $s = 3 + 2\sqrt{2}/3$: [`2026_35_Unit_Cubes_Packing.pdf`](open_resolutions_dec2026/2026_35_Unit_Cubes_Packing.pdf), [`verify_35_cubes_exact.py`](open_resolutions_dec2026/verify_35_cubes_exact.py), [`friedman_35_cubes_isometric.png`](open_resolutions_dec2026/friedman_35_cubes_isometric.png), [`friedman_35_cubes_breakdown.png`](open_resolutions_dec2026/friedman_35_cubes_breakdown.png)
   - Intermediate $n = 82$ construction (superseded by $n = 86$): [`2026_82_Unit_Cubes_Packing.pdf`](open_resolutions_dec2026/2026_82_Unit_Cubes_Packing.pdf), [`verify_82_cubes_exact.py`](open_resolutions_dec2026/verify_82_cubes_exact.py), [`friedman_82_cubes_isometric.png`](open_resolutions_dec2026/friedman_82_cubes_isometric.png)
   - Intermediate $n = 155$ construction (superseded by $n = 156$): [`verify_155_cubes_exact.py`](open_resolutions_dec2026/verify_155_cubes_exact.py), [`friedman_155_cubes_isometric.png`](open_resolutions_dec2026/friedman_155_cubes_isometric.png)
 
-### 2. Two *Written on the Wall II* (Graffiti.pc) Graph Theory Conjectures Proved
+### 2. Cross-Platform Verified Records: Packomania, CodeTables.de & LJCR (Dec 2026)
+
+| Platform | Record | Data / Script | Independent Verifier | Verification Summary |
+| :--- | :--- | :--- | :--- | :--- |
+| **Packomania `crc_700`** | $N = 50$: $r = 0.05951402360159298\ldots$ (beats `0.05939183126502771172`)<br>$N = 63$: $r = 0.05339241953276024\ldots$ (beats `0.05333397221530244250`)<br>$N = 67$: $r = 0.05179278614758979\ldots$ (beats `0.05176308676332392962`) | [`packomania_crc700_N50_N63_N67.txt`](open_resolutions_dec2026/packomania_crc700_N50_N63_N67.txt) | [`verify_packomania_crc700.py`](open_resolutions_dec2026/verify_packomania_crc700.py) | 65-digit `mpmath` certification on $[-0.5, 0.5] \times [-0.35, 0.35]$: 0 overlaps, 0 boundary violations across all 3 packings |
+| **CodeTables.de ($\mathbb{F}_5$)** | $[84, 9, 55]_5$ ($A_{55} = 2100$) & punctured $[83, 9, 54]_5$ ($A_{54} = 1372$) | [`codetables_gf5_84_9_55.magma`](open_resolutions_dec2026/codetables_gf5_84_9_55.magma) | [`verify_codetables_gf5_84_9_55.py`](open_resolutions_dec2026/verify_codetables_gf5_84_9_55.py) | Exact rank 9 and exhaustive check of all 488,281 projective codewords (1,953,124 nonzero codewords) |
+| **La Jolla Covering Repository (LJCR)** | $C(45, 14, 3) \le 58$ | [`ljcr_C_45_14_3_b58.txt`](open_resolutions_dec2026/ljcr_C_45_14_3_b58.txt) | [`verify_ljcr_C_45_14_3_b58.py`](open_resolutions_dec2026/verify_ljcr_C_45_14_3_b58.py) | 58 blocks of size 14 covering all $\binom{45}{3} = 14,190$ triples (0 uncovered triples) |
+
+### 3. Two *Written on the Wall II* (Graffiti.pc) Graph Theory Conjectures Proved
 
 | Conjecture | Statement | Files |
 | :--- | :--- | :--- |
 | **Conjecture 290** (2007) | $\gamma_t(G) \le k \cdot \Delta(G)$ for every connected graph $G$ with $n \ge 3$ | [`2026_WOWII_Conjecture_290_LaTeX.pdf`](open_resolutions_dec2026/2026_WOWII_Conjecture_290_LaTeX.pdf) · [`2026_WOWII_Conjecture_290_LaTeX.tex`](open_resolutions_dec2026/2026_WOWII_Conjecture_290_LaTeX.tex) · [`2026_WOWII_Conjecture_290_Proof.pdf`](open_resolutions_dec2026/2026_WOWII_Conjecture_290_Proof.pdf) |
 | **Conjecture 432b** (2010) | $i(G) \le \|V - N(P)\| + \min_v(\mathrm{dist}_{\mathrm{even}}(v) - \mathrm{dist}_{\mathrm{odd}}(v))\cdot\chi_{\mathrm{bipartite}}(G)$ for $n \ge 3$ (31,826 graphs verified) | [`2026_WOWII_Conjecture_432b_LaTeX.pdf`](open_resolutions_dec2026/2026_WOWII_Conjecture_432b_LaTeX.pdf) · [`2026_WOWII_Conjecture_432b_LaTeX.tex`](open_resolutions_dec2026/2026_WOWII_Conjecture_432b_LaTeX.tex) · [`verify_wowii_432b.py`](open_resolutions_dec2026/verify_wowii_432b.py) |
 
-### 3. Seven Open OEIS Conjectures Resolved (Dec 2026)
+### 4. Seven Open OEIS Conjectures Resolved (Dec 2026)
 
 Full proofs and counterexample write-ups are collected in [`OEIS_Comments_Dec2026.md`](open_resolutions_dec2026/OEIS_Comments_Dec2026.md):
 
@@ -69,7 +82,7 @@ Full proofs and counterexample write-ups are collected in [`OEIS_Comments_Dec202
 .
 ├── assets/
 │   └── banner.png               # Dark-mode hero banner
-├── open_resolutions_dec2026/    # 5 Cubes-in-Cubes records, WOW-II 290 & 432b proofs, 7 OEIS resolutions
+├── open_resolutions_dec2026/    # Cubes-in-Cubes (7 packings + paper), Packomania crc_700, CodeTables GF(5), LJCR C(45,14,3), WOW-II 290 & 432b, 7 OEIS resolutions
 ├── proofs/
 │   ├── oeis/                    # 36 Lean 4 proofs & disproofs of OEIS conjectures
 │   ├── wikipedia/               # 10 Lean 4 proofs of Wikipedia theorems & conjectures
