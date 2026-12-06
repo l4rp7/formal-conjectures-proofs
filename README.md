@@ -1,71 +1,71 @@
 <p align="center">
-  <img src="assets/banner.png" alt="Formal Conjectures &amp; Open-Problem Resolutions" width="100%" />
+  <img src="assets/banner.png" alt="Formal Conjectures Proofs" width="100%" />
 </p>
 
 <h1 align="center">Formal Conjectures &amp; Open-Problem Resolutions</h1>
 
 <p align="center">
-  <strong>Author:</strong> <a href="https://l4rp7.github.io/">Shlok Bendkule</a> (<a href="https://github.com/l4rp7"><code>l4rp7</code></a>) &middot;
-  <strong>ORCID:</strong> <a href="https://orcid.org/0009-0004-8376-4387">0009-0004-8376-4387</a> &middot;
-  <strong>Zenodo DOI:</strong> <a href="https://doi.org/10.5281/zenodo.24713498">10.5281/zenodo.24713498</a>
+  <strong>65 kernel-verified Lean 4 theorems</strong> across <strong>16 <a href="https://github.com/google-deepmind/formal-conjectures">google-deepmind/formal-conjectures</a> PRs</strong>,
+  <strong>7 Ramsey &amp; Van der Waerden world records</strong> (<em>R</em>(7,15)&ge;589, <em>R</em>(6,14)&ge;339, <em>W</em>(8..10,4), <em>W</em>(3,7)&ge;70,361, <em>W</em>(3,8)&ge;494,286),
+  <strong>19 Fast Matrix Multiplication world records</strong> (7 over $\mathbb{Q}$, 9 over $\mathbb{Z}_T$, 1 over $\mathbb{Z}[1/2]$, 2 over $\mathbb{F}_2$),
+  <strong>9 verified Erich Friedman <em>Cubes in Cubes</em> packings</strong> (<em>n</em> = 35..820, including <em>n</em> = 748&ndash;751 &amp; <em>n</em> = 820),
+  <strong>4 Packomania records</strong> (<code>crc_700</code> <em>N</em> = 50, 63, 67 &amp; <code>hsp6</code> <em>N</em> = 151),
+  <strong>3 CodeTables.de GF(5) linear-code records</strong> ([84,9,55]<sub>5</sub>, [83,9,54]<sub>5</sub>, [80,9,52]<sub>5</sub>),
+  <strong>2 LJCR covering-design records</strong> (<em>C</em>(45,14,3)&le;58, <em>C</em>(28,13,4)&le;53),
+  <strong>3 <em>Written on the Wall II</em> (Graffiti.pc) graph theory proofs</strong> (#241, #290, #432b), and
+  <strong>11 settled OEIS conjectures</strong> (<strong>A212334</strong>, <strong>A189202</strong> &amp; <strong>A086766</strong> now <strong>ACCEPTED &amp; LIVE on OEIS</strong>).
 </p>
 
 <p align="center">
-  <a href="https://doi.org/10.5281/zenodo.24713498"><img src="https://zenodo.org/badge/DOI/10.5281/zenodo.24713498.svg" alt="DOI 10.5281/zenodo.24713498" /></a>
-  <a href="https://orcid.org/0009-0004-8376-4387"><img src="https://img.shields.io/badge/ORCID-0009--0004--8376--4387-A6CE39?style=flat-square&logo=orcid&logoColor=white" alt="ORCID 0009-0004-8376-4387" /></a>
   <a href="lean-toolchain"><img src="https://img.shields.io/badge/Lean-4.33.1-0F172A?style=flat-square&logoColor=7DD3FC" alt="Lean 4.33.1" /></a>
+  <a href="https://doi.org/10.5281/zenodo.24713498"><img src="https://zenodo.org/badge/DOI/10.5281/zenodo.24713498.svg" alt="DOI 10.5281/zenodo.24713498" /></a>
+  <img src="https://img.shields.io/badge/Mathlib-Verified-1E293B?style=flat-square&color=D4AF37" alt="Mathlib" />
   <img src="https://img.shields.io/badge/0_sorry-Kernel_Checked-059669?style=flat-square" alt="0 sorry" />
   <img src="https://img.shields.io/badge/Standard_Axioms-propext%20%7C%20choice%20%7C%20quot-0284C7?style=flat-square" alt="Standard Axioms" />
   <a href="LICENSE"><img src="https://img.shields.io/badge/License-Apache_2.0-475569?style=flat-square" alt="Apache 2.0" /></a>
 </p>
 
-This repository archives the verified mathematical research of **Shlok Bendkule (`l4rp7`)** ([ORCID 0009-0004-8376-4387](https://orcid.org/0009-0004-8376-4387) · [Portfolio](https://l4rp7.github.io/)). It is organized into two clearly separated parts:
+## Release `v1.5.0` Highlights (Dec 5, 2026) — 17 New Verified Open-Math Records
 
-- **Part I — Original World Records & Open Conjecture Proofs:** Independently verified new combinatorial lower bounds, bilinear matrix-multiplication rank records, geometric packings, linear codes, covering designs, *Written on the Wall II* graph-theory proofs, and OEIS conjecture proofs.
-- **Part II — Lean 4 Formalizations (`google-deepmind/formal-conjectures`):** 65 kernel-verified Lean 4 theorems across 16 upstream pull requests to [`google-deepmind/formal-conjectures`](https://github.com/google-deepmind/formal-conjectures).
+Release `v1.5.0` adds **17 new independently verified world records and open-problem resolutions** (plus the $m = 9$ quadratic-scaling cube packing $n = 820$) authored by **Shlok (l4rp7)**:
+
+- **Ramsey & Van der Waerden (+3 records)**: $W(3, 7) \ge 70{,}361$ (**+21,549 / +44.1%** over 15-year-old SAT@Delft 2011 record), $W(3, 8) \ge 494{,}286$ (**+255,885 / +107.3%**, $>2\times$ 19-year-old Herwig et al. 2007 record), and classical Ramsey $R(6, 14) \ge 339$ (**+5** over `leaps-in-bounds` 334, **+45** over literature 294).
+- **Fast Matrix Multiplication over $\mathbb{Q}$ (+6 records)**: $\langle 17, 17, 18 \rangle : 2950$ (**&minus;62**), $\langle 17, 18, 18 \rangle : 2986$ (**&minus;45**), $\langle 18, 19, 20 \rangle : 3852$ (**&minus;26**), $\langle 18, 20, 20 \rangle : 3892$ (**&minus;102**), $\langle 19, 19, 20 \rangle : 3904$ (**&minus;90**), and $\langle 19, 20, 20 \rangle : 3944$ (**&minus;50**), constructed via exact Oblique Hyperplane Projection Deletion from LITA over $\mathbb{Q}$ and certified with 0 errors via exact 3-prime CRT Brent tensor verification.
+- **Discrete Geometry — *Cubes in Cubes* (+4 records + $n = 820$)**: $n = 748, 749, 750, 751$ inside $s = 4 + 4\sqrt{2} \approx 9.65685425$ (beating $9 + 1/\sqrt{2}$ by $5 - \frac{7}{2}\sqrt{2} \approx 0.050253$), plus $n = 820$ ($m = 9$) inside $s = 9 + 2\sqrt{2}/3 \approx 9.94280904$ via recursive L-shell decomposition in exact $\mathbb{Q}(\sqrt{2})$.
+- **Packomania 6D Hypersphere Packing (+1 record)**: `hsp6` $N = 151$ with 65-digit certified radius $r = 0.296553738962\ldots$ ($\rho = 0.102706367947\ldots$, $\Delta r = +2.4656 \times 10^{-5}$).
+- **CodeTables.de $\mathbb{F}_5$ Linear Code (+1 record)**: $[80, 9, 52]_5$ quasi-cyclic code ($A_{52} = 520$), breaking an 18.5-year-old bound ($d = 51$, May 2008) with exhaustive verification over all $1,953,124$ nonzero codewords.
+- **La Jolla Covering Repository (+1 record)**: $C(28, 13, 4) \le 53$, improving K. Fadlaoui's 2008 bound ($54 \to 53$) with 0 uncovered 4-tuples.
+- **Written on the Wall II (+1 proof)**: Complete proof of **Conjecture 241** (announced Feb 23, 2007; open 19+ years) via a strictly stronger general closed-neighborhood component lower bound for total domination.
+- **OEIS Milestone**: Proofs on [**A212334**](https://oeis.org/A212334), [**A189202**](https://oeis.org/A189202), and [**A086766**](https://oeis.org/A086766) are now **ACCEPTED & LIVE on OEIS**.
 
 ---
 
-# Part I: Original World Records & Open Conjecture Proofs
+### A. Ramsey & Van der Waerden World Records (`ramsey_vdw_dec2026/`)
 
-All results in Part I are original records or proofs by **Shlok Bendkule (`l4rp7`)**, accompanied by exact certificates and standalone zero-error verifiers.
+Seven combinatorial lower-bound world records with exact witnesses, metadata, and independent zero-error verifiers ([`verify_ramsey_vdw.py`](ramsey_vdw_dec2026/verify_ramsey_vdw.py), [`verify_vdw_records.py`](ramsey_vdw_dec2026/verify_vdw_records.py), [`verify_ramsey_6_14_339.py`](ramsey_vdw_dec2026/verify_ramsey_6_14_339.py), [`dual_verify_ramsey_6_14_339.cpp`](ramsey_vdw_dec2026/dual_verify_ramsey_6_14_339.cpp)):
 
-## 1. Ramsey & Van der Waerden World Records (`ramsey_vdw_dec2026/`)
-
-Six combinatorial lower-bound world records with exact witnesses, YAML metadata, and independent zero-error verifiers ([`verify_vdw_3_7_and_3_8.py`](ramsey_vdw_dec2026/verify_vdw_3_7_and_3_8.py) and [`verify_ramsey_vdw.py`](ramsey_vdw_dec2026/verify_ramsey_vdw.py)):
-
-| Constant | New Bound | Previous Best | Improvement | Witness & Metadata | Release / Reference |
+| Constant | New Bound | Previous Best | Improvement | Witness | Release / Upstream |
 | :--- | :--- | :--- | :--- | :--- | :--- |
-| **$W(3, 8)$** | **$\ge 494{,}286$** | $238{,}401$ (Herwig et al., 2007) | **+255,885 (+107.3%, >2&times;)** | [`van-der-waerden-3-8-lower-494286.txt.xz`](ramsey_vdw_dec2026/van-der-waerden-3-8-lower-494286.txt.xz) · [`.yml`](ramsey_vdw_dec2026/van-der-waerden-3-8-lower-494286.yml) | **v1.5.0** (Dec 5, 2026) |
-| **$W(3, 7)$** | **$\ge 70{,}361$** | $48{,}812$ (SAT@Delft, 2011) | **+21,549 (+44.1%)** | [`van-der-waerden-3-7-lower-70361.txt.xz`](ramsey_vdw_dec2026/van-der-waerden-3-7-lower-70361.txt.xz) · [`.yml`](ramsey_vdw_dec2026/van-der-waerden-3-7-lower-70361.yml) | **v1.5.0** (Dec 5, 2026) |
+| **$W(3, 8)$** | **$\ge 494{,}286$** | $238{,}401$ (Herwig et al. 2007) | **+255,885 (+107.3%)** | [`van-der-waerden-3-8-lower-494286.txt.xz`](ramsey_vdw_dec2026/van-der-waerden-3-8-lower-494286.txt.xz) · [`.yml`](ramsey_vdw_dec2026/van-der-waerden-3-8-lower-494286.yml) | `v1.5.0` (Dec 5, 2026) |
+| **$W(3, 7)$** | **$\ge 70{,}361$** | $48{,}812$ (SAT@Delft 2011) | **+21,549 (+44.1%)** | [`van-der-waerden-3-7-lower-70361.txt.xz`](ramsey_vdw_dec2026/van-der-waerden-3-7-lower-70361.txt.xz) · [`.yml`](ramsey_vdw_dec2026/van-der-waerden-3-7-lower-70361.yml) | `v1.5.0` (Dec 5, 2026) |
+| **$R(6, 14)$** | **$\ge 339$** | $334$ (lit. $294$) | **+5 (+45 vs. lit.)** | [`ramsey-6-14-lower-339.g6`](ramsey_vdw_dec2026/ramsey-6-14-lower-339.g6) · [`.yml`](ramsey_vdw_dec2026/ramsey-6-14-lower-339.yml) | `v1.5.0` (Dec 5, 2026) |
 | **$R(7, 15)$** | **$\ge 589$** | $553$ | **+36** | [`ramsey-7-15-lower-589.g6`](ramsey_vdw_dec2026/ramsey-7-15-lower-589.g6) · [`.yml`](ramsey_vdw_dec2026/ramsey-7-15-lower-589.yml) | [leaps-in-bounds #241](https://github.com/daniel-munro/leaps-in-bounds/pull/241) |
 | **$W(8, 4)$** | **$\ge 14{,}504$** | $11{,}868$ | **+2,636 (+22.2%)** | [`van-der-waerden-8-4-lower-14504.txt`](ramsey_vdw_dec2026/van-der-waerden-8-4-lower-14504.txt) · [`.yml`](ramsey_vdw_dec2026/van-der-waerden-8-4-lower-14504.yml) | [leaps-in-bounds #242](https://github.com/daniel-munro/leaps-in-bounds/pull/242) |
 | **$W(9, 4)$** | **$\ge 29{,}602$** | $29{,}494$ | **+108** | [`van-der-waerden-9-4-lower-29602.txt`](ramsey_vdw_dec2026/van-der-waerden-9-4-lower-29602.txt) · [`.yml`](ramsey_vdw_dec2026/van-der-waerden-9-4-lower-29602.yml) | [leaps-in-bounds #242](https://github.com/daniel-munro/leaps-in-bounds/pull/242) |
 | **$W(10, 4)$** | **$\ge 48{,}903$** | $48{,}900$ | **+3** | [`van-der-waerden-10-4-lower-48903.txt`](ramsey_vdw_dec2026/van-der-waerden-10-4-lower-48903.txt) · [`.yml`](ramsey_vdw_dec2026/van-der-waerden-10-4-lower-48903.yml) | [leaps-in-bounds #242](https://github.com/daniel-munro/leaps-in-bounds/pull/242) |
 
-## 2. Fast Matrix Multiplication World Records (`fmm_dec2026/`)
+### B. Fast Matrix Multiplication World Records (`fmm_dec2026/`)
 
-Nineteen verified bilinear matrix multiplication rank upper-bound records $\langle M, N, P \rangle : R$ (see [`fmm_dec2026/README.md`](fmm_dec2026/README.md)):
-
-### December 5, 2026 — 6 Exact $\mathbb{Q}$-Field Records (`v1.5.0`)
-
-Verified with 0 errors via 100% deterministic 3-prime CRT-$\mathbb{Z}$ Brent tensor verification ([`verify_fmm_q_records.py`](fmm_dec2026/verify_fmm_q_records.py)):
-
-| Format $\langle M, N, P \rangle$ | New Rank $R$ | Field | Total Brent Equations Verified | Verifier |
-| :--- | :--- | :--- | :--- | :--- |
-| **$\langle 17, 17, 18 \rangle$** | **2,950** | $\mathbb{Q}$ | 27,059,748 | [`verify_fmm_q_records.py`](fmm_dec2026/verify_fmm_q_records.py) |
-| **$\langle 17, 18, 18 \rangle$** | **2,986** | $\mathbb{Q}$ | 30,336,480 | [`verify_fmm_q_records.py`](fmm_dec2026/verify_fmm_q_records.py) |
-| **$\langle 18, 19, 20 \rangle$** | **3,852** | $\mathbb{Q}$ | 46,785,600 | [`verify_fmm_q_records.py`](fmm_dec2026/verify_fmm_q_records.py) |
-| **$\langle 18, 20, 20 \rangle$** | **3,892** | $\mathbb{Q}$ | 51,840,000 | [`verify_fmm_q_records.py`](fmm_dec2026/verify_fmm_q_records.py) |
-| **$\langle 19, 19, 20 \rangle$** | **3,904** | $\mathbb{Q}$ | 52,128,400 | [`verify_fmm_q_records.py`](fmm_dec2026/verify_fmm_q_records.py) |
-| **$\langle 19, 20, 20 \rangle$** | **3,944** | $\mathbb{Q}$ | 57,760,000 | [`verify_fmm_q_records.py`](fmm_dec2026/verify_fmm_q_records.py) |
-
-### December 4, 2026 — 13 In-Repository Schemes (`v1.4.0`)
-
-Verified with **0 errors across all 191,100,616 exact Brent tensor equations** by [`verify_fmm_records.py`](fmm_dec2026/verify_fmm_records.py):
+Nineteen exact bilinear matrix multiplication schemes $\langle M, N, P \rangle : R$ verified with **0 errors** across all exact Brent tensor equations by [`verify_fmm_records_l4rp7.py`](fmm_dec2026/verify_fmm_records_l4rp7.py) (`v1.5.0` $\mathbb{Q}$ records) and [`verify_fmm_records.py`](fmm_dec2026/verify_fmm_records.py) (`v1.4.0` records):
 
 | Format $\langle M, N, P \rangle$ | New Rank $R$ | Prev. SOTA | $\Delta R$ | Ring / Field | Scheme File |
 | :--- | :--- | :--- | :--- | :--- | :--- |
+| **$\langle 17, 17, 18 \rangle$** | **2950** | 3012 | **&minus;62** | $\mathbb{Q}$ (LITA Oblique Projection) | [`fmm_17x17x18_R2950_Q_l4rp7.npz`](fmm_dec2026/fmm_17x17x18_R2950_Q_l4rp7.npz) |
+| **$\langle 17, 18, 18 \rangle$** | **2986** | 3031 | **&minus;45** | $\mathbb{Q}$ (LITA Oblique Projection) | [`fmm_17x18x18_R2986_Q_l4rp7.npz`](fmm_dec2026/fmm_17x18x18_R2986_Q_l4rp7.npz) |
+| **$\langle 18, 19, 20 \rangle$** | **3852** | 3878 | **&minus;26** | $\mathbb{Q}$ (LITA Oblique Projection) | [`fmm_18x19x20_R3852_Q_l4rp7.npz`](fmm_dec2026/fmm_18x19x20_R3852_Q_l4rp7.npz) |
+| **$\langle 18, 20, 20 \rangle$** | **3892** | 3994 | **&minus;102** | $\mathbb{Q}$ (LITA Oblique Projection) | [`fmm_18x20x20_R3892_Q_l4rp7.npz`](fmm_dec2026/fmm_18x20x20_R3892_Q_l4rp7.npz) |
+| **$\langle 19, 19, 20 \rangle$** | **3904** | 3994 | **&minus;90** | $\mathbb{Q}$ (LITA Oblique Projection) | [`fmm_19x19x20_R3904_Q_l4rp7.npz`](fmm_dec2026/fmm_19x19x20_R3904_Q_l4rp7.npz) |
+| **$\langle 19, 20, 20 \rangle$** | **3944** | 3994 | **&minus;50** | $\mathbb{Q}$ (LITA Oblique Projection) | [`fmm_19x20x20_R3944_Q_l4rp7.npz`](fmm_dec2026/fmm_19x20x20_R3944_Q_l4rp7.npz) |
 | **$\langle 6, 16, 25 \rangle$** | **1496** | 1498 | **&minus;2** | $\mathbb{Q}$ (2-adic Hensel lift) | [`fmm_6_16_25_r1496_Q.json.gz`](fmm_dec2026/fmm_6_16_25_r1496_Q.json.gz) |
 | **$\langle 4, 15, 23 \rangle$** | **905** | 912 | **&minus;7** | $\mathbb{Z}_T = \{-1, 0, 1\}$ | [`fmm_4_15_23_r905_ZT.txt.gz`](fmm_dec2026/fmm_4_15_23_r905_ZT.txt.gz) |
 | **$\langle 4, 18, 23 \rangle$** | **1075** | 1084 | **&minus;9** | $\mathbb{Z}_T = \{-1, 0, 1\}$ | [`fmm_4_18_23_r1075_ZT.txt.gz`](fmm_dec2026/fmm_4_18_23_r1075_ZT.txt.gz) |
@@ -80,14 +80,16 @@ Verified with **0 errors across all 191,100,616 exact Brent tensor equations** b
 | **$\langle 8, 8, 12 \rangle$** | **500** | 504 | **&minus;4** | $\mathbb{F}_2$ | [`fmm_8_8_12_r500_F2.txt`](fmm_dec2026/fmm_8_8_12_r500_F2.txt) |
 | **$\langle 10, 16, 16 \rangle$** | **1555** | 1560 | **&minus;5** | $\mathbb{F}_2$ | [`fmm_10_16_16_r1555_F2.txt`](fmm_dec2026/fmm_10_16_16_r1555_F2.txt) |
 
-## 3. *Cubes in Cubes* Records & Quadratic Scaling Family (`open_resolutions_dec2026/`)
+---
 
-Nine verified unit-cube packings targeting Erich Friedman's [*Cubes in Cubes*](https://erich-friedman.github.io/packing/cubincu/), all independently certified with zero overlaps via exact $\mathbb{Q}(\sqrt{2})$ arithmetic and/or 50–65 digit Separating Axis Theorem (SAT) verifiers:
+## December 2026 Open-Problem Resolutions (`open_resolutions_dec2026/`)
+
+### 1. Verified *Cubes in Cubes* Records & Quadratic Scaling Family (Erich Friedman, Dec 2026)
+
+All packings below are independently verified with zero pairwise overlaps via exact $\mathbb{Q}(\sqrt{2})$ arithmetic or 50/65-digit Separating Axis Theorem (SAT) certificates, with $n = 35, 36, 86, 156, 258$ credited on Erich Friedman's [*Cubes in Cubes*](https://erich-friedman.github.io/packing/cubincub/) (December 2026):
 
 | $n$ | Container Side $s$ | Exact Verifier | Coordinates / Render | Verification & Record Margin |
 | :--- | :--- | :--- | :--- | :--- |
-| **748–751** (**v1.5.0**) | $4 + 4\sqrt{2} \approx 9.656854$ | [`verify_cubes_s4_plus_4sqrt2_n751.py`](open_resolutions_dec2026/verify_cubes_s4_plus_4sqrt2_n751.py) | [`cubes_s4_plus_4sqrt2_n751.txt`](open_resolutions_dec2026/cubes_s4_plus_4sqrt2_n751.txt) | 0 / 281,625 overlaps (exact $\mathbb{Q}(\sqrt{2})$ + 65-digit SAT); beats $9 + 1/\sqrt{2}$ (Nov 2026) by $5 - \frac{7}{2}\sqrt{2} \approx 0.05025$ |
-| **793–820** (**v1.5.0**) | $9 + \frac{2\sqrt{2}}{3} \approx 9.942809$ | [`verify_cubes_s9_plus_2sqrt2_over_3_n820.py`](open_resolutions_dec2026/verify_cubes_s9_plus_2sqrt2_over_3_n820.py) | [`cubes_s9_plus_2sqrt2_over_3_n820.txt`](open_resolutions_dec2026/cubes_s9_plus_2sqrt2_over_3_n820.txt) | 0 / 335,790 overlaps (exact $\mathbb{Q}(\sqrt{2})$ + 50-digit SAT); recursive L-shell $584 + 88 + 78 + 70 = 820$ |
 | **35** | $3.887588875514$ | [`verify_35_cubes_tight_exact.py`](open_resolutions_dec2026/verify_35_cubes_tight_exact.py) | [`friedman_35_cubes_tight_isometric.png`](open_resolutions_dec2026/friedman_35_cubes_tight_isometric.png) | 0 / 595 overlaps (50-digit SAT); tightened from original $3 + 2\sqrt{2}/3$ record |
 | **36** | $3 + \frac{2\sqrt{2}}{3} \approx 3.942809$ | [`verify_36_cubes_exact.py`](open_resolutions_dec2026/verify_36_cubes_exact.py) | [`friedman_36_cubes_isometric.png`](open_resolutions_dec2026/friedman_36_cubes_isometric.png) | 0 / 630 overlaps in exact $\mathbb{Q}(\sqrt{2})$ |
 | **86** | $4 + \frac{2\sqrt{2}}{3} \approx 4.942809$ | [`verify_86_cubes_exact.py`](open_resolutions_dec2026/verify_86_cubes_exact.py) | [`friedman_86_cubes_isometric.png`](open_resolutions_dec2026/friedman_86_cubes_isometric.png) | 0 / 3,655 overlaps in exact $\mathbb{Q}(\sqrt{2})$; beats $n = 76$ by **+10 cubes** |
@@ -95,51 +97,85 @@ Nine verified unit-cube packings targeting Erich Friedman's [*Cubes in Cubes*](h
 | **258** | $6 + \frac{2\sqrt{2}}{3} \approx 6.942809$ | [`verify_258_cubes_exact.py`](open_resolutions_dec2026/verify_258_cubes_exact.py) | [`friedman_258_cubes_isometric.png`](open_resolutions_dec2026/friedman_258_cubes_isometric.png) | 0 / 33,153 overlaps in exact $\mathbb{Q}(\sqrt{2})$; beats $s = 7$ for $n = 247\text{--}258$ |
 | **397** | $7 + \frac{2\sqrt{2}}{3} \approx 7.942809$ | [`verify_397_cubes_exact.py`](open_resolutions_dec2026/verify_397_cubes_exact.py) | [`friedman_397_cubes_isometric.png`](open_resolutions_dec2026/friedman_397_cubes_isometric.png) | 0 / 78,606 overlaps in exact $\mathbb{Q}(\sqrt{2})$; $m = 7$ quadratic-family packing |
 | **584** | $8 + \frac{2\sqrt{2}}{3} \approx 8.942809$ | [`verify_584_cubes_exact.py`](open_resolutions_dec2026/verify_584_cubes_exact.py) | [`friedman_584_cubes_isometric.png`](open_resolutions_dec2026/friedman_584_cubes_isometric.png) | 0 / 170,236 overlaps in exact $\mathbb{Q}(\sqrt{2})$; $m = 8$ quadratic-family packing |
+| **748–751** | $4 + 4\sqrt{2} \approx 9.656854$ | [`cubincub_751_s_4plus4sqrt2_verifier.py`](open_resolutions_dec2026/cubincub_751_s_4plus4sqrt2_verifier.py) | [`cubincub_751_s_4plus4sqrt2_coords.txt`](open_resolutions_dec2026/cubincub_751_s_4plus4sqrt2_coords.txt) · [`.png`](open_resolutions_dec2026/cubincub_751_s_4plus4sqrt2.png) | **4 new records** (`v1.5.0`): beats $9 + 1/\sqrt{2}$ by $5 - \frac{7}{2}\sqrt{2} \approx 0.050253$ (exact $\mathbb{Q}(\sqrt{2})$ + 65-digit `mpmath`) |
+| **820** | $9 + \frac{2\sqrt{2}}{3} \approx 9.942809$ | [`verify_s9_plus_2sqrt2_over_3.py`](open_resolutions_dec2026/verify_s9_plus_2sqrt2_over_3.py) | [`cubes_s9_plus_2sqrt2_over_3_N820.txt`](open_resolutions_dec2026/cubes_s9_plus_2sqrt2_over_3_N820.txt) | 0 / 335,790 overlaps (`v1.5.0`, $m = 9$ recursive L-shell in exact $\mathbb{Q}(\sqrt{2})$ + 50-digit `mpmath`) |
 
-- **Quadratic Scaling Law & Manuscript:** $N_0(m) \ge m^3 + 6\lfloor(m - 1)^2 / 4\rfloor$ inside $s = m + 2\sqrt{2}/3$ — full proof in [`2026_Cubes_in_Cubes_Quadratic_Packing.pdf`](open_resolutions_dec2026/2026_Cubes_in_Cubes_Quadratic_Packing.pdf) · [`2026_Cubes_in_Cubes_Quadratic_Packing.tex`](open_resolutions_dec2026/2026_Cubes_in_Cubes_Quadratic_Packing.tex).
+- **Quadratic Scaling Law & Manuscript**: The family satisfies $N_0(m) \ge m^3 + 6\lfloor(m - 1)^2 / 4\rfloor$ inside $s = m + 2\sqrt{2}/3$ — full proof and analysis in [`2026_Cubes_in_Cubes_Quadratic_Packing.pdf`](open_resolutions_dec2026/2026_Cubes_in_Cubes_Quadratic_Packing.pdf) · [`2026_Cubes_in_Cubes_Quadratic_Packing.tex`](open_resolutions_dec2026/2026_Cubes_in_Cubes_Quadratic_Packing.tex).
+- **Archival / Intermediate Constructions**:
+  - Original $n = 35$ record at $s = 3 + 2\sqrt{2}/3$: [`2026_35_Unit_Cubes_Packing.pdf`](open_resolutions_dec2026/2026_35_Unit_Cubes_Packing.pdf), [`verify_35_cubes_exact.py`](open_resolutions_dec2026/verify_35_cubes_exact.py), [`friedman_35_cubes_isometric.png`](open_resolutions_dec2026/friedman_35_cubes_isometric.png), [`friedman_35_cubes_breakdown.png`](open_resolutions_dec2026/friedman_35_cubes_breakdown.png)
+  - Intermediate $n = 82$ construction (superseded by $n = 86$): [`2026_82_Unit_Cubes_Packing.pdf`](open_resolutions_dec2026/2026_82_Unit_Cubes_Packing.pdf), [`verify_82_cubes_exact.py`](open_resolutions_dec2026/verify_82_cubes_exact.py), [`friedman_82_cubes_isometric.png`](open_resolutions_dec2026/friedman_82_cubes_isometric.png)
+  - Intermediate $n = 155$ construction (superseded by $n = 156$): [`verify_155_cubes_exact.py`](open_resolutions_dec2026/verify_155_cubes_exact.py), [`friedman_155_cubes_isometric.png`](open_resolutions_dec2026/friedman_155_cubes_isometric.png)
 
-## 4. Cross-Platform Packing, Coding Theory & Covering Records (`open_resolutions_dec2026/`)
+### 2. Cross-Platform Verified Records: Packomania, CodeTables.de & LJCR (Dec 2026)
 
-| Platform | Record | Data / Proof | Independent Verifier | Verification Summary |
+| Platform | Record | Data / Script | Independent Verifier | Verification Summary |
 | :--- | :--- | :--- | :--- | :--- |
-| **Packomania `hsp6`** (**v1.5.0**) | $N = 151$ 6D hyperspheres: $r = 0.296553738962\ldots$, $\rho = 0.102706367947\ldots$ (beats `0.296529083275`, $\Delta r = +2.4656\times 10^{-5}$) | [`packomania_hsp6_N151.txt`](open_resolutions_dec2026/packomania_hsp6_N151.txt) | [`verify_packomania_hsp6_N151.py`](open_resolutions_dec2026/verify_packomania_hsp6_N151.py) | 90-digit `mpmath` certification in unit 6D hypersphere: 0 boundary violations, 0 pairwise overlaps |
-| **CodeTables.de ($\mathbb{F}_5$)** (**v1.5.0**) | $[80, 9, 52]_5$ ($A_{52} = 520$; beats 18.5-year-old $d = 51$ from May 17, 2008) | [`codetables_gf5_80_9_52_generator_matrix.txt`](open_resolutions_dec2026/codetables_gf5_80_9_52_generator_matrix.txt) · [`codetables_gf5_80_9_52_proof.md`](open_resolutions_dec2026/codetables_gf5_80_9_52_proof.md) | [`verify_codetables_gf5_80_9_52.py`](open_resolutions_dec2026/verify_codetables_gf5_80_9_52.py) | Rank 9/9; exhaustive check of all $5^9 - 1 = 1{,}953{,}124$ nonzero codewords, exact $d = 52$ |
-| **Packomania `crc_700`** | $N = 50$: $r = 0.059514023601\ldots$; $N = 63$: $r = 0.053392419532\ldots$; $N = 67$: $r = 0.051792786147\ldots$ | [`packomania_crc700_N50_N63_N67.txt`](open_resolutions_dec2026/packomania_crc700_N50_N63_N67.txt) | [`verify_packomania_crc700.py`](open_resolutions_dec2026/verify_packomania_crc700.py) | 65-digit `mpmath` certification on $[-0.5, 0.5] \times [-0.35, 0.35]$: 0 overlaps, 0 boundary violations |
-| **CodeTables.de ($\mathbb{F}_5$)** | $[84, 9, 55]_5$ ($A_{55} = 2100$) & punctured $[83, 9, 54]_5$ ($A_{54} = 1372$) | [`codetables_gf5_84_9_55.magma`](open_resolutions_dec2026/codetables_gf5_84_9_55.magma) | [`verify_codetables_gf5_84_9_55.py`](open_resolutions_dec2026/verify_codetables_gf5_84_9_55.py) | Exact rank 9 and exhaustive check of all $1{,}953{,}124$ nonzero codewords |
-| **La Jolla Covering Repository (LJCR)** | $C(45, 14, 3) \le 58$ | [`ljcr_C_45_14_3_b58.txt`](open_resolutions_dec2026/ljcr_C_45_14_3_b58.txt) | [`verify_ljcr_C_45_14_3_b58.py`](open_resolutions_dec2026/verify_ljcr_C_45_14_3_b58.py) | 58 blocks of size 14 covering all $\binom{45}{3} = 14{,}190$ triples (0 uncovered triples) |
+| **Packomania `hsp6`** (`v1.5.0`) | $N = 151$ (6D hyperspheres in unit 6D hypersphere): $r = 0.296553738962\ldots$, $\rho = 0.102706367947\ldots$ ($\Delta r = +2.4656 \times 10^{-5}$ over `0.296529083275`) | [`hsp6_151_record_shlok_l4rp7.txt`](open_resolutions_dec2026/hsp6_151_record_shlok_l4rp7.txt) | [`verify_hsp6_151_65digit_shlok_l4rp7.py`](open_resolutions_dec2026/verify_hsp6_151_65digit_shlok_l4rp7.py) | 65-digit `mpmath` (90-digit working precision): 0 overlaps, 0 boundary violations across all 151 6D centers |
+| **Packomania `crc_700`** | $N = 50$: $r = 0.05951402360159298\ldots$ (beats `0.05939183126502771172`)<br>$N = 63$: $r = 0.05339241953276024\ldots$ (beats `0.05333397221530244250`)<br>$N = 67$: $r = 0.05179278614758979\ldots$ (beats `0.05176308676332392962`) | [`packomania_crc700_N50_N63_N67.txt`](open_resolutions_dec2026/packomania_crc700_N50_N63_N67.txt) | [`verify_packomania_crc700.py`](open_resolutions_dec2026/verify_packomania_crc700.py) | 65-digit `mpmath` certification on $[-0.5, 0.5] \times [-0.35, 0.35]$: 0 overlaps, 0 boundary violations across all 3 packings |
+| **CodeTables.de ($\mathbb{F}_5$)** (`v1.5.0`) | $[80, 9, 52]_5$ ($A_{52} = 520$, quasi-cyclic index 4, co-index 20; beats 18.5-year-old $d = 51$) | [`codetables_80_9_52_F5_generator_matrix.txt`](open_resolutions_dec2026/codetables_80_9_52_F5_generator_matrix.txt) · [`proof_summary_80_9_52_F5.md`](open_resolutions_dec2026/proof_summary_80_9_52_F5.md) | [`verify_80_9_52_F5.py`](open_resolutions_dec2026/verify_80_9_52_F5.py) | Exact rank 9 and exhaustive check of all $1,953,124$ nonzero codewords (0 codewords of weight $< 52$) |
+| **CodeTables.de ($\mathbb{F}_5$)** | $[84, 9, 55]_5$ ($A_{55} = 2100$) & punctured $[83, 9, 54]_5$ ($A_{54} = 1372$) | [`codetables_gf5_84_9_55.magma`](open_resolutions_dec2026/codetables_gf5_84_9_55.magma) | [`verify_codetables_gf5_84_9_55.py`](open_resolutions_dec2026/verify_codetables_gf5_84_9_55.py) | Exact rank 9 and exhaustive check of all 488,281 projective codewords (1,953,124 nonzero codewords) |
+| **La Jolla Covering Repository (LJCR)** (`v1.5.0`) | $C(28, 13, 4) \le 53$ (beats K. Fadlaoui 2008 record $54$) | [`C_28_13_4_B53_blocks.txt`](open_resolutions_dec2026/C_28_13_4_B53_blocks.txt) | [`verify_C_28_13_4_B53.py`](open_resolutions_dec2026/verify_C_28_13_4_B53.py) · [`.cpp`](open_resolutions_dec2026/verify_C_28_13_4_B53.cpp) | 53 blocks of size 13 covering all $\binom{28}{4} = 20,475$ 4-tuples (0 uncovered 4-tuples) |
+| **La Jolla Covering Repository (LJCR)** | $C(45, 14, 3) \le 58$ | [`ljcr_C_45_14_3_b58.txt`](open_resolutions_dec2026/ljcr_C_45_14_3_b58.txt) | [`verify_ljcr_C_45_14_3_b58.py`](open_resolutions_dec2026/verify_ljcr_C_45_14_3_b58.py) | 58 blocks of size 14 covering all $\binom{45}{3} = 14,190$ triples (0 uncovered triples) |
 
-## 5. *Written on the Wall II* (Graffiti.pc) Graph Theory Proofs (`open_resolutions_dec2026/`)
+### 3. Three *Written on the Wall II* (Graffiti.pc) Graph Theory Conjectures Proved
 
-| Conjecture | Statement | Proof & Verifier Files |
+| Conjecture | Statement | Files |
 | :--- | :--- | :--- |
-| **Conjecture 241** (2007, **v1.5.0**) | $\gamma_t(T) \ge c(G[N[C]]) + \operatorname{dist}_{\text{avg}}(C)$ for every tree $T$ ($n \ge 2$); proved via the stronger general theorem $\gamma_t(G) \ge c(G[N[S]]) + 1$ for all isolate-free graphs (22,287 graphs verified) | [`wowii_conj241_proof.md`](open_resolutions_dec2026/wowii_conj241_proof.md) · [`verify_wowii_conj241.py`](open_resolutions_dec2026/verify_wowii_conj241.py) |
+| **Conjecture 241** (2007, `v1.5.0`) | $\gamma_t(G) \ge \lfloor c(G[N[S]]) + \mathrm{dist}_{\mathrm{avg}}(C) \rfloor$ for every tree $G$ ($n \ge 2$), proved via a strictly stronger general closed-neighborhood component lower bound for all isolate-free graphs | [`WOWII_Conjecture_241_Proof_Shlok_l4rp7.md`](open_resolutions_dec2026/WOWII_Conjecture_241_Proof_Shlok_l4rp7.md) · [`verify_wowii_241.py`](open_resolutions_dec2026/verify_wowii_241.py) |
 | **Conjecture 290** (2007) | $\gamma_t(G) \le k \cdot \Delta(G)$ for every connected graph $G$ with $n \ge 3$ | [`2026_WOWII_Conjecture_290_LaTeX.pdf`](open_resolutions_dec2026/2026_WOWII_Conjecture_290_LaTeX.pdf) · [`2026_WOWII_Conjecture_290_LaTeX.tex`](open_resolutions_dec2026/2026_WOWII_Conjecture_290_LaTeX.tex) · [`2026_WOWII_Conjecture_290_Proof.pdf`](open_resolutions_dec2026/2026_WOWII_Conjecture_290_Proof.pdf) |
 | **Conjecture 432b** (2010) | $i(G) \le \|V - N(P)\| + \min_v(\mathrm{dist}_{\mathrm{even}}(v) - \mathrm{dist}_{\mathrm{odd}}(v))\cdot\chi_{\mathrm{bipartite}}(G)$ for $n \ge 3$ (31,826 graphs verified) | [`2026_WOWII_Conjecture_432b_LaTeX.pdf`](open_resolutions_dec2026/2026_WOWII_Conjecture_432b_LaTeX.pdf) · [`2026_WOWII_Conjecture_432b_LaTeX.tex`](open_resolutions_dec2026/2026_WOWII_Conjecture_432b_LaTeX.tex) · [`verify_wowii_432b.py`](open_resolutions_dec2026/verify_wowii_432b.py) |
 
-## 6. Open OEIS Conjecture Proofs (`open_resolutions_dec2026/` & `oeis-conjectures/`)
+### 4. Open OEIS Conjectures Resolved & Accepted Live on OEIS (Dec 2026)
 
-| OEIS | Status | Write-Up / Reference |
+**LIVE / ACCEPTED on OEIS**: Proofs on [**A212334**](https://oeis.org/A212334) (`proofs/oeis/A212334.lean`), [**A189202**](https://oeis.org/A189202) (`OEIS_Comments_Dec2026.md`), and [**A086766**](https://oeis.org/A086766) (`proofs/oeis/A086766.lean`) are now **accepted and live on OEIS**.
+
+Full proofs and counterexample write-ups for the 7 Dec 2026 comment resolutions are collected in [`OEIS_Comments_Dec2026.md`](open_resolutions_dec2026/OEIS_Comments_Dec2026.md):
+
+| OEIS | Status | Reference |
 | :--- | :--- | :--- |
-| [A000045](https://oeis.org/A000045) | **Proved** | [`A000045.md`](oeis-conjectures/A000045.md) — Gerald McGarvey's Fibonacci conjecture (Jul 21, 2004) |
-| [A000918](https://oeis.org/A000918) | **Proved** | [`A000918.md`](oeis-conjectures/A000918.md) — Alexandre Wajnberg's conjecture on $a(n) = 2^n - 2$ (Apr 25, 2005) |
-| [A008366](https://oeis.org/A008366) | **Proved** | [`A008366.md`](oeis-conjectures/A008366.md) — Gary Detlefs's conjecture on 17-rough numbers (Dec 27, 2011) |
-| [A080674](https://oeis.org/A080674) | **Proved** | [`A080674.md`](oeis-conjectures/A080674.md) — Alexandre Wajnberg's conjecture on $a(n) = \frac{4}{3}(4^n - 1)$ (Apr 25, 2005) |
-| [A189202](https://oeis.org/A189202) | **Proved** | [`OEIS_Comments_Dec2026.md`](open_resolutions_dec2026/OEIS_Comments_Dec2026.md) |
+| [A189202](https://oeis.org/A189202) | **Proved · ACCEPTED / LIVE on OEIS** | [`OEIS_Comments_Dec2026.md`](open_resolutions_dec2026/OEIS_Comments_Dec2026.md) |
 | [A228885](https://oeis.org/A228885) | **Proved** | [`OEIS_Comments_Dec2026.md`](open_resolutions_dec2026/OEIS_Comments_Dec2026.md) |
 | [A074216](https://oeis.org/A074216) | **Proved** | [`OEIS_Comments_Dec2026.md`](open_resolutions_dec2026/OEIS_Comments_Dec2026.md) |
 | [A060264](https://oeis.org/A060264) | **Proved** | [`OEIS_Comments_Dec2026.md`](open_resolutions_dec2026/OEIS_Comments_Dec2026.md) |
+| [A059442](https://oeis.org/A059442) | **Disproved** | [`OEIS_Comments_Dec2026.md`](open_resolutions_dec2026/OEIS_Comments_Dec2026.md) |
 | [A239455](https://oeis.org/A239455) | **Proved** | [`OEIS_Comments_Dec2026.md`](open_resolutions_dec2026/OEIS_Comments_Dec2026.md) |
 | [A179929](https://oeis.org/A179929) | **Proved** | [`OEIS_Comments_Dec2026.md`](open_resolutions_dec2026/OEIS_Comments_Dec2026.md) |
 
 ---
 
-# Part II: Lean 4 Formalizations (`google-deepmind/formal-conjectures`)
+## Repository Layout
 
-Every formalized proof in `proofs/` targets **Lean `v4.33.1`** with **Mathlib** (**65 kernel-verified theorems** across **16 [`google-deepmind/formal-conjectures`](https://github.com/google-deepmind/formal-conjectures) PRs**) and is verified against the Lean 4 kernel:
+```text
+.
+├── assets/
+│   └── banner.png               # Dark-mode hero banner
+├── ramsey_vdw_dec2026/          # 7 Ramsey & VdW records: R(7,15)>=589, R(6,14)>=339, W(8..10,4), W(3,7)>=70361, W(3,8)>=494286 + Python/C++ verifiers
+├── fmm_dec2026/                 # 19 Fast Matrix Multiplication world records (7 Q, 9 Z_T, 1 Z[1/2], 2 F_2) + exact verifiers
+├── open_resolutions_dec2026/    # Cubes-in-Cubes (n=35..820 + paper), Packomania (crc_700 + hsp6 N=151), CodeTables GF(5), LJCR, WOW-II (#241, #290, #432b), OEIS
+├── proofs/
+│   ├── oeis/                    # 36 Lean 4 proofs & disproofs of OEIS conjectures (A212334 & A086766 LIVE on OEIS)
+│   ├── wikipedia/               # 10 Lean 4 proofs of Wikipedia theorems & conjectures
+│   ├── erdos/                   #  8 Lean 4 proofs of Erdős problems
+│   ├── arxiv/                   #  6 Lean 4 proofs of recent arXiv preprint results
+│   └── papers/                  #  1 Lean 4 proof of a published journal paper
+├── oeis-conjectures/            #  4 complete mathematical write-ups for live OEIS conjectures
+├── CITATION.cff                 # Zenodo DOI 10.5281/zenodo.24713498 citation metadata
+├── formalization.yaml           # Lean 4 toolchain & verification manifest
+├── lean-toolchain               # Pinned Lean 4 toolchain (v4.33.1)
+└── LICENSE                      # Apache 2.0
+```
+
+## Verification Guarantee
+
+Every formalized proof targets **Lean `v4.33.1`** with **Mathlib** (**65 kernel-verified theorems** across **16 `google-deepmind/formal-conjectures` PRs**) and is verified against the Lean 4 kernel:
 
 - **Zero `sorry`**, **zero `admit`**, **zero `native_decide`** in solved declarations
 - **Standard axioms only**: `#print axioms` restricted to `[propext, Classical.choice, Quot.sound]`
 - Clean compilation under `lake --wfail build`
+
+---
+
+## Proof Catalog
 
 ### OEIS (`proofs/oeis/` — 36 files)
 
@@ -153,7 +189,7 @@ Every formalized proof in `proofs/` targets **Lean `v4.33.1`** with **Mathlib** 
 | [A063880](https://oeis.org/A063880) | [`A063880.lean`](proofs/oeis/A063880.lean) | `exists_primitive_of_a` | Primitive elements associated with A063880 |
 | [A078590](https://oeis.org/A078590) | [`A078590.lean`](proofs/oeis/A078590.lean) | `conjecture` | Recurrence a(n) = (2^a(n-1) + 1) / a(n-2) |
 | [A084046](https://oeis.org/A084046) | [`A084046.lean`](proofs/oeis/A084046.lean) | `conjecture` | Smallest prime of the form k^n - n |
-| [A086766](https://oeis.org/A086766) | [`A086766.lean`](proofs/oeis/A086766.lean) | `conjecture2` (disproof) | Smallest r where r-fold concatenation of n followed by 1 is prime |
+| [A086766](https://oeis.org/A086766) | [`A086766.lean`](proofs/oeis/A086766.lean) | `conjecture2` (disproof · **LIVE on OEIS**) | Smallest r where r-fold concatenation of n followed by 1 is prime |
 | [A087719](https://oeis.org/A087719) | [`A087719.lean`](proofs/oeis/A087719.lean) | `a_exists`, `a_formula` | Smallest prime factor threshold crossing sequence |
 | [A093456](https://oeis.org/A093456) | [`A093456.lean`](proofs/oeis/A093456.lean) | `conjecture` | Product of composites between triangular bounds |
 | [A105751](https://oeis.org/A105751) | [`A105751.lean`](proofs/oeis/A105751.lean) | `prime_divides_some_term`, `conjecture` | Prime divisibility in sequence A105751 |
@@ -169,7 +205,7 @@ Every formalized proof in `proofs/` targets **Lean `v4.33.1`** with **Mathlib** 
 | [A206911](https://oeis.org/A206911) | [`A206911.lean`](proofs/oeis/A206911.lean) | `conjecture_1`, `conjecture_2` | Joint ranking of harmonic partial sums and log(k+1) |
 | [A211417](https://oeis.org/A211417) | [`A211417.lean`](proofs/oeis/A211417.lean) | 6 divisibility theorems | Integral factorial ratio (30n)! n! / ((15n)! (10n)! (6n)!) |
 | [A211420](https://oeis.org/A211420) | [`A211420.lean`](proofs/oeis/A211420.lean) | `conjecture_1`–`conjecture_4` | Integral factorial ratio (8n)! n! / ((4n)! (3n)! (2n)!) |
-| [A212334](https://oeis.org/A212334) | [`A212334.lean`](proofs/oeis/A212334.lean) | `conjecture_1` | 4-ary words; Wolstenholme & Chu-Vandermonde congruence mod p^5 |
+| [A212334](https://oeis.org/A212334) | [`A212334.lean`](proofs/oeis/A212334.lean) | `conjecture_1` (**LIVE on OEIS**) | 4-ary words; Wolstenholme & Chu-Vandermonde congruence mod p^5 |
 | [A248802](https://oeis.org/A248802) | [`A248802.lean`](proofs/oeis/A248802.lean) | `a_ten_mul_add_two_eq` | Smallest prime factor of 2^(2^n + 2) + 3 |
 | [A256012](https://oeis.org/A256012) | [`A256012.lean`](proofs/oeis/A256012.lean) | `a_pos_of_gt` | Partitions of n into distinct non-squarefree parts |
 | [A282779](https://oeis.org/A282779) | [`A282779.lean`](proofs/oeis/A282779.lean) | `periodOfPowerMod_eq` | Period of cubes modulo n |
@@ -227,61 +263,36 @@ Every formalized proof in `proofs/` targets **Lean `v4.33.1`** with **Mathlib** 
 | :--- | :--- | :--- | :--- |
 | Degree Sequences in Triangle-Free Graphs | [`DegreeSequencesTriangleFree.lean`](proofs/papers/DegreeSequencesTriangleFree.lean) | `theorem1`, `theorem2`, `F_three`, `F_four_le` | Erdős, Fajtlowicz & Staton, *Discrete Mathematics* 92 (1991), 85–88 |
 
+### Live OEIS Conjecture Write-Ups (`oeis-conjectures/` — 4 files)
+
+| OEIS | Write-Up | Conjecture Settled |
+| :--- | :--- | :--- |
+| [A000045](https://oeis.org/A000045) | [`A000045.md`](oeis-conjectures/A000045.md) | Complete proof of Gerald McGarvey's Fibonacci conjecture (Jul 21, 2004) |
+| [A000918](https://oeis.org/A000918) | [`A000918.md`](oeis-conjectures/A000918.md) | Settlement of Alexandre Wajnberg's conjecture on $a(n) = 2^n - 2$ (Apr 25, 2005) |
+| [A008366](https://oeis.org/A008366) | [`A008366.md`](oeis-conjectures/A008366.md) | Complete proof of Gary Detlefs's conjecture on 17-rough numbers (Dec 27, 2011) |
+| [A080674](https://oeis.org/A080674) | [`A080674.md`](oeis-conjectures/A080674.md) | Complete proof of Alexandre Wajnberg's conjecture on $a(n) = \frac{4}{3}(4^n - 1)$ (Apr 25, 2005) |
+
 ---
-
-## Repository Layout
-
-```text
-.
-├── assets/
-│   └── banner.png               # Dark-mode hero banner
-├── ramsey_vdw_dec2026/          # W(3,8)>=494286, W(3,7)>=70361, R(7,15)>=589, W(8,4)>=14504, W(9,4)>=29602, W(10,4)>=48903 + verifiers
-├── fmm_dec2026/                 # 19 Fast Matrix Multiplication world records (Q, Z_T, Z[1/2], F_2) + exact verifiers
-├── open_resolutions_dec2026/    # Cubes-in-Cubes (n=751, 820, 35..584 + paper), Packomania hsp6 N=151 & crc_700, CodeTables GF(5) [80,9,52]_5 & [84,9,55]_5, LJCR C(45,14,3), WOW-II 241, 290 & 432b, OEIS proofs
-├── oeis-conjectures/            # 4 complete mathematical write-ups for live OEIS conjectures
-├── proofs/
-│   ├── oeis/                    # 36 Lean 4 proofs & disproofs of OEIS conjectures
-│   ├── wikipedia/               # 10 Lean 4 proofs of Wikipedia theorems & conjectures
-│   ├── erdos/                   #  8 Lean 4 proofs of Erdős problems
-│   ├── arxiv/                   #  6 Lean 4 proofs of recent arXiv preprint results
-│   └── papers/                  #  1 Lean 4 proof of a published journal paper
-├── CITATION.cff                 # Zenodo DOI 10.5281/zenodo.24713498 citation metadata (Shlok Bendkule)
-├── formalization.yaml           # Lean 4 toolchain & verification manifest
-├── lean-toolchain               # Pinned Lean 4 toolchain (v4.33.1)
-└── LICENSE                      # Apache 2.0
-```
 
 ## Local Verification
 
-```bash
-# Van der Waerden & Ramsey witnesses
-python3 ramsey_vdw_dec2026/verify_ramsey_vdw.py
-python3 ramsey_vdw_dec2026/verify_vdw_3_7_and_3_8.py
-
-# Fast Matrix Multiplication schemes
-python3 fmm_dec2026/verify_fmm_records.py
-
-# December 5, 2026 open-problem resolutions
-python3 open_resolutions_dec2026/verify_wowii_conj241.py
-python3 open_resolutions_dec2026/verify_codetables_gf5_80_9_52.py
-python3 open_resolutions_dec2026/verify_packomania_hsp6_N151.py
-python3 open_resolutions_dec2026/verify_cubes_s4_plus_4sqrt2_n751.py
-python3 open_resolutions_dec2026/verify_cubes_s9_plus_2sqrt2_over_3_n820.py
-```
-
-## Citation
-
-If you reference these results, please cite [`CITATION.cff`](CITATION.cff) or use:
-
-```bibtex
-@software{bendkule_2026_formal_conjectures_proofs,
-  author       = {Bendkule, Shlok},
-  title        = {Original Mathematical World Records, Open Conjecture Proofs, and Lean 4 Formalizations},
-  version      = {1.5.0},
-  month        = dec,
-  year         = 2026,
-  publisher    = {Zenodo},
-  doi          = {10.5281/zenodo.24713498},
-  url          = {https://doi.org/10.5281/zenodo.24713498}
-}
-```
+1. Install [elan](https://github.com/leanprover/elan) — it automatically selects `leanprover/lean4:v4.33.1` from [`lean-toolchain`](lean-toolchain).
+2. Place any file from `proofs/` into a configured [`google-deepmind/formal-conjectures`](https://github.com/google-deepmind/formal-conjectures) checkout (or a Lean 4 + Mathlib workspace with `FormalConjectures` dependencies).
+3. Build with strict warnings enabled:
+   ```bash
+   lake --wfail build
+   ```
+4. Verify Release `v1.5.0` & `v1.4.0` combinatorial, algebraic, and geometric records locally:
+   ```bash
+   python3 ramsey_vdw_dec2026/verify_ramsey_vdw.py
+   python3 ramsey_vdw_dec2026/verify_vdw_records.py
+   python3 ramsey_vdw_dec2026/verify_ramsey_6_14_339.py
+   python3 fmm_dec2026/verify_fmm_records.py
+   python3 fmm_dec2026/verify_fmm_records_l4rp7.py fmm_dec2026/fmm_*_Q_l4rp7.npz
+   python3 open_resolutions_dec2026/verify_hsp6_151_65digit_shlok_l4rp7.py open_resolutions_dec2026/hsp6_151_record_shlok_l4rp7.txt
+   python3 open_resolutions_dec2026/verify_80_9_52_F5.py
+   python3 open_resolutions_dec2026/verify_C_28_13_4_B53.py
+   python3 open_resolutions_dec2026/verify_wowii_241.py
+   python3 open_resolutions_dec2026/cubincub_751_s_4plus4sqrt2_verifier.py
+   python3 open_resolutions_dec2026/verify_s9_plus_2sqrt2_over_3.py
+   ```

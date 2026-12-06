@@ -6,8 +6,7 @@ witness:
   format: coloring
   file: van-der-waerden-3-8-lower-494286.txt.xz
 submitted_by:
-  name: Shlok Bendkule (l4rp7)
-  orcid: 0009-0004-8376-4387
+  name: Shlok (l4rp7)
 date: 2026-12-05
 notes: >-
   Non-algebraic polychromatic block product (Kim 2026 Theorem 2.1): a 3-color polychromatic block of prime modulus q=43
