@@ -27,6 +27,8 @@
 </p>
 
 > **Preprint (Listed on aiXiv):** Shlok Bendkule, *VeriBound: Autonomous Discovery of Record Combinatorial, Geometric, and Algebraic Bounds via Exact Verification Gates*, [**aiXiv:2612.02722**](https://aixiv.online/abs/2612.02722) ([PDF](https://aixiv.online/pdf/2612.02722v5) · [Local PDF](paper/VeriBound_Exact_Verified_Math_Bounds_2026_v5.pdf) · [LaTeX Source](paper/VeriBound_Exact_Verified_Math_Bounds_2026_v5.tex)).
+>
+> **Standalone Zenodo Preprints:** [*New Lower Bounds for Van der Waerden Numbers W(3,8) ≥ 494,286 and W(3,7) ≥ 70,361* (`10.5281/zenodo.25018754`)](https://doi.org/10.5281/zenodo.25018754) · [*Exact Q(√2) Packings of Unit Cubes in Cubes for n = 35 to 751* (`10.5281/zenodo.25019136`)](https://doi.org/10.5281/zenodo.25019136).
 
 ## Release `v1.5.0` Highlights (Dec 5, 2026) — 17 New Verified Open-Math Records
 
