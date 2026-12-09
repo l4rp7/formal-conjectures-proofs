@@ -1,0 +1,34 @@
+=== VERIFYING ramsey-9-11-lower-618.g6 (R(9,11) >= 618, n=617) ===
+  XXR structure (564 + 18 + 35 = 617): PASS
+  M (18v) exact K_8 check: FREE (nodes=10)
+  G (35v) exact K_9 check: FREE (nodes=1042)
+  G (35v) exact I_3 check: FREE (nodes=20)
+  Tightness K_8 in W: FOUND
+  Tightness I_10 in W: FOUND
+  OVERALL STATUS (R(9,11) >= 618): VERIFIED_PASS
+
+=== VERIFYING ramsey-10-11-lower-807.g6 (R(10,11) >= 807, n=806) ===
+    [Paley(797) vertex-0 exact K_10 check] has_K10=0 (nodes=4469681)
+    [Paley(797) vertex-0 exact I_10 check] has_I10=0 (nodes=4703060)
+  Paley(797) exact K_10/I_10 FREE: PASS
+  Q=[0..8] is K_9: PASS, Non-adjacent twin structure: PASS
+  OVERALL STATUS (R(10,11) >= 807): VERIFIED_PASS
+
+=== VERIFYING ramsey-10-13-lower-909.g6 (R(10,13) >= 909, n=908) ===
+  XXR structure (797 + 20 + 91 = 908): PASS
+  M (20v) exact K_9 check: FREE (nodes=1)
+  G (91v) exact K_10 check: FREE (nodes=43272)
+  G (91v) exact I_4 check: FREE (nodes=498)
+  OVERALL STATUS (R(10,13) >= 909): VERIFIED_PASS
+
+=== VERIFYING ramsey-10-14-lower-967.g6 (R(10,14) >= 967, n=966) ===
+  XXR structure (797 + 20 + 149 = 966): PASS
+  M (20v) exact K_9 check: FREE (nodes=1)
+  G (149v) exact K_10 check: FREE (nodes=168877)
+  G (149v) exact I_5 check: FREE (nodes=5745)
+  OVERALL STATUS (R(10,14) >= 967): VERIFIED_PASS
+
+e62bb45a58c0cea3da4204c458b3e08e7b072d2e8e87920eb5835236628d4d64  ramsey-10-11-lower-807.g6
+b18f4271e3e533814c3b58acab7fe8e89891205d9edf5a88a8c4a16a0a37e18c  ramsey-10-13-lower-909.g6
+0c42d3b20ea118965adf0215237b4814551e4a498054530ac83c09dc18ce871b  ramsey-10-14-lower-967.g6
+ee5b027ab795073f62511d50fd2965af3e132cd92d803da44706e684c93d4a00  ramsey-9-11-lower-618.g6

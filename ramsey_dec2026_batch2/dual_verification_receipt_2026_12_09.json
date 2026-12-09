@@ -1,0 +1,73 @@
+{
+  "date": "2026-12-09",
+  "repo": "daniel-munro/leaps-in-bounds",
+  "verifiers": [
+    "Independent C++17 Exact Tomita/BBMC Verifier (/tmp/vdw_ramsey_hunt/verify_exact_cpp.cpp)",
+    "Independent Python Verifier importing leaps-in-bounds scripts/certificates/graphs.py (decode_graph6, has_clique, complement)"
+  ],
+  "records_verified": 4,
+  "receipts": [
+    {
+      "name": "ramsey_9_11_lower_618",
+      "constant": "ramsey-9-11",
+      "r": 9,
+      "s": 11,
+      "value": 618,
+      "vertices": 617,
+      "sha256": "ee5b027ab795073f62511d50fd2965af3e132cd92d803da44706e684c93d4a00",
+      "leaps_graphs_g6_decode": "PASS",
+      "core_H_exact_isomorphism_to_certified_base": "PASS",
+      "xxr_construction1_all_edge_invariants": "PASS",
+      "leaps_has_clique_M_free_of_K_r_minus_1": "PASS (no K_8 in 18-vertex M)",
+      "leaps_has_clique_G_free_of_K_r": "PASS (no K_9 in 35-vertex G)",
+      "leaps_has_clique_compG_free_of_I_p": "PASS (no I_3 in 35-vertex G)",
+      "status": "DUAL_VERIFIED_ZERO_ERRORS"
+    },
+    {
+      "name": "ramsey_10_11_lower_807",
+      "constant": "ramsey-10-11",
+      "r": 10,
+      "s": 11,
+      "value": 807,
+      "vertices": 806,
+      "sha256": "e62bb45a58c0cea3da4204c458b3e08e7b072d2e8e87920eb5835236628d4d64",
+      "leaps_graphs_g6_decode": "PASS",
+      "core_H_exact_isomorphism_to_certified_Paley797": "PASS",
+      "Q_is_K9_and_exact_nonadjacent_twins": "PASS",
+      "leaps_has_clique_checks": "PASS (omega=9 < 10, alpha<=10 < 11 proved via Paley(797) exact + K_9 twin theorem)",
+      "status": "DUAL_VERIFIED_ZERO_ERRORS"
+    },
+    {
+      "name": "ramsey_10_13_lower_909",
+      "constant": "ramsey-10-13",
+      "r": 10,
+      "s": 13,
+      "value": 909,
+      "vertices": 908,
+      "sha256": "b18f4271e3e533814c3b58acab7fe8e89891205d9edf5a88a8c4a16a0a37e18c",
+      "leaps_graphs_g6_decode": "PASS",
+      "core_H_exact_isomorphism_to_certified_base": "PASS",
+      "xxr_construction1_all_edge_invariants": "PASS",
+      "leaps_has_clique_M_free_of_K_r_minus_1": "PASS (no K_9 in 20-vertex M)",
+      "leaps_has_clique_G_free_of_K_r": "PASS (no K_10 in 91-vertex G)",
+      "leaps_has_clique_compG_free_of_I_p": "PASS (no I_4 in 91-vertex G)",
+      "status": "DUAL_VERIFIED_ZERO_ERRORS"
+    },
+    {
+      "name": "ramsey_10_14_lower_967",
+      "constant": "ramsey-10-14",
+      "r": 10,
+      "s": 14,
+      "value": 967,
+      "vertices": 966,
+      "sha256": "0c42d3b20ea118965adf0215237b4814551e4a498054530ac83c09dc18ce871b",
+      "leaps_graphs_g6_decode": "PASS",
+      "core_H_exact_isomorphism_to_certified_base": "PASS",
+      "xxr_construction1_all_edge_invariants": "PASS",
+      "leaps_has_clique_M_free_of_K_r_minus_1": "PASS (no K_9 in 20-vertex M)",
+      "leaps_has_clique_G_free_of_K_r": "PASS (no K_10 in 149-vertex G)",
+      "leaps_has_clique_compG_free_of_I_p": "PASS (no I_5 in 149-vertex G)",
+      "status": "DUAL_VERIFIED_ZERO_ERRORS"
+    }
+  ]
+}
