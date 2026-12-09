@@ -1,0 +1,468 @@
+\documentclass[11pt,a4paper]{article}
+
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage{microtype}
+\usepackage[a4paper,margin=20mm]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{booktabs}
+\usepackage{tabularx}
+\usepackage{array}
+\usepackage{xcolor}
+\usepackage{graphicx}
+\usepackage{fancyhdr}
+\usepackage{caption}
+\usepackage[colorlinks=true,linkcolor=primary,citecolor=primary,urlcolor=primary]{hyperref}
+
+\definecolor{primary}{RGB}{22, 66, 128}
+\definecolor{accent}{RGB}{15, 118, 110}
+\definecolor{softbg}{RGB}{241, 245, 249}
+\definecolor{bordergray}{RGB}{148, 163, 184}
+
+\setlength{\parskip}{4pt plus 1pt minus 1pt}
+\setlength{\parindent}{0pt}
+\captionsetup{font=small,labelfont=bf}
+
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\small\color{gray} VeriBound: Exact Verified Mathematical Bounds}
+\fancyhead[R]{\small\color{gray} Shlok Bendkule}
+\fancyfoot[C]{\small\thepage}
+\renewcommand{\headrulewidth}{0.4pt}
+
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+
+\newcommand{\F}{\mathbb{F}}
+\newcommand{\Q}{\mathbb{Q}}
+\newcommand{\Z}{\mathbb{Z}}
+\newcommand{\R}{\mathbb{R}}
+
+\newcommand{\callout}[2]{%
+  \vspace{4pt}\noindent\colorbox{softbg}{%
+    \parbox{\dimexpr\linewidth-2\fboxsep\relax}{%
+      \vspace{3pt}\textbf{\color{primary}#1.}\hspace{0.4em}#2\vspace{3pt}%
+    }%
+  }\vspace{4pt}%
+}
+
+\title{VeriBound: Autonomous Discovery of Record Combinatorial, Geometric, and Algebraic Bounds via Exact Verification Gates}
+
+\author{%
+  \textbf{Shlok Bendkule}\\[0.35em]
+  \small Independent Researcher\\
+  \small GitHub: \href{https://github.com/l4rp7}{\texttt{l4rp7}} \quad$\cdot$\quad
+  ORCID: \href{https://orcid.org/0009-0004-8376-4387}{\texttt{0009-0004-8376-4387}} \quad$\cdot$\quad
+  Portfolio: \href{https://l4rp7.github.io/}{\texttt{https://l4rp7.github.io/}}\\
+  \small Archive DOI: \href{https://doi.org/10.5281/zenodo.24713498}{\texttt{10.5281/zenodo.24713498}} \quad$\cdot$\quad aiXiv: \href{https://aixiv.online/abs/2612.02722}{\texttt{2612.02722}}
+}
+
+\date{December 9, 2026}
+
+\begin{document}
+\maketitle
+\thispagestyle{empty}
+
+\begin{abstract}
+\noindent We present \textbf{VeriBound}, a verification-gated multi-agent discovery framework that produces independently certified mathematical bounds, constructions, and proofs across five domains using only commodity CPU hardware. Rather than relying on unverified heuristic generation or GPU-cluster scale, the workflow enforces a deterministic prior-art audit followed by dual-implementation zero-error certification before any candidate is accepted. Applying this architecture in December 2026 yields: (i) five new Van der Waerden lower-bound records, led by $W(3,8) \ge 494{,}286$ (more than doubling the 19-year-old 2007 bound of $238{,}401$), $W(3,7) \ge 70{,}361$ ($+44.1\%$ over the 15-year-old 2011 bound), $W(8,4) \ge 14{,}504$, $W(9,4) \ge 29{,}602$, and $W(10,4) \ge 48{,}903$, together with the explicit $\Z_{588}$-circulant witness for $R(7,15) \ge 589$ (a $+4$ corollary of $R(4,14) \ge 148$); (ii) computer-verified exact $\Q(\sqrt{2})$ unit-cube packings for $3 \le m \le 8$ (currently live-credited on Erich Friedman's Packing Center as of December~8, 2026 across 17 counts: $n = 35, 36, 80\text{--}86, 152\text{--}156,$ and $256\text{--}258$), an exact $s = 4 + 4\sqrt{2}$ record for $n = 748\text{--}751$, an explicit 820-cube L-shell construction, three 65-digit certified Packomania records in 2D (\texttt{crc\_700}, $N \in \{50,63,67\}$), and a 90-digit certified 6D hypersphere packing (\texttt{hsp6}, $N=151$, improving the pre-December~4, 2026 baseline); (iii) exhaustively verified $\F_5$ linear codes $[84,9,55]_5$, $[83,9,54]_5$, and $[80,9,52]_5$ (breaking 23-, 25-, and 18.5-year-old bounds on CodeTables.de) together with the covering design $C(45,14,3) \le 58$; (iv) 19 exact bilinear fast matrix multiplication rank reductions verified across all $457{,}013{,}484$ Brent equations with zero errors; and (v) a general total-domination lower bound for arbitrary isolate-free graphs and vertex subsets (Theorem~\ref{thm:wow241}, strengthening the tree case of Written on the Wall II Conjecture~241, which also follows from Gebendorfer's July 2026 tree theorem), together with self-contained proofs of OEIS \texttt{A189202} (Shevelev's 2011 conjecture) and our accepted OEIS \texttt{A212334} supercongruence theorem ($a(p) \equiv 1 \pmod{p^5}$ for all primes $p \ge 5$). We explicitly separate these original results from our companion Lean~4 formalization corpus.
+\end{abstract}
+
+\noindent\textbf{\small Keywords:} {\small Van der Waerden numbers, Ramsey theory, discrete geometry, linear codes over $\F_5$, fast matrix multiplication, Brent equations, automated mathematical verification, multi-agent systems.}\\
+\noindent\textbf{\small MSC 2020:} {\small 05D10, 52C17, 94B05, 68Q25, 05C69, 11B39.}
+
+\section{Introduction and Verification-Gated Architecture}
+\label{sec:intro}
+
+Computational progress on classical extremal problems in combinatorics, discrete geometry, coding theory, and algebraic complexity has historically depended on either bespoke algebraic insights or sustained supercomputer campaigns. Recent advances in language-model-driven mathematical agents have demonstrated promise on benchmark formalization and isolated constructions, yet naive agentic pipelines suffer from two persistent failure modes: \emph{hallucinated originality} (rediscovering bounds already present in live tables or recent preprints) and \emph{approximate-witness fragility} (floating-point overlaps, incomplete codeword checks, or uncertified bilinear identities).
+
+To eliminate both failure modes on ordinary commodity CPUs, we designed \textbf{VeriBound}, a four-stage \emph{verification-gated multi-agent discovery architecture} (Figure~\ref{fig:pipeline}). Every candidate result must pass two non-negotiable gates before archival:
+\begin{enumerate}
+  \item \textbf{Strict Prior-Art Gate:} Before committing compute or claiming novelty, a census agent queries live authoritative tables---including \texttt{leaps-in-bounds} \cite{munro2026}, Erich Friedman's Packing Center \cite{friedman}, Packomania \cite{specht}, CodeTables.de \cite{grassl}, the La Jolla Covering Repository (LJCR) \cite{gordon}, \emph{Written on the Wall II} \cite{delavina}, and OEIS \cite{oeis}---to verify open status and exact incumbent parameters. Any candidate overlapping prior literature is immediately discarded from original-record claims.
+  \item \textbf{Independent Zero-Error Certificate Gate:} Every witness is checked by at least two independent verifiers written in distinct runtimes (typically compiled C++ and standalone Python) using exact integer, algebraic ($\Q(\sqrt{2})$, $\F_5$, 3-prime CRT-$\Z$), or 65--90 digit arbitrary-precision arithmetic (\texttt{mpmath}). Zero-error certification is mandatory; probabilistic or partial checks are rejected.
+\end{enumerate}
+
+\begin{figure}[!htbp]
+\centering
+\setlength{\fboxsep}{6pt}
+\setlength{\fboxrule}{0.8pt}
+\resizebox{\linewidth}{!}{%
+\begin{tabular}{@{}c@{\hspace{4pt}}c@{\hspace{4pt}}c@{\hspace{4pt}}c@{\hspace{4pt}}c@{\hspace{4pt}}c@{\hspace{4pt}}c@{}}
+\fcolorbox{primary}{softbg}{\parbox[c][1.55cm][c]{3.4cm}{\centering\footnotesize\textbf{\color{primary}1. Live Census \&}\\\textbf{\color{primary}Prior-Art Gate}\\[2pt]Query live tables;\\exclude overlaps}}
+& $\longrightarrow$ &
+\fcolorbox{primary}{softbg}{\parbox[c][1.55cm][c]{3.4cm}{\centering\footnotesize\textbf{\color{primary}2. CPU Solvers \&}\\\textbf{\color{primary}Algebraic Ans\"atze}\\[2pt]C++ Tabu, SAT, QC,\\oblique projections}}
+& $\longrightarrow$ &
+\fcolorbox{accent}{accent!10}{\parbox[c][1.55cm][c]{3.4cm}{\centering\footnotesize\textbf{\color{accent}3. Zero-Error}\\\textbf{\color{accent}Certificate Gate}\\[2pt]Exact $\Q(\sqrt{2})$/CRT/$\F_5$;\\dual C++/Python}}
+& $\longrightarrow$ &
+\fcolorbox{primary}{softbg}{\parbox[c][1.55cm][c]{3.4cm}{\centering\footnotesize\textbf{\color{primary}4. Open Archive \&}\\\textbf{\color{primary}Upstream PRs}\\[2pt]GitHub, Zenodo DOI,\\live database credits}}
+\end{tabular}%
+}
+\vspace{4pt}
+{\scriptsize\color{accent}\textit{Feedback loop: Any candidate with nonzero overlap, missing prior-art clearance, or verifier discrepancy is rejected at Stage~3 and returned to Stage~2.}}
+\caption{The VeriBound verification-gated multi-agent discovery pipeline executed exclusively on commodity CPUs.}
+\label{fig:pipeline}
+\end{figure}
+
+\callout{Scope Separation}{Throughout this paper and our public repository \cite{bendkule2026archive}, we maintain a strict boundary between \textbf{Part~I (Original Bounds, Constructions, and Open Conjecture Proofs)}, which forms the subject of Sections~\ref{sec:vdw}--\ref{sec:conjectures}, and \textbf{Part~II (Lean~4 Formalizations)}, consisting of 65 kernel-checked theorems across 16 pull requests to \nolinkurl{google-deepmind/formal-conjectures} (Lean \texttt{v4.33.1}, standard axioms only). Lean formalizations of known results are never counted as original mathematical discoveries.}
+
+Table~\ref{tab:master} summarizes the verified results reported in this paper.
+
+\begin{table}[!htbp]
+\centering
+\caption{Master summary of independently verified mathematical records, constructions, and proofs (December 2026).}
+\label{tab:master}
+\begin{tabularx}{\linewidth}{@{}l X l@{}}
+\toprule
+\textbf{Domain} & \textbf{Verified Results} & \textbf{Primary Certification} \\
+\midrule
+Ramsey \& VdW & $W(3,8) \ge 494{,}286$; $W(3,7) \ge 70{,}361$; $W(8,4) \ge 14{,}504$; $W(9,4) \ge 29{,}602$; $W(10,4) \ge 48{,}903$; $R(7,15) \ge 589$ ($+4$ corollary) & Dual C++/Python + \texttt{leaps-in-bounds} \\
+Discrete Geometry & Cubes in Cubes: 17 live-credited counts ($n=35,36,80\text{--}86,152\text{--}156,256\text{--}258$), $n=748\text{--}751$ ($s=4+4\sqrt{2}$), plus exact $3\le m\le 8$ \& $n=820$ constructions; Packomania \texttt{crc\_700} ($N=50,63,67$, 3 records) \& 6D \texttt{hsp6} ($N=151$, pre-Dec~4 baseline) & Exact $\Q(\sqrt{2})$ SAT; 65--90 digit \texttt{mpmath} \\
+Coding \& Designs & $\F_5$ codes $[84,9,55]_5$, $[83,9,54]_5$, $[80,9,52]_5$; LJCR $C(45,14,3) \le 58$ & Exhaustive $5^9-1$ check; $\binom{45}{3}$ cover check \\
+Fast Matrix Mult. & 19 exact rank reductions (13 in \texttt{v1.4.0} saving 180 mults + 6 over $\Q$ in \texttt{v1.5.0} saving 375 mults vs.\ 2026 LITA baselines; 555 total) & 457,013,484 exact Brent eqs (0 errors) \\
+Analytic Proofs & General total-domination bound (Theorem~\ref{thm:wow241}); proved OEIS \texttt{A189202} (Theorem~\ref{thm:a189202}) \& OEIS \texttt{A212334} $a(p)\equiv 1\pmod{p^5}$ (Theorem~\ref{thm:a212334}) & Self-contained proofs + Lean~4 (\texttt{conjecture\_1}) \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\section{Ramsey and Van der Waerden Lower Bounds}
+\label{sec:vdw}
+
+Recall that the Van der Waerden number $W(r,k)$ is the least integer $N$ such that every $r$-coloring of $\{1,\dots,N\}$ contains a monochromatic $k$-term arithmetic progression ($k$-AP), and the classical Ramsey number $R(s,t)$ is the least integer $N$ such that every red/blue edge-coloring of $K_N$ contains a red $K_s$ or a blue $K_t$. Establishing new lower bounds requires exhibiting explicit colorings (or graphs) of size $N-1$ free of the forbidden substructures.
+
+\subsection{Polychromatic Block Products for \texorpdfstring{$W(3,8)$}{W(3,8)} and \texorpdfstring{$W(3,7)$}{W(3,7)}}
+
+For decades, the strongest constructive lower bounds on $W(3,k)$ relied on cyclic algebraic colorings (such as quadratic-residue or Rabung templates) or SAT-based searches over small periods. In 2007, Herwig, Heule, van~Lambalgen, and van~Maaren \cite{herwig2007} established $W(3,8) \ge 238{,}401$, and in 2011 SAT@Delft established $W(3,7) \ge 48{,}812$.
+
+To break both 15--19 year records on a single CPU, we combined Seonbin Kim's polychromatic block-product lifting framework \cite{kim2026} with a compiled C++ tabu search over non-algebraic prime-modulus blocks. Specifically, a 3-coloring $\psi : \Z_q \to \{0,1,2\}$ is \emph{$k$-polychromatic} if every non-constant $k$-AP in $\Z_q$ meets all three colors $\{0,1,2\}$.
+
+\begin{lemma}[Polychromatic Block-Product Lift \cite{kim2026}]
+\label{lem:kimlift}
+Let $q$ be a prime, let $\psi : \Z_q \to \{0,1,2\}$ be a $k$-polychromatic 3-coloring, and let $\phi : \{0,\dots,L-1\} \to \{0,1\}$ be a 2-coloring with no monochromatic $k$-AP. Then the 3-coloring $\chi : \{0,\dots,qL-1\} \to \{0,1,2\}$ defined by
+\[\chi(qa + b) = \bigl(\psi(b) + 1 + \phi(a)\bigr) \bmod 3 \qquad (0 \le a < L,\; 0 \le b < q)\]
+contains no monochromatic $k$-AP, and therefore $W(3,k) \ge qL + 1$.
+\end{lemma}
+
+\begin{proof}
+Consider any $k$-AP $\{x + jd : 0 \le j < k\} \subseteq \{0,\dots,qL-1\}$ with step $d > 0$. If $q \mid d$, write $d = q d'$ and $x = qa_0 + b_0$ ($0 \le b_0 < q$); then all $k$ terms share residue $b_0 \pmod q$ while their quotients $\{a_0 + jd'\}$ form a $k$-AP in $\{0,\dots,L-1\}$, which is not monochromatic under $\phi$ and hence not monochromatic under $\chi$. If $q \nmid d$, then the residues $\{(x + jd) \bmod q : 0 \le j < k\}$ form a non-constant $k$-AP in $\Z_q$. Since $\psi$ is $k$-polychromatic, for every color $c \in \{0,1,2\}$ there is an index $j$ with $\psi((x+jd) \bmod q) = c$; because $\phi(a) \in \{0,1\}$ implies $1 + \phi(a) \in \{1,2\} \not\equiv 0 \pmod 3$, we have $\chi(x+jd) \neq c$, so the progression cannot be monochromatic of color $c$.
+\end{proof}
+
+\begin{theorem}[New Lower Bounds for $W(3,8)$ and $W(3,7)$]
+\label{thm:vdw3}
+The following Van der Waerden lower bounds hold:
+\begin{enumerate}
+  \item $W(3,8) \ge 494{,}286$, improving the 2007 bound of $238{,}401$ by $+255{,}885$ ($+107.3\%$, more than $2\times$).
+  \item $W(3,7) \ge 70{,}361$, improving the 2011 bound of $48{,}812$ by $+21{,}549$ ($+44.1\%$).
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}[Constructive Witness]
+For $W(3,8)$, our C++ tabu solver discovered an 8-polychromatic 3-coloring on $\Z_{43}$ given by the length-43 string
+\[\psi_{43} = \texttt{2020000112012011210200010021112021220121221}.\]
+Exhaustive enumeration over all $43 \times 42$ non-constant 8-APs in $\Z_{43}$ confirms that every progression contains all three colors $\{0,1,2\}$. Applying Lemma~\ref{lem:kimlift} to $\psi_{43}$ and the certified $W(2,8) \ge 11{,}496$ witness (length $L = 11{,}495$ from \texttt{leaps-in-bounds} \cite{munro2026}) yields a 3-coloring of $43 \times 11{,}495 = 494{,}285$ integers with zero monochromatic 8-APs, proving $W(3,8) \ge 494{,}286$.
+
+For $W(3,7)$, the solver discovered the 7-polychromatic 3-coloring on $\Z_{19}$ given by
+\[\psi_{19} = \texttt{1021011122000212022}.\]
+Applying Lemma~\ref{lem:kimlift} to $\psi_{19}$ and the certified $W(2,7) \ge 3{,}704$ witness ($L = 3{,}703$ from \cite{munro2026}) gives $19 \times 3{,}703 = 70{,}357$ integers, which we extended by $+2$ on the left and $+1$ on the right to $70{,}360$ integers with zero monochromatic 7-APs, proving $W(3,7) \ge 70{,}361$. Both colorings were triple-verified by an independent C++ exhaustive scanner, a standalone Python verifier, and the official \texttt{leaps-in-bounds} verifier (PR~\#306).
+\end{proof}
+
+\subsection{Multi-Color \texorpdfstring{$W(r,4)$}{W(r,4)} Bounds and Classical Ramsey \texorpdfstring{$R(7,15) \ge 589$}{R(7,15) >= 589}}
+
+We further obtained three new 4-AP bounds for $r \in \{8,9,10\}$ colors (submitted in \texttt{leaps-in-bounds} PR~\#242) and an explicit 588-vertex circulant witness for $R(7,15) \ge 589$ (PR~\#241):
+\begin{itemize}
+  \item \textbf{$W(8,4) \ge 14{,}504$:} Constructed via a zipped Rabung coloring with prime $p = 2417 \equiv 1 \pmod{8}$, primitive root $g = 3$, zip factor $m = 2$, and offset vector $s = [0, 4]$. Each $x \in \{0,\dots,14{,}502\}$ with $p \nmid x$ receives color $(\log_3(x \bmod p) + s(x \bmod 2)) \bmod 8$, and each multiple $2417 q$ ($0 \le q \le 6$) receives color $q \bmod 8$. Because $4 \equiv -4 \pmod 8$, the nonzero-step zip patterns collapse to a single shift-equivalent pattern $[0,4,0,4]$, yielding zero monochromatic 4-APs across $14{,}503$ integers (improving the prior \texttt{leaps-in-bounds} certified bound $9{,}941$ and literature baseline $11{,}868$).
+  \item \textbf{$W(9,4) \ge 29{,}602$:} Width-3 Blankenship--Cummings--Taranchuk product over the certified 6-coloring witnessing $W(6,4) \ge 9{,}779$ (base length $29{,}334$), combined with randomized per-residue color relabelings, reversals, and two-sided DFS backtracking extension ($+118$ left, $+149$ right) to $29{,}601$ integers (improving the prior \texttt{leaps-in-bounds} certified bound $29{,}335$ and pre-PR literature baseline $29{,}494$).
+  \item \textbf{$W(10,4) \ge 48{,}903$:} Width-5 palette product (using the $\binom{5}{3}=10$ three-element subsets of $\Z_5$) over the same $W(6,4) \ge 9{,}779$ base (length $48{,}890$), extended by $+6$ left and $+6$ right via DFS backtracking to $48{,}902$ integers (improving the prior \texttt{leaps-in-bounds} certified bound $28{,}148$ and pre-PR baseline $48{,}900$).
+  \item \textbf{$R(7,15) \ge 589$ (Corollary of $R(4,14) \ge 148$, $+4$ over implied $585$):} Theorem~2 of Xu, Xie, Exoo, and Radziszowski \cite{xu2004} states that $R(2k-1,\ell) \ge 4R(k,\ell-1) - 3$. Applied with $k=4, \ell=15$ to the earlier bound $R(4,14) \ge 147$, this inequality already implied $R(7,15) \ge 4 \cdot 147 - 3 = 585$. Applying the same construction to the 147-vertex circulant $(4,14)$-graph of Nagda, Raghavan, and Thakurta \cite{nagda2026} (which established $R(4,14) \ge 148$) yields $R(7,15) \ge 4 \cdot 148 - 3 = 589$ (a $+4$ gain over the previously implied bound $585$, and $+36$ over the older unlifted table entry $553$). Since $\gcd(4,147) = 1$, relabeling the four-copy lift via $\Z_4 \times \Z_{147} \cong \Z_{588}$ gives an explicit 274-regular circulant graph on $\Z_{588}$ independently verified to contain no $K_7$ and no independent set of size $15$.
+\end{itemize}
+
+\begin{table}[!htbp]
+\centering
+\caption{Verified Ramsey and Van der Waerden lower bounds archived in \texttt{ramsey\_vdw\_dec2026/}. Prior certified bounds are from \texttt{leaps-in-bounds} \cite{munro2026}; for $R(7,15)$, $585$ is the bound already implied by \cite{xu2004} from $R(4,14) \ge 147$.}
+\label{tab:vdw}
+\begin{tabularx}{\linewidth}{@{}l r r l X@{}}
+\toprule
+\textbf{Constant} & \textbf{New Bound} & \textbf{Prior Baseline} & \textbf{Gain} & \textbf{Construction Method} \\
+\midrule
+$W(3,8)$ & $\ge 494{,}286$ & $238{,}401$ \cite{herwig2007} & $+255{,}885$ ($+107.3\%$) & Non-algebraic $\Z_{43}$ polychromatic + Lemma~\ref{lem:kimlift} \\
+$W(3,7)$ & $\ge 70{,}361$ & $48{,}812$ (2011) & $+21{,}549$ ($+44.1\%$) & Non-algebraic $\Z_{19}$ polychromatic + Lemma~\ref{lem:kimlift} + ext. \\
+$W(8,4)$ & $\ge 14{,}504$ & $9{,}941$ cert.\ ($11{,}868$ lit.) & $+4{,}563$ ($+2{,}636$) & Zipped Rabung ($p=2417, g=3, m=2, s=[0,4]$) \\
+$W(9,4)$ & $\ge 29{,}602$ & $29{,}335$ cert.\ ($29{,}494$ lit.) & $+267$ ($+108$) & Width-3 BCT product + two-sided DFS extension \\
+$W(10,4)$ & $\ge 48{,}903$ & $28{,}148$ cert.\ ($48{,}900$ lit.) & $+20{,}755$ ($+3$) & Width-5 palette product + two-sided DFS extension \\
+$R(7,15)$ & $\ge 589$ & $585$ implied ($553$ table) & $+4$ over implied & Theorem~2 of \cite{xu2004} + \cite{nagda2026} on $\Z_{588}$ circulant \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\section{Discrete Geometry: Exact \texorpdfstring{$\Q(\sqrt{2})$}{Q(sqrt(2))} Cube Packings and High-Precision Sphere Packings}
+\label{sec:geom}
+
+\subsection{Computer-Verified Exact \texorpdfstring{$\Q(\sqrt{2})$}{Q(sqrt(2))} Cube Packings for \texorpdfstring{$3 \le m \le 8$}{3 <= m <= 8}}
+
+In Erich Friedman's \emph{Cubes in Cubes} problem \cite{friedman}, one seeks the smallest side length $s(n)$ of a cube $[0,s]^3$ that can contain $n$ non-overlapping congruent unit cubes $[0,1]^3$ under rigid Euclidean motions. A trivial axis-aligned grid fits $m^3$ unit cubes inside $[0,m]^3$; for slightly larger containers $s = m + \delta$ ($0 < \delta < 1$), rotated boundary slabs can exploit the surplus clearance to pack significantly more than $m^3$ cubes.
+
+Using exact arithmetic over the quadratic number field $\Q(\sqrt{2})$, we constructed and verified explicit unit-cube packings at the fixed fractional increment $s = m + \frac{2\sqrt{2}}{3} \approx m + 0.942809$ for $3 \le m \le 8$.
+
+\begin{proposition}[Computer-Verified Exact $\Q(\sqrt{2})$ Cube Packings for $3 \le m \le 8$]
+\label{prop:cubes}
+For each integer $m \in \{3, 4, 5, 6, 7, 8\}$, there exists an explicit computer-verified packing of at least
+\[N_0(m) = m^3 + 6\left\lfloor \frac{(m-1)^2}{4} \right\rfloor\]
+non-overlapping unit cubes inside $[0, m + \frac{2\sqrt{2}}{3}]^3$ with all vertex coordinates in $\Q(\sqrt{2})$. Specifically, explicit coordinate sets in \cite{bendkule2026archive} verify $(m, N) \in \{(3, 36), (4, 86), (5, 156), (6, 258), (7, 397), (8, 584)\}$ (plus a tightened $n=35$ packing at $s = 3.887588875514$).
+\end{proposition}
+
+\begin{proof}[Verification Summary]
+Each configuration retains an axis-aligned interior core shifted symmetrically toward the corners while clearing six face-adjacent boundary channels of depth $1 + \frac{2\sqrt{2}}{3} > \sqrt{2}$, filled by unit cubes rotated by $45^\circ$ about the face-normal axis (rotation matrix entries in $\{0, \pm 1, \pm \frac{\sqrt{2}}{2}\}$). For every $m \in \{3,4,5,6,7,8\}$, all vertex containment inequalities and all $\binom{N}{2}$ pairwise disjointness checks reduce to exact integer comparisons in $\Z[\sqrt{2}]$ via the 15-axis Separating Axis Theorem (SAT) and were certified with zero overlaps by standalone scripts in \cite{bendkule2026archive}.
+\end{proof}
+
+\paragraph{Current Live-Credited Counts (Consulted December 8, 2026).}
+As of December~8, 2026, Erich Friedman's Packing Center \cite{friedman} credits these constructions as best known for exactly \textbf{17 counts}:
+\[n \in \{35, 36\} \cup \{80,\dots,86\} \cup \{152,\dots,156\} \cup \{256,\dots,258\}.\]
+For other counts achieved by the $3 \le m \le 8$ configurations (including $77\text{--}79$, $146\text{--}151$, $247\text{--}255$, $389\text{--}397$, and $561\text{--}584$, hence $N_0(7)=397$ and $N_0(8)=584$), the Packing Center currently lists smaller numerical containers discovered by other contributors (such as $4.89700$, $5.92669$, $6.92669$, $7.92669$, $7.94200$, $8.92090$, $8.92669$, and $8.94200$); accordingly, we present those remaining counts strictly as verified exact $\Q(\sqrt{2})$ constructions rather than current records.
+
+\subsection{Recursive L-Shell Packings (\texorpdfstring{$n = 751$}{n=751} Record and \texorpdfstring{$n = 820$}{n=820} Construction)}
+
+Wrapping three mutually disjoint outer L-shell slabs of thickness $1$ along the $+Z, +Y,$ and $+X$ faces of an inner exact $\Q(\sqrt{2})$ core yields two further certified configurations:
+\begin{itemize}
+  \item \textbf{Record for $n = 748\text{--}751$ in $s = 4 + 4\sqrt{2} \approx 9.656854$:} Lifting Evert Stenlund's 66-square 2D module inside $s_0 = 3 + 4\sqrt{2}$ decomposes $[0, s_0 + 1]^3$ into $528 \text{ (core } 8\times 66\text{)} + 83 (+Z\text{ slab}) + 74 (+Y\text{ slab}) + 66 (+X\text{ slab}) = 751$ unit cubes. This beats the November 2026 record $s = 9 + \frac{1}{\sqrt{2}} \approx 9.707107$ for $n = 748\text{--}751$ by the exact margin $\Delta s = 5 - \frac{7}{2}\sqrt{2} \approx 0.050253$, certified with $0 / 281{,}625$ pairwise overlaps in exact $\Q(\sqrt{2})$ and 65-digit \texttt{mpmath} SAT.
+  \item \textbf{Explicit $\Q(\sqrt{2})$ construction for $n = 820$ in $s = 9 + \frac{2\sqrt{2}}{3} \approx 9.942809$:} Wrapping three thickness-1 slabs around the $m = 8$ core decomposes as $584 + 88 (\Sigma_1) + 78 (\Sigma_2) + 70 (\Sigma_3) = 820$ unit cubes, certified with $0 / 335{,}790$ pairwise overlaps in exact $\Q(\sqrt{2})$ and 50-digit SAT. Because the Packing Center currently lists smaller numerical containers across $n = 793\text{--}820$ ($9.90240$ up to $796$, $9.92669$ for $797\text{--}818$, and $9.94200$ for $819\text{--}820$ as of December~8, 2026), we report this 820-cube packing strictly as an exact $\Q(\sqrt{2})$ construction and not as a record.
+\end{itemize}
+
+\subsection{High-Precision Packomania Packings (\texorpdfstring{\texttt{crc\_700}}{crc\_700} Records and 6D \texorpdfstring{\texttt{hsp6}}{hsp6})}
+
+Using a multi-start C++ L-BFGS / Billiard-type relaxation solver paired with arbitrary-precision Newton polishing, we obtained three new certified records on Eckard Specht's Packomania repository \cite{specht} (\texttt{crc\_700}) and one high-precision 6D packing (\texttt{hsp6}, $N=151$):
+\begin{itemize}
+  \item \textbf{2D Circles in a $1 \times 0.7$ Rectangle (\texttt{crc\_700}):} Domain $[-0.5, 0.5] \times [-0.35, 0.35]$. New certified radii (65-digit \texttt{mpmath}, zero overlaps and zero boundary violations):
+    $N = 50$: $r = 0.0595140236015929846\ldots$ (prior $0.059391831265$);
+    $N = 63$: $r = 0.053392419532\ldots$;
+    $N = 67$: $r = 0.051792786147\ldots$.
+  \item \textbf{6D Hyperspheres in a Unit 6-Ball (\texttt{hsp6}, $N = 151$):} Packing $151$ equal 6D balls of radius $r$ inside $\{x \in \R^6 : \|x\|_2 \le 1\}$ subject to $\|x_i\|_2 + r \le 1$ and $\|x_i - x_j\|_2 \ge 2r$. We obtained
+    \[r = 0.29655373896205620893\ldots, \qquad \rho = 151 r^6 = 0.10270636794744232442\ldots,\]
+    improving the Packomania baseline listed prior to December~4, 2026 ($r = 0.296529083275$, $\rho = 0.102655144115$) by $\Delta r = +2.4656 \times 10^{-5}$. Note that E.~Specht subsequently updated Packomania's \texttt{hsp6} table on December~4--5, 2026 to $r = 0.296579131879$ ($\rho = 0.102759145686$), so our construction is not a current live record as of December~9, 2026; we retain it strictly as a 90-digit \texttt{mpmath}-certified packing with zero boundary or pairwise violations across all $\binom{151}{2} = 11{,}325$ pairs.
+\end{itemize}
+
+\begin{table}[!htbp]
+\centering
+\caption{Discrete geometry records and exact $\Q(\sqrt{2})$ constructions across Erich Friedman's Packing Center (consulted December~8, 2026) and Packomania.}
+\label{tab:geom}
+\begin{tabularx}{\linewidth}{@{}l l l X@{}}
+\toprule
+\textbf{Benchmark} & \textbf{Parameter} & \textbf{Value} & \textbf{Status \& Certification} \\
+\midrule
+Cubes in Cubes & $n = 35, 36, 80\text{--}86,$ & $s = m + \frac{2\sqrt{2}}{3}$ & \textbf{Live-credited record} (17 counts, Dec 8, 2026); \\
+(Prop.~\ref{prop:cubes}) & $152\text{--}156, 256\text{--}258$ & ($s_{35} = 3.887589$) & exact $\Q(\sqrt{2})$ SAT (0 overlaps) \\
+Cubes in Cubes & $n = 748\text{--}751$ & $s = 4 + 4\sqrt{2}$ & \textbf{New record}; $528+83+74+66=751$; $\Delta s \approx 0.05025$ vs.\ $9+1/\sqrt{2}$ \\
+Cubes in Cubes & $n = 820$ (exact L-shell) & $s = 9 + \frac{2\sqrt{2}}{3}$ & Exact $\Q(\sqrt{2})$ \textbf{construction} (not record); 0/335,790 overlaps \\
+Packomania \texttt{crc\_700} & $N = 50, 63, 67$ & $r = 0.059514\ldots,$ & \textbf{New records}; 65-digit \texttt{mpmath}; 0 overlaps \\
+ & & $0.053392\ldots, 0.051793\ldots$ & \\
+Packomania \texttt{hsp6} & $N = 151$ (6D) & $r = 0.296553738962\ldots$ & \textbf{Certified packing} (beats pre-Dec~4 baseline; below Dec~5 $0.296579\ldots$); 90-digit \texttt{mpmath} \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\section{Coding Theory and Covering Designs}
+\label{sec:coding}
+
+\subsection{Exhaustively Verified \texorpdfstring{$\F_5$}{F\_5} Linear Codes on CodeTables.de}
+
+A linear $[n,k,d]_q$ code over $\F_q$ is a $k$-dimensional subspace of $\F_q^n$ whose minimum nonzero Hamming weight is $d$. Markus Grassl's CodeTables.de \cite{grassl} tracks the best known lower and upper bounds on $d$ for each $(q,n,k)$. For $q = 5$ and $k = 9$, the total number of nonzero codewords is $5^9 - 1 = 1{,}953{,}124$---small enough that a compiled C++ bit-packed or AVX-accelerated enumeration can verify minimum distance \emph{exhaustively} in milliseconds without any orbit or probabilistic assumptions.
+
+Using a custom C++ active-orbit tabu solver over 1-generator quasi-cyclic (QC) codes with both irreducible and reducible check polynomials, we broke three long-standing lower bounds over $\F_5$:
+\begin{enumerate}
+  \item \textbf{$[84, 9, 55]_5$ (beats 23-year-old bound):} Explicit $9 \times 84$ generator matrix over $\F_5$ archived in Magma format (\texttt{codetables\_gf5\_84\_9\_55.magma}), verified to have exact rank $9/9$, zero codewords of weight $< 55$, and weight-55 multiplicity $A_{55} = 2{,}100$.
+  \item \textbf{$[83, 9, 54]_5$ (beats 25-year-old bound):} Obtained by puncturing $[84,9,55]_5$, exhaustively verified across all $1{,}953{,}124$ nonzero codewords with exact minimum weight $d = 54$ and $A_{54} = 1{,}372$.
+  \item \textbf{$[80, 9, 52]_5$ (beats 18.5-year-old May 17, 2008 bound $d = 51$):} Constructed as a 1-generator QC code of index $p = 4$ and co-index $m = 20$ ($n = 4 \times 20 = 80$) using the \emph{reducible} degree-9 check polynomial dividing $x^{20} - 1 = (x^4 - 1)^5$:
+  \[h(x) = (x-1)^3(x-2)^2(x-3)^2(x-4)^2 = x^9 + 4x^8 + 3x^5 + 2x^4 + x + 4 \in \F_5[x],\]
+  with base generator $g(x) = (x^{20}-1)/h(x) = x^{11} + x^{10} + x^9 + x^8 + 3x^7 + 3x^6 + 3x^5 + 3x^4 + x^3 + x^2 + x + 1$ and four block multipliers $a_i(x) \in \F_5[x]/(h(x))$ (coefficients $c_0, \dots, c_8$):
+  \begin{align*}
+    a_0(x) &= [3, 4, 0, 2, 4, 4, 1, 1, 0], & a_1(x) &= [3, 3, 1, 2, 2, 4, 0, 1, 0],\\
+    a_2(x) &= [2, 2, 1, 3, 3, 4, 1, 0, 0], & a_3(x) &= [2, 0, 0, 0, 0, 0, 0, 0, 1].
+  \end{align*}
+  Independent C++ DFS and Python/NumPy blockwise verifiers directly on the explicit $9 \times 80$ generator matrix confirm rank $9/9$, zero codewords of weight $< 52$ across all $1{,}953{,}124$ nonzero codewords, and low-weight spectrum $A_{52} = 520$, $A_{53} = 6{,}080$, $A_{54} = 9{,}600$, $A_{55} = 7{,}648$.
+\end{enumerate}
+
+Notably, the $[80,9,52]_5$ discovery illustrates why exploring \emph{reducible} check polynomials is productive: standard algebraic searches often restrict to irreducible factors of $x^m - 1$, missing high-distance QC codes supported on repeated-root divisors when $\gcd(m, q) > 1$ (here $5 \mid 20$).
+
+\subsection{Covering Design \texorpdfstring{$C(45, 14, 3) \le 58$}{C(45,14,3) <= 58}}
+
+A $(v, k, t)$ covering design is a family of $k$-subsets (blocks) of a $v$-element set such that every $t$-subset is contained in at least one block; $C(v,k,t)$ denotes the minimum number of blocks. Targeting Daniel Gordon's La Jolla Covering Repository (LJCR) \cite{gordon}, a C++ simulated-annealing and tabu cover optimizer discovered a 58-block $(45, 14, 3)$ covering design, establishing
+\[C(45, 14, 3) \le 58.\]
+Independent verification confirms that all 58 blocks have exact cardinality $14$ over $\{1,\dots,45\}$ and cover all $\binom{45}{3} = 14{,}190$ triples with zero uncovered triples.
+
+\section{Fast Matrix Multiplication Rank Reductions}
+\label{sec:fmm}
+
+Multiplying an $M \times N$ matrix by an $N \times P$ matrix corresponds to the bilinear tensor $\langle M, N, P \rangle$ of dimensions $(MN) \times (NP) \times (PM)$. A rank-$R$ decomposition over a ring or field $\mathcal{R}$ consists of factor matrices $U \in \mathcal{R}^{MN \times R}$, $V \in \mathcal{R}^{NP \times R}$, $W \in \mathcal{R}^{PM \times R}$ satisfying the $M^2 N^2 P^2$ exact Brent equations \cite{brent1970}:
+\begin{equation}
+\label{eq:brent}
+\sum_{r=1}^{R} U_{(i_1, i_2), r}\, V_{(j_1, j_2), r}\, W_{(k_1, k_2), r} = \delta_{i_2, j_1}\,\delta_{j_2, k_1}\,\delta_{k_2, i_1}
+\end{equation}
+for all $1 \le i_1, k_2 \le M$, $1 \le i_2, j_1 \le N$, and $1 \le j_2, k_1 \le P$.
+
+\subsection{Multi-Axis Oblique Hyperplane Projection Deletion and 2-Adic Lifting}
+
+Our CPU FMM pipeline combines three algebraic operations: (i) flip-graph and block-composition search over ternary $\Z_T = \{-1,0,1\}$ and $\F_2$ tensors; (ii) 2-adic Hensel lifting from $\F_2$ to $\Z[1/2]$ and $\Q$ (producing e.g.\ $\langle 6,16,25 \rangle : 1496$ over $\Q$); and (iii) \emph{multi-axis oblique hyperplane projection deletion}, which identifies maximal rank-1 slice directions $(x,y) \in \Q^N \times \Q^N$ with $x^T y \neq 0$ and constructs exact rational projection matrices $M \in \Q^{(N-1)\times N}$, $N_{\mathrm{mat}} \in \Q^{N\times (N-1)}$ satisfying $M N_{\mathrm{mat}} = I_{N-1}$, $M x = 0$, and $y^T N_{\mathrm{mat}} = 0$, annihilating all terms supported on $\operatorname{span}(x)$ or $\operatorname{span}(y)$ simultaneously.
+
+Across December 4--5, 2026, this pipeline produced \textbf{19 strictly verified bilinear rank reductions}: 13 schemes in release \texttt{v1.4.0} (saving 180 multiplications against Sedoglavic's live Université de Lille catalogue \cite{sedoglavic2026}) plus 6 large $\Q$-field schemes in release \texttt{v1.5.0} saving \textbf{375 multiplications} relative to the tighter 2026 rational LITA \cite{lita2026} projections and compositions ($\langle 17,17,18\rangle : 3{,}012 \to 2{,}950$ [$-62$], $\langle 17,18,18\rangle : 3{,}031 \to 2{,}986$ [$-45$], $\langle 18,19,20\rangle : 3{,}878 \to 3{,}852$ [$-26$], $\langle 18,20,20\rangle : 3{,}994 \to 3{,}892$ [$-102$], $\langle 19,19,20\rangle : 3{,}994 \to 3{,}904$ [$-90$], and $\langle 19,20,20\rangle : 3{,}994 \to 3{,}944$ [$-50$]; for reference, Sedoglavic's public catalogue \cite{sedoglavic2026} lists even higher bounds on $\langle 17,17,18\rangle$ at $3{,}080$ and $\langle 19,20,20\rangle$ at $4{,}258$, so we measure savings conservatively against the tighter 2026 LITA-derived baselines, yielding $180 + 375 = 555$ total multiplications saved). Because the LITA repository \cite{lita2026} publishes square formats ($N=17$ at rank $2{,}723$, $N=18$ at rank $3{,}031$, and $N=20$ at rank $3{,}994$), the six rectangular baselines in Table~\ref{tab:fmm} are derived directly from those square schemes: $3{,}012 = 2{,}723 + 17^2$ for $\langle 17,17,18\rangle$ (extending LITA $N=17$ by one $17\times 17$ rank-1 slice), $3{,}031$ for $\langle 17,18,18\rangle$ (coordinate projection of LITA $N=18$), $3{,}994$ for $\langle 18,20,20\rangle$, $\langle 19,19,20\rangle$, and $\langle 19,20,20\rangle$ (coordinate projections of LITA $N=20$), and $3{,}878$ for $\langle 18,19,20\rangle$ (block-sum composition from LITA $N=18$, tighter than the $3{,}994$ projection from $N=20$). To our knowledge, no smaller rational schemes are published in Sedoglavic's catalogue \cite{sedoglavic2026} or the LITA repository for these six rectangular formats as of December~2026.
+
+\subsection{Deterministic 3-Prime \texorpdfstring{CRT-$\Z$}{CRT-Z} Brent Verification}
+
+For large formats such as $\langle 19, 20, 20 \rangle$, verifying all $M^2 N^2 P^2 = 57{,}760{,}000$ Brent equations directly in arbitrary-precision rationals is slow, while floating-point checks are mathematically non-binding. Instead, after clearing common denominators to obtain integer factor matrices $(U, V, W)$ with bounded entry magnitudes, our verifier evaluates all $M^2 N^2 P^2$ equations of \eqref{eq:brent} exactly modulo three distinct 30-bit NTT primes ($p_1 = 998244353$, $p_2 = 1004535809$, $p_3 = 1012924417$, product $> 1.0157 \times 10^{27}$, strictly exceeding twice the worst-case $\ell_1$ entry bound of the contracted tensor), guaranteeing 100\% deterministic zero-error equivalence over $\Z$ (and hence $\Q$). Across all 19 schemes, all \textbf{$457{,}013{,}484$ exact Brent equations} ($M^2 N^2 P^2$ for every row, including the full $27{,}060{,}804$ equations for $\langle 17,17,18\rangle$ and $30{,}338{,}064$ equations for $\langle 17,18,18\rangle$) were verified with \textbf{zero errors} (Table~\ref{tab:fmm}).
+
+\begin{table}[!htbp]
+\centering
+\caption{All 19 verified Fast Matrix Multiplication rank reductions (13 in \texttt{v1.4.0} vs.\ \cite{sedoglavic2026} + 6 over $\Q$ in \texttt{v1.5.0} vs.\ 2026 LITA \cite{lita2026} baselines; all 457,013,484 exact Brent equations $M^2N^2P^2$ verified with 0 errors).}
+\label{tab:fmm}
+\footnotesize
+\begin{tabularx}{\linewidth}{@{}l r r r X r@{}}
+\toprule
+\textbf{Format $\langle M, N, P \rangle$} & \textbf{New $R$} & \textbf{Prior Best} & \textbf{$\Delta R$} & \textbf{Ring / Field (Baseline Source)} & \textbf{Brent Eqs ($M^2N^2P^2$)} \\
+\midrule
+$\langle 17, 17, 18 \rangle$ & $2{,}950$ & $3{,}012$ & $-62$ & $\Q$ (LITA \cite{lita2026}; Lille: $3{,}080$) & $27{,}060{,}804$ \\
+$\langle 17, 18, 18 \rangle$ & $2{,}986$ & $3{,}031$ & $-45$ & $\Q$ (LITA \cite{lita2026} projection) & $30{,}338{,}064$ \\
+$\langle 18, 19, 20 \rangle$ & $3{,}852$ & $3{,}878$ & $-26$ & $\Q$ (LITA \cite{lita2026} composition) & $46{,}785{,}600$ \\
+$\langle 18, 20, 20 \rangle$ & $3{,}892$ & $3{,}994$ & $-102$ & $\Q$ (LITA \cite{lita2026} projection) & $51{,}840{,}000$ \\
+$\langle 19, 19, 20 \rangle$ & $3{,}904$ & $3{,}994$ & $-90$ & $\Q$ (LITA \cite{lita2026} composition) & $52{,}128{,}400$ \\
+$\langle 19, 20, 20 \rangle$ & $3{,}944$ & $3{,}994$ & $-50$ & $\Q$ (LITA \cite{lita2026}; Lille: $4{,}258$) & $57{,}760{,}000$ \\
+\midrule
+$\langle 6, 16, 25 \rangle$ & $1{,}496$ & $1{,}498$ & $-2$ & $\Q$ (2-adic Hensel, \cite{sedoglavic2026}) & $5{,}760{,}000$ \\
+$\langle 4, 15, 23 \rangle$ & $905$ & $912$ & $-7$ & $\Z_T = \{-1,0,1\}$ (\cite{sedoglavic2026}) & $1{,}904{,}400$ \\
+$\langle 4, 18, 23 \rangle$ & $1{,}075$ & $1{,}084$ & $-9$ & $\Z_T = \{-1,0,1\}$ (\cite{sedoglavic2026}) & $2{,}742{,}336$ \\
+$\langle 4, 21, 26 \rangle$ & $1{,}415$ & $1{,}422$ & $-7$ & $\Z_T = \{-1,0,1\}$ (\cite{sedoglavic2026}) & $4{,}769{,}856$ \\
+$\langle 10, 17, 30 \rangle$ & $3{,}065$ & $3{,}081$ & $-16$ & $\Z_T = \{-1,0,1\}$ (\cite{sedoglavic2026}) & $26{,}010{,}000$ \\
+$\langle 10, 18, 29 \rangle$ & $3{,}100$ & $3{,}120$ & $-20$ & $\Z_T = \{-1,0,1\}$ (\cite{sedoglavic2026}) & $27{,}248{,}400$ \\
+$\langle 10, 18, 31 \rangle$ & $3{,}300$ & $3{,}320$ & $-20$ & $\Z_T = \{-1,0,1\}$ (\cite{sedoglavic2026}) & $31{,}136{,}400$ \\
+$\langle 10, 21, 23 \rangle$ & $2{,}885$ & $2{,}908$ & $-23$ & $\Z_T = \{-1,0,1\}$ (\cite{sedoglavic2026}) & $23{,}328{,}900$ \\
+$\langle 10, 19, 27 \rangle$ & $3{,}075$ & $3{,}104$ & $-29$ & $\Z_T = \{-1,0,1\}$ (\cite{sedoglavic2026}) & $26{,}316{,}900$ \\
+$\langle 10, 19, 30 \rangle$ & $3{,}400$ & $3{,}432$ & $-32$ & $\Z_T = \{-1,0,1\}$ (\cite{sedoglavic2026}) & $32{,}490{,}000$ \\
+$\langle 6, 10, 25 \rangle$ & $960$ & $966$ & $-6$ & $\Z[1/2]$ (\cite{sedoglavic2026}) & $2{,}250{,}000$ \\
+$\langle 8, 8, 12 \rangle$ & $500$ & $504$ & $-4$ & $\F_2$ (\cite{sedoglavic2026}) & $589{,}824$ \\
+$\langle 10, 16, 16 \rangle$ & $1{,}555$ & $1{,}560$ & $-5$ & $\F_2$ (\cite{sedoglavic2026}) & $6{,}553{,}600$ \\
+\midrule
+\textbf{Total (19 schemes)} & & & \textbf{$-555$} & \textbf{Zero errors across all equations} & \textbf{457,013,484} \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\section{Analytic Proofs and Generalizations}
+\label{sec:conjectures}
+
+In addition to computational lower and upper bounds, the verification-gated workflow produced concise human-readable proofs in graph theory and integer sequences.
+
+\subsection{General Total-Domination Bound and Written on the Wall II Conjecture 241}
+
+Prof.\ Ermelinda DeLaVi\~na's \emph{Written on the Wall II} (Graffiti.pc) database \cite{delavina} catalogs graph-invariant conjectures. Conjecture~241 (announced February~23, 2007) asserts that for every tree $T$ on $n \ge 2$ vertices,
+\[\gamma_t(T) \ge \left\lfloor c(T[N[S]]) + \operatorname{dist}_{\mathrm{avg}}(C) \right\rfloor,\]
+where $\gamma_t$ is the total domination number, $S$ is the set of degree-2 vertices, $c(H)$ denotes the number of connected components of $H$, and $C$ is the center of $T$. For trees, this inequality already follows from Theorem~1.1 of Gebendorfer \cite{gebendorfer2026} (July 2026), which establishes $2c(T[N_T[A]]) \le \rho^o(T) \le \gamma_t(T)$ for every nontrivial tree $T$ and every set $A$ of vertices of degree at least $2$ (with Corollary~3.2 taking $A = S$, yielding $\lfloor c + \operatorname{dist}_{\mathrm{avg}}(C) \rfloor \le c + 1 \le 2c \le \gamma_t(T)$ for $c \ge 1$ and $\le 1 < 2 \le \gamma_t(T)$ for $c = 0$). Our contribution here is Theorem~\ref{thm:wow241}, a self-contained five-line proof establishing the bound $\gamma_t(G) \ge c(G[N[S]]) + 1$ for \emph{every} finite isolate-free graph $G$ and \emph{every} vertex subset $S \subseteq V(G)$, without restricting to trees or to degree-2 vertices.
+
+\begin{theorem}[Closed-Neighborhood Component Bound for Total Domination]
+\label{thm:wow241}
+Let $G = (V,E)$ be any finite simple nonempty graph with no isolated vertices, and let $S \subseteq V(G)$ be arbitrary. Then
+\[\gamma_t(G) \ge c(G[N[S]]) + 1.\]
+\end{theorem}
+
+\begin{proof}
+Let $D_t \subseteq V(G)$ be any total dominating set of $G$, and set $H = G[N[S]]$ and $k = c(H)$. If $S = \emptyset$, then $k = 0$ and $|D_t| \ge 2 > k + 1$ since $G$ is simple and isolate-free. Otherwise $k \ge 1$; each component $H_i$ ($1 \le i \le k$) contains some $s_i \in S$ whose entire open neighborhood $N_G(s_i)$ lies in $V(H_i)$, so $D_t$ must contain at least one neighbor $u_i \in D_t \cap V(H_i)$ per component, giving $|D_t| \ge k$. If equality $|D_t| = k$ held, then $D_t = \{u_1, \dots, u_k\}$ would place exactly one vertex in each component of $H$ and none outside $V(H)$; since no edges connect distinct components of $H$, $u_1$ would have no neighbor in $D_t$, contradicting total domination. Hence $|D_t| \ge k + 1$.
+\end{proof}
+
+\begin{corollary}[Tree Specialization: Written on the Wall II Conjecture 241]
+For every tree $T$ with $|V(T)| \ge 2$, the center $C$ has size $1$ or $2$ (a single vertex or an adjacent pair), so $\operatorname{dist}_{\mathrm{avg}}(C) \in \{0,1\}$. By Theorem~\ref{thm:wow241}, $\gamma_t(T) \ge c(T[N[S]]) + 1 \ge \lfloor c(T[N[S]]) + \operatorname{dist}_{\mathrm{avg}}(C) \rfloor$, recovering Written on the Wall II Conjecture~241 (which also follows in the tree case from \cite[Theorem~1.1]{gebendorfer2026}).
+\end{corollary}
+
+\begin{remark}[Companion Written on the Wall II Manuscripts]
+Separate standalone manuscripts and exhaustive small-graph verification scripts for \emph{Written on the Wall II} Conjecture~290 ($\gamma_t(G) \le k\,\Delta(G)$ for connected $G$ with $n \ge 3$, where $k$ is the number of Havel--Hakimi steps until a zero first appears) and Conjecture~432b ($i(G) \le |V - N(P)| + \min_v(\mathrm{dist}_{\mathrm{even}}(v) - \mathrm{dist}_{\mathrm{odd}}(v))\,\chi_{\mathrm{bipartite}}(G)$, where $P$ is the set of pendant vertices, $\mathrm{dist}_{\mathrm{even}}(v)$ and $\mathrm{dist}_{\mathrm{odd}}(v)$ count vertices at even and odd distance from $v$, $\chi_{\mathrm{bipartite}}(G) \in \{0,1\}$ indicates bipartiteness, and $i(G)$ is the independent domination number) are archived in \cite{bendkule2026archive}; because their full proofs are omitted here for brevity, we do not claim them as proved within this manuscript.
+\end{remark}
+
+\subsection{Accepted Live OEIS Conjecture Proofs (\texorpdfstring{\texttt{A189202}}{A189202} and \texorpdfstring{\texttt{A212334}}{A212334})}
+
+Two open conjectures in the Online Encyclopedia of Integer Sequences \cite{oeis} were proved and accepted live in December 2026:
+
+\begin{theorem}[OEIS \texttt{A189202}; Vladimir Shevelev, 2011]
+\label{thm:a189202}
+For every integer $n \ge 2$, there exists a positive integer $m$ such that both the binary digit sum $s_2(m(n-1))$ and the normalized base-$n$ digit sum $s_n(2m(n-1))/(n-1)$ are even; hence $a(n) > 0$ for all $n \ge 2$.
+\end{theorem}
+
+\begin{proof}
+Define $r_0 = k_0 = 0$, $m_j = 2^{r_j} n^{k_j}$, $r_{j+1} = m_j(n-1)$, and $k_{j+1} = 2m_j(n-1)$ for $j \ge 0$. Because $x < b^x$ for $b \ge 2$ and $x \ge 0$, the sequence $(m_j)$ is strictly increasing, and for all $0 \le i < j \le 4$ we have $m_i(n-1) \le r_j < 2^{r_j}$ and $2m_i(n-1) \le k_j < n^{k_j}$. Consequently, for $m = m_i + m_j$, the base-$2$ digit supports of $m_j(n-1)$ and $m_i(n-1)$ are disjoint, as are the base-$n$ digit supports of $2m_j(n-1)$ and $2m_i(n-1)$. Thus both digit-sum functionals are strictly additive on $m_i + m_j$. By the pigeonhole principle applied to the five parity pairs in $\{0,1\}^2$ for $j \in \{0,1,2,3,4\}$, there exist $0 \le i < j \le 4$ with identical parities, so $m = m_i + m_j > 0$ makes both quantities even.
+\end{proof}
+
+\begin{theorem}[OEIS \texttt{A212334}; Peter Bala, 2021]
+\label{thm:a212334}
+Let $a(n) = \sum_{k=0}^{n-1} \binom{n}{k}\binom{n-1}{k}\binom{n+k-1}{k}^2$ for $n \ge 1$ (with $a(0) = 1$). Then for every prime $p \ge 5$,
+\[a(p) \equiv 1 \pmod{p^5}.\]
+\end{theorem}
+
+\begin{proof}[Proof Summary]
+For $p = 5$, direct evaluation gives $a(5) = 87{,}501 = 1 + 28 \cdot 5^5 \equiv 1 \pmod{5^5}$. For any prime $p \ge 7$, separating the $k = 0$ term ($1$) leaves $\sum_{k=1}^{p-1} \binom{p}{k}\binom{p-1}{k}\binom{p+k-1}{k}^2$. For each $1 \le k \le p-1$, the $k$-th summand equals $-\frac{p^3}{k^3}\bigl(1 - \frac{p}{k}\bigr)\prod_{j=1}^{k-1}\bigl(1 - \frac{p^2}{j^2}\bigr)^2$, so dividing by $-p^3$ reduces the congruence $a(p) \equiv 1 \pmod{p^5}$ to $\sum_{k=1}^{p-1} k^{-3} - p \sum_{k=1}^{p-1} k^{-4} \equiv 0 \pmod{p^2}$. For every prime $p \ge 7$, $\sum_{k=1}^{p-1} k^{-3} \equiv 0 \pmod{p^2}$ (by Wolstenholme-type harmonic power-sum congruences) and $\sum_{k=1}^{p-1} k^{-4} \equiv 0 \pmod{p}$ (since $p - 1 \nmid 4$), yielding $a(p) - 1 \equiv 0 \pmod{p^5}$ (for $p = 5$, $\sum_{k=1}^{4} k^{-3} \equiv 20 \pmod{25}$ is cancelled by $-5\sum_{k=1}^{4} k^{-4} \equiv -20 \pmod{25}$, matching the direct check). This proof is independently kernel-verified with zero \texttt{sorry} as theorem \texttt{conjecture\_1} in \texttt{proofs/oeis/A212334.lean} \cite{bendkule2026archive} (note that \texttt{conjecture\_2} in that file is a separate open prime-power conjecture $a(p^r) \equiv a(p^{r-1}) \pmod{p^{3r+3}}$ left as a stub).
+\end{proof}
+
+\section{Discussion, Reproducibility, and Companion Formalizations}
+\label{sec:discussion}
+
+A central takeaway from this campaign is that \emph{structural parameterization plus exact CPU verification} frequently outperforms brute-force scale. Discovering a 43-element polychromatic block in $\Z_{43}$ took seconds of C++ tabu search on a commodity CPU yet doubled a 19-year-old Van der Waerden bound; relaxing the check polynomial of a quasi-cyclic $\F_5$ code to a reducible divisor of $x^{20}-1$ broke an 18.5-year-old coding-theory record in minutes; and multi-axis oblique hyperplane projection deletion saved 375 rational multiplications across six large matrix formats relative to 2026 LITA baselines while permitting deterministic 3-prime CRT-$\Z$ certification over all $457{,}013{,}484$ Brent equations.
+
+\paragraph{Reproducibility and Open Artifacts.}
+Every witness, generator matrix, coordinate file, compressed tensor scheme, and standalone zero-error verifier referenced in Sections~\ref{sec:vdw}--\ref{sec:conjectures} is publicly archived under the Apache~2.0 license at
+\[\texttt{https://github.com/l4rp7/formal-conjectures-proofs}\]
+and permanently snapshotted on Zenodo (\texttt{DOI: 10.5281/zenodo.24713498}) \cite{bendkule2026archive}. Each domain directory contains self-contained verification scripts that reproduce the zero-error counts reported in Tables~\ref{tab:master}--\ref{tab:fmm} on standard Linux/macOS/Windows CPUs.
+
+\paragraph{Clear Separation from Lean 4 Formalizations.}
+Alongside Part~I's original bounds, constructions, and proofs, our repository maintains a strictly separated Part~II containing 65 kernel-verified Lean~4 theorems (Lean \texttt{v4.33.1} + Mathlib, axioms restricted to \texttt{propext}, \texttt{Classical.choice}, and \texttt{Quot.sound}) submitted across 16 pull requests to the upstream \nolinkurl{google-deepmind/formal-conjectures} repository, spanning OEIS sequences, Erd\H{o}s problems, arXiv preprints, and classical theorems. Keeping original mathematical results and formalizations cleanly segregated ensures transparent attribution and avoids inflating discovery claims.
+
+\begin{thebibliography}{99}
+
+\bibitem{bendkule2026archive}
+S.~Bendkule (\texttt{l4rp7}), \emph{Formal Conjectures \& Open-Problem Resolutions}, GitHub repository \url{https://github.com/l4rp7/formal-conjectures-proofs} and Zenodo archive, DOI: \href{https://doi.org/10.5281/zenodo.24713498}{10.5281/zenodo.24713498}, December 2026.
+
+\bibitem{brent1970}
+R.~P.~Brent, \emph{Algorithms for matrix multiplication}, Tech.\ Rep.\ CS~157, Computer Science Department, Stanford University, 1970.
+
+\bibitem{delavina}
+E.~DeLaVi\~na, \emph{Written on the Wall II (Graffiti.pc)}, University of Houston--Downtown, live database at \url{https://www.uhd.edu/academics/sciences/mathematics-statistics/wowii/}.
+
+\bibitem{friedman}
+E.~Friedman, \emph{Packing Unit Cubes in Cubes}, Erich's Packing Center, \url{https://erich-friedman.github.io/packing/cubincub/}, consulted December~8, 2026.
+
+\bibitem{gebendorfer2026}
+J.~J.~Gebendorfer, \emph{Closed-Neighborhood Components, Open Packings, and Total Domination in Trees}, Zenodo, July 25, 2026, \href{https://doi.org/10.5281/zenodo.21553771}{\texttt{doi:10.5281/zenodo.21553771}}.
+
+\bibitem{gordon}
+D.~M.~Gordon, \emph{La Jolla Covering Repository (LJCR)}, Center for Communications Research, \url{https://ljcr.dmgordon.org/cover/}.
+
+\bibitem{grassl}
+M.~Grassl, \emph{Bounds on the minimum distance of linear codes and quantum codes}, CodeTables.de, \url{https://www.codetables.de/}, consulted December 2026.
+
+\bibitem{herwig2007}
+P.~R.~Herwig, M.~J.~H.~Heule, P.~M.~van~Lambalgen, and H.~van~Maaren, \emph{A new method to construct lower bounds for Van der Waerden numbers}, Electron.\ J.\ Combin.\ \textbf{14} (2007), \#R6.
+
+\bibitem{kim2026}
+S.~Kim, \emph{Polychromatic blocks and explicit lower bounds for multicolour van der Waerden numbers}, arXiv:2610.32000, 2026.
+
+\bibitem{lita2026}
+K.~Khoruzhii, L.~Serafin, P.~Gel\ss, and S.~Pokutta, \emph{LITA: Local improvements to trilinear aggregation}, GitHub repository \url{https://github.com/khoruzhii/lita}, 2026.
+
+\bibitem{munro2026}
+D.~Munro et al., \emph{leaps-in-bounds: Certified Combinatorial Lower and Upper Bounds}, \url{https://github.com/daniel-munro/leaps-in-bounds}, PRs \#241, \#242, and \#306, December 2026.
+
+\bibitem{nagda2026}
+A.~Nagda, P.~Raghavan, and A.~Thakurta, \emph{Reinforced Generation of Combinatorial Structures: Ramsey Numbers}, arXiv:2603.09172, 2026.
+
+\bibitem{oeis}
+OEIS Foundation Inc., \emph{The On-Line Encyclopedia of Integer Sequences}, entries \href{https://oeis.org/A189202}{\texttt{A189202}} and \href{https://oeis.org/A212334}{\texttt{A212334}}, \url{https://oeis.org/}, December 2026.
+
+\bibitem{sedoglavic2026}
+A.~Sedoglavic, \emph{Fast Matrix Multiplication Algorithms Catalogue}, Universit\'e de Lille, \url{https://fmm.univ-lille.fr/}, consulted December~5, 2026.
+
+\bibitem{specht}
+E.~Specht, \emph{Packomania: Best Known Packings of Equal Circles and Hyperspheres}, \url{https://www.packomania.com/}, consulted December 2026.
+
+\bibitem{xu2004}
+X.~Xu, Z.~Xie, G.~Exoo, and S.~P.~Radziszowski, \emph{Constructive lower bounds on classical multicolor Ramsey numbers}, Electron.\ J.\ Combin.\ \textbf{11} (2004), \#R35.
+
+\end{thebibliography}
+
+\end{document}
