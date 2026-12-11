@@ -30,9 +30,14 @@
 >
 > **Standalone Zenodo Preprints:** [*New Lower Bounds for Van der Waerden Numbers W(3,8) ≥ 494,286 and W(3,7) ≥ 70,361* (`10.5281/zenodo.25018754`)](https://doi.org/10.5281/zenodo.25018754) · [*Exact Q(√2) Packings of Unit Cubes in Cubes for n = 35 to 751* (`10.5281/zenodo.25019136`)](https://doi.org/10.5281/zenodo.25019136).
 
+## Latest Additions (Dec 11, 2026) — Erdős Problem #1011 & OEIS Batch 3
+
+- **Erdős Problem #1011 ($r = 4$, [`erdos-1011/`](erdos-1011/))**: Closes **59 of the 75 open orders** ($15 \le n \le 89 \to 17 \le n \le 32$) via (i) an analytic tightening of Ren–Wang–Wang–Yang (`arXiv:2404.07486v2`) reducing Theorem 1.4 ($f_4(n) = \lfloor(n-3)^2/4\rfloor + 6$) from $n \ge 90$ to **$n \ge 33$** (uniqueness $G \in \mathcal{G}(n)$ for **$n \ge 34$**, Theorem 1.5 for **$n \ge 38$**, plus patching RWWY Subcase 1.1) and (ii) dual-solver exact exhaustive verification of **$f_4(15) = 42$** (242,257 classes; unique extremal graph at $e = 41$) and **$f_4(16) = 48$** (1,555,126 classes), certified by two independent C++17 solvers (`solver1_mrv.cpp` and `solver2_mis_bipartite.cpp`) and CaDiCaL SAT/UNSAT witnesses (`verify_erdos_1011.py`).
+- **OEIS Batch 3 Conjecture Proofs ([`oeis-conjectures/`](oeis-conjectures/))**: Complete self-contained proofs and exact verifier ([`verify_batch3.py`](oeis-conjectures/verify_batch3.py)) for [**A239455**](oeis-conjectures/A239455.md) (Gus Wiseman, Aug 11, 2025; verified across all 2,107 Look-and-Say partitions up to $n = 24$), [**A179929**](oeis-conjectures/A179929.md) (Peter Bala, Feb 20, 2026; sharper Carmichael period $\lambda(k/3^{v_3(k)}) \mid \phi(k)$ with exact preperiod), and [**A006531**](oeis-conjectures/A006531.md) (Peter Bala, Jan 15, 2018; semiorders mod $k$, sharper Carmichael period $\lambda(k) \mid \phi(k)$ with exact preperiod).
+
 ## Release `v1.6.0` Highlights (Dec 11, 2026) — Erdős Problem #301 World Record
 
-- **Erdős Problem #301 (`erdos-301/`, Zenodo [`10.5281/zenodo.25083203`](https://doi.org/10.5281/zenodo.25083203))**: New dual-verified asymptotic upper bound $f(N) \le (192041/244608 + o(1))N \approx 0.78509697\,N$ on modulus $M = 1{,}441{,}440$ (beating prior dual-verified `743221/943488 ≈ 0.787738` and single-program `2599157/3302208 ≈ 0.787097`), with full reproducible witnesses and independent verifiers.
+- **Erdős Problem #301 (`erdos-301/`, [VERIFIED on erdosproblemaday.com](https://erdosproblemaday.com/submission/bt5932), Zenodo [`10.5281/zenodo.25083203`](https://doi.org/10.5281/zenodo.25083203))**: New dual-verified asymptotic upper bound $f(N) \le (192041/244608 + o(1))N \approx 0.78509697\,N$ on modulus $M = 1{,}441{,}440$ (beating prior dual-verified `743221/943488 ≈ 0.787738` and single-program `2599157/3302208 ≈ 0.787097`), with full reproducible witnesses and independent verifiers.
 
 ## Release `v1.5.0` Highlights (Dec 5, 2026) — 17 New Verified Open-Math Records
 
@@ -272,7 +277,7 @@ Every formalized proof targets **Lean `v4.33.1`** with **Mathlib** (**65 kernel-
 | :--- | :--- | :--- | :--- |
 | Degree Sequences in Triangle-Free Graphs | [`DegreeSequencesTriangleFree.lean`](proofs/papers/DegreeSequencesTriangleFree.lean) | `theorem1`, `theorem2`, `F_three`, `F_four_le` | Erdős, Fajtlowicz & Staton, *Discrete Mathematics* 92 (1991), 85–88 |
 
-### Live OEIS Conjecture Write-Ups (`oeis-conjectures/` — 4 files)
+### Live OEIS Conjecture Write-Ups (`oeis-conjectures/` — 7 files)
 
 | OEIS | Write-Up | Conjecture Settled |
 | :--- | :--- | :--- |
@@ -280,6 +285,9 @@ Every formalized proof targets **Lean `v4.33.1`** with **Mathlib** (**65 kernel-
 | [A000918](https://oeis.org/A000918) | [`A000918.md`](oeis-conjectures/A000918.md) | Settlement of Alexandre Wajnberg's conjecture on $a(n) = 2^n - 2$ (Apr 25, 2005) |
 | [A008366](https://oeis.org/A008366) | [`A008366.md`](oeis-conjectures/A008366.md) | Complete proof of Gary Detlefs's conjecture on 17-rough numbers (Dec 27, 2011) |
 | [A080674](https://oeis.org/A080674) | [`A080674.md`](oeis-conjectures/A080674.md) | Complete proof of Alexandre Wajnberg's conjecture on $a(n) = \frac{4}{3}(4^n - 1)$ (Apr 25, 2005) |
+| [A006531](https://oeis.org/A006531) | [`A006531.md`](oeis-conjectures/A006531.md) | Complete proof of Peter Bala's Jan 15, 2018 modular periodicity conjecture (semiorders, period $\mid \lambda(k) \mid \phi(k)$) |
+| [A179929](https://oeis.org/A179929) | [`A179929.md`](oeis-conjectures/A179929.md) | Complete proof of Peter Bala's Feb 20, 2026 modular periodicity conjecture (period $\mid \lambda(k/3^{v_3(k)}) \mid \phi(k)$) |
+| [A239455](https://oeis.org/A239455) | [`A239455.md`](oeis-conjectures/A239455.md) | Complete proof of Gus Wiseman's Aug 11, 2025 Look-and-Say distinct run-length conjecture |
 
 ---
 
@@ -304,4 +312,6 @@ Every formalized proof targets **Lean `v4.33.1`** with **Mathlib** (**65 kernel-
    python3 open_resolutions_dec2026/verify_wowii_241.py
    python3 open_resolutions_dec2026/cubincub_751_s_4plus4sqrt2_verifier.py
    python3 open_resolutions_dec2026/verify_s9_plus_2sqrt2_over_3.py
+   python3 erdos-1011/verify_erdos_1011.py
+   python3 oeis-conjectures/verify_batch3.py
    ```
