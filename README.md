@@ -18,7 +18,7 @@
 
 <p align="center">
   <a href="lean-toolchain"><img src="https://img.shields.io/badge/Lean-4.33.1-0F172A?style=flat-square&logoColor=7DD3FC" alt="Lean 4.33.1" /></a>
-  <a href="https://doi.org/10.5281/zenodo.24713498"><img src="https://zenodo.org/badge/DOI/10.5281/zenodo.24713498.svg" alt="DOI 10.5281/zenodo.24713498" /></a>
+  <a href="https://doi.org/10.5281/zenodo.24713497"><img src="https://zenodo.org/badge/DOI/10.5281/zenodo.24713497.svg" alt="DOI 10.5281/zenodo.24713497" /></a>
   <a href="https://aixiv.online/abs/2612.02722"><img src="https://img.shields.io/badge/aiXiv-2612.02722-B91C1C?style=flat-square" alt="aiXiv:2612.02722" /></a>
   <img src="https://img.shields.io/badge/Mathlib-Verified-1E293B?style=flat-square&color=D4AF37" alt="Mathlib" />
   <img src="https://img.shields.io/badge/0_sorry-Kernel_Checked-059669?style=flat-square" alt="0 sorry" />
@@ -29,6 +29,10 @@
 > **Preprint (Listed on aiXiv):** Shlok Bendkule, *VeriBound: Autonomous Discovery of Record Combinatorial, Geometric, and Algebraic Bounds via Exact Verification Gates*, [**aiXiv:2612.02722**](https://aixiv.online/abs/2612.02722) ([PDF](https://aixiv.online/pdf/2612.02722v5) · [Local PDF](paper/VeriBound_Exact_Verified_Math_Bounds_2026_v5.pdf) · [LaTeX Source](paper/VeriBound_Exact_Verified_Math_Bounds_2026_v5.tex)).
 >
 > **Standalone Zenodo Preprints:** [*New Lower Bounds for Van der Waerden Numbers W(3,8) ≥ 494,286 and W(3,7) ≥ 70,361* (`10.5281/zenodo.25018754`)](https://doi.org/10.5281/zenodo.25018754) · [*Exact Q(√2) Packings of Unit Cubes in Cubes for n = 35 to 751* (`10.5281/zenodo.25019136`)](https://doi.org/10.5281/zenodo.25019136).
+
+## Release `v1.6.0` Highlights (Dec 11, 2026) — Erdős Problem #301 World Record
+
+- **Erdős Problem #301 (`erdos-301/`, Zenodo [`10.5281/zenodo.25083203`](https://doi.org/10.5281/zenodo.25083203))**: New dual-verified asymptotic upper bound $f(N) \le (192041/244608 + o(1))N \approx 0.78509697\,N$ on modulus $M = 1{,}441{,}440$ (beating prior dual-verified `743221/943488 ≈ 0.787738` and single-program `2599157/3302208 ≈ 0.787097`), with full reproducible witnesses and independent verifiers.
 
 ## Release `v1.5.0` Highlights (Dec 5, 2026) — 17 New Verified Open-Math Records
 
