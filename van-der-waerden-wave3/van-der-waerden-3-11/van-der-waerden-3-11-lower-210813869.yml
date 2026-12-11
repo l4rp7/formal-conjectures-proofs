@@ -1,0 +1,14 @@
+constant: van-der-waerden-3-11
+bound: lower
+value: 210813869
+kind: witness
+witness:
+  format: generator
+  file: van-der-waerden-3-11-lower-210813869.py
+  output: coloring
+  output_sha256: ca95913398ac1ef1efe0e89b4d8e4f4df89cc6ed2515966557be21833daf3c9c
+  modulus: 1087
+submitted_by: l4rp7
+date: 2026-12-11
+notes: >-
+  Discovered by Shlok Bendkule (ORCID 0009-0004-8376-4387). Cubic-residue polychromatic block (p = 1087, g = 3) on van-der-waerden-2-11-lower-193942 (L = 193941) extended by +1 slack residue (x = 1087 * 193941 takes color 0), yielding 210,813,868 colored integers (+1 over Kim 2026's literature bound 210,813,868). Block Z_1087 (+1) and W(2, 11) base dual-verified by V1 and V2 C++17 verifiers plus negative controls.

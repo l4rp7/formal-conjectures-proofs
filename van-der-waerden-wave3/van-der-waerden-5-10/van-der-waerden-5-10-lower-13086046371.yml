@@ -1,0 +1,13 @@
+constant: van-der-waerden-5-10
+bound: lower
+value: 13086046371
+kind: witness
+witness:
+  format: generator
+  file: van-der-waerden-5-10-lower-13086046371.py
+  output: coloring
+  modulus: 126467
+submitted_by: l4rp7
+date: 2026-12-11
+notes: >-
+  Discovered by Shlok Bendkule (ORCID 0009-0004-8376-4387). Prime pigeonhole polychromatic block q = 11 (r = 5, s = 4, omit = [4,0,0,1,1,2,2,3,3,4,4], every color appears on <= 9 < 10 residues of Z_11, plus +1 slack residue color 4 at trailing 0 mod 11) applied to W(4, 10) >= 1,189,640,580, giving composite modulus q = 11 * 11497 = 126467 and 13,086,046,370 colored integers (+4,758,562,324 / +57.14% over Monroe 2017's 8,327,484,047). Dual-verified on both factors and composite Z_126467 plus negative controls.

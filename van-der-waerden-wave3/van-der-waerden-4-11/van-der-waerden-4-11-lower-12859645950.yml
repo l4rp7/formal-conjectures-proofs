@@ -1,0 +1,13 @@
+constant: van-der-waerden-4-11
+bound: lower
+value: 12859645950
+kind: witness
+witness:
+  format: generator
+  file: van-der-waerden-4-11-lower-12859645950.py
+  output: coloring
+  modulus: 66307
+submitted_by: l4rp7
+date: 2026-12-11
+notes: >-
+  Discovered by Shlok Bendkule (ORCID 0009-0004-8376-4387). Quartic-residue polychromatic block (p = 61, g = 2, +1 slack color 0) applied to W(3, 11) >= 210,813,869, giving composite modulus q = 61 * 1087 = 66307 and 12,859,645,949 colored integers (+62 over Kim 2026's literature bound 12,859,645,888). Both factor blocks, composite Z_66307 (+62), and W(2, 11) base verified by independent C++17 verifiers plus neg controls.

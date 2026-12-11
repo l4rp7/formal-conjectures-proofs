@@ -1,0 +1,13 @@
+constant: van-der-waerden-6-10
+bound: lower
+value: 132050104270
+kind: witness
+witness:
+  format: generator
+  file: van-der-waerden-6-10-lower-132050104270.py
+  output: coloring
+  modulus: 111
+submitted_by: l4rp7
+date: 2026-12-11
+notes: >-
+  Discovered by Shlok Bendkule (ORCID 0009-0004-8376-4387). Doubled Horton twisted-cubic (6, 4) block of modulus q = 111 = 3 * 37 applied to W(4, 10) >= 1,189,640,580, yielding 111 * 1,189,640,579 = 132,050,104,269 colored integers (+111 over the 2026-12-06 literature record 132,050,104,159). Both factor blocks (Z_111 and Z_11497 +1) and W(2, 10) base dual-verified by V1 and V2 plus negative controls.

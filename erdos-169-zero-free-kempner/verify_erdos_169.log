@@ -1,0 +1,35 @@
+=== EXACT DETERMINISTIC VERIFICATION: ERDOS PROBLEM #169 ===
+--- PART I: SIMULTANEOUS MULTI-CONE SURGERY ON WALKER'S S_55 (f(4)) ---
+[PASS 1] S_55 has 0 non-constant 4-APs in Z/55Z.
+         R_13 = {7, 51} satisfies Interior-Hit Modular Property (22 modular 4-APs, 0 violations; max 1 hit for d != 0).
+[PASS 2] Exhaustive box [0, 579336] check: exactly 9 4-APs hit X_13 (all K-X-K-K, 0 cross-cone 4-APs).
+         All 9 hit by base-55 prefix-free U_7 = [1329, 1359, 72609, 72616, 72639, 73191, 73221] (8 cones in X_13 require ZERO deletions, incl. 26286).
+         Wave 1 closed-form rational gain (x_0=491): 1311885619/1488251518320 = 0.000881494561 > 0.
+[PASS 3] Exact integer-scaled (10^15) certified harmonic sum intervals:
+         Walker K(S_55, 55) + 1 : [4.439753254017, 4.439753442697]
+         Wave 1 A* (x_0=491)    : [4.440636576243, 4.440636764967]  (Delta_1 in [0.000883322225, 0.000883322269])
+         Zero-del cone C(26286) : [0.000061538452, 0.000061538466]
+         Wave 2 A** (13 cones)  : [4.441002127480, 4.441002316216]  (Delta_13 in [0.001248873462, 0.001248873519])
+         STRICT NEW RECORD      : f(4) >= 4.441002127480 > 4.441  (strict gap over Walker > +0.001248684783)
+[PASS 4] Independent brute-force check on A** cap [0, 100000]: 6595 elements, 0 four-term APs.
+
+--- PART II: ZERO-FREE BASE-p KEMPNER THEOREM (f(6), f(8), f(9)) ---
+[PASS 5] Brute-force (p+1)-AP-freeness verified on Z_p^(inf):
+         p=2: 13 elems (max=4095), 0 (3)-APs
+         p=3: 255 elems (max=2186), 0 (4)-APs
+         p=5: 341 elems (max=624), 0 (6)-APs
+         p=7: 259 elems (max=342), 0 (8)-APs
+         Confirmed K^*(5) allows 5-APs via explicit witness (1, 6, 11, 16, 21) (base-5: 1, 11, 21, 31, 41).
+[PASS 6] Exact integer-scaled (10^15) certification for f(6) = M_6 (p = 5, depth = 7):
+         Walker benchmark {1} U (G_5+1) : [7.9442461051, 7.9443598861]  (Walker 2025: 7.94433)
+         Unshifted H(K^*(5)) upper bound  : <= 8.1900192547
+         NEW RECORD H(Z_5^(inf) + 1)      : [8.2582800242, 8.2583140014]
+         STRICT GAP OVER WALKER           : > +0.3139201380  (beats 4,199 core-hours!)
+[PASS 7] Exact integer-scaled (10^15) certification for f(8) = M_8 & f(9) = M_9 (p = 7, depth = 5):
+         Greedy baseline {1} U (G_7+1)  : [13.5313750923, 13.5337964214]
+         Unshifted H(K^*(7)) upper bound  : <= 13.7293129949
+         NEW RECORD H(Z_7^(inf) + 1)      : [13.7629537655, 13.7638155347]
+         STRICT GAP FOR f(8)              : > +0.2291573441
+         COROLLARY f(9) {1}U(Z_7^(inf)+2): [13.7915282500, 13.7934237341]
+
+ALL 7 CHECKS PASSED IN 2.876s (100% EXACT INTEGER/RATIONAL VERIFICATION).
