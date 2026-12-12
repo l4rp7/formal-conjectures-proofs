@@ -6,11 +6,11 @@
 
 ## Verified Result Summary
 
-Improves W(6, 10) from 132,050,104,159 (2026-12-06 (literature)) to 132,050,104,270 (+111) via Doubled Horton q=111 on W(4,10)>=1,189,640,580 (coloring length 132,050,104,269, modulus 111).
+**Explicit Recurrence Certificate:** Applies Horton's `q = 111` doubled twisted-cubic block (`doi:10.5281/zenodo.24899245`; prior Horton `W(6, 10) >= 132,050,104,159`, `doi:10.5281/zenodo.24872105`) to the explicit `W(4, 10) >= 1,189,640,580` witness (+111, coloring length `132,050,104,269`, modulus `111`). See [`aiXiv:2612.03872v2`](https://aixiv.online/abs/2612.03872).
 
 ## Independent Verification
 
-- **Verifier Command:** `/tmp/math_build/sa9/verifiers/audit_ramsey_vdw + /tmp/math_build/sa9/audit_sa4_adversarial + stream/SHA-256 + YAML schema check`
+- **Verifier Command:** `audit_ramsey_vdw + audit_sa4_adversarial + stream/SHA-256 + YAML schema check`
 - **Audit Notes:** Base coloring & factor/slack blocks verified 0 violations; slack boundary extension proved AP-free via omitted-color residue algebra; YAML/size <= 512KB & PR #471/#472 beat verified.
 
 ## Files & SHA-256 Manifest

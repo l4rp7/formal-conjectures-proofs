@@ -6,11 +6,11 @@
 
 ## Verified Result Summary
 
-Improves W(4, 11) from 12,859,645,888 (Kim Oct 2026 (literature)) to 12,859,645,950 (+62) via Quartic p=61 (+1) o Cubic p=1087 (+1) on W(2,11) (coloring length 12,859,645,949, modulus 66,307).
+**Strict New Record:** Improves `W(4, 11)` from `12,859,645,888` (Kim `arXiv:2610.32000`, Oct 2026) to `12,859,645,950` (+62) via Quartic `p = 61` (+1) o Cubic `p = 1087` (+1) on `W(2, 11)` (coloring length `12,859,645,949`, modulus `66,307`). See [`aiXiv:2612.03872v2`](https://aixiv.online/abs/2612.03872).
 
 ## Independent Verification
 
-- **Verifier Command:** `/tmp/math_build/sa9/verifiers/audit_ramsey_vdw + /tmp/math_build/sa9/audit_sa4_adversarial + stream/SHA-256 + YAML schema check`
+- **Verifier Command:** `audit_ramsey_vdw + audit_sa4_adversarial + stream/SHA-256 + YAML schema check`
 - **Audit Notes:** Base coloring & factor/slack blocks verified 0 violations; slack boundary extension proved AP-free via omitted-color residue algebra; YAML/size <= 512KB & PR #471/#472 beat verified.
 
 ## Files & SHA-256 Manifest

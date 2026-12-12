@@ -6,11 +6,11 @@
 
 ## Verified Result Summary
 
-Independently compiled Lean 4 formalization PR1_Erdos1011_FourLower.lean (328 lines, 2 theorems, 0 warnings, 0 actual sorry/admit/axiom/native_decide, standard axioms only). Independently verified in Wave 3.5: zero raw-text matches for sorry/admit/native_decide/unsafe/axiom even in comments, zero theorem/proof changes confirmed by diff, clean Lean kernel compile (exit 0, 0 warnings), standard axioms only.
+Independently compiled Lean 4 formalization PR1_Erdos1011_FourLower.lean (328 lines, 2 theorems, 0 warnings, 0 actual sorry/admit/axiom/native_decide, standard axioms only; submitted as google-deepmind/formal-conjectures PR #10233 proving n >= 12 and n = 11; see aiXiv:2612.03873v4). Independently verified in Wave 3.5: zero raw-text matches for sorry/admit/native_decide/unsafe/axiom even in comments, zero theorem/proof changes confirmed by diff, clean Lean kernel compile (exit 0, 0 warnings), standard axioms only.
 
 ## Independent Verification
 
-- **Verifier Command:** `python3 audit_lean.py /working_dir/c_a1ee20e69d56f745/artifacts/math_campaign/sa8/PR1_Erdos1011_FourLower.lean + package_wave.py formal-conjectures gate`
+- **Verifier Command:** `python3 audit_lean.py PR1_Erdos1011_FourLower.lean + package_wave.py formal-conjectures gate`
 - **Audit Notes:** Wave 3.5 CRITIC_PASS: doc-comment wording cleaned (0 raw regex hits), line-by-line diff confirmed only comment edits (zero theorem/proof modifications), independent lake_mathlib_v4.33.1 compile exit 0 (20.08s, 0 warnings), 2/2 theorems verified with standard axioms only.
 
 ## Files & SHA-256 Manifest

@@ -6,11 +6,11 @@
 
 ## Verified Result Summary
 
-Improves W(3, 9) from 4,002,706 (Kim Oct 2026 (verified)) to 4,002,707 (+1) via Cubic p=97 (g=5) +1 slack residue on W(2,9) (coloring length 4,002,706, modulus 97).
+**Strict New Record (MERGED in [`leaps-in-bounds#478`](https://github.com/daniel-munro/leaps-in-bounds/pull/478), 2026-12-12):** Improves `W(3, 9)` from `4,002,706` (Kim `arXiv:2610.32000`, Oct 2026) to `4,002,707` (+1) via Cubic `p = 97` (`g = 5`) +1 slack residue on `W(2, 9)` (coloring length `4,002,706`, modulus `97`). See [`aiXiv:2612.03872v2`](https://aixiv.online/abs/2612.03872).
 
 ## Independent Verification
 
-- **Verifier Command:** `/tmp/math_build/sa9/verifiers/audit_ramsey_vdw + /tmp/math_build/sa9/audit_sa4_adversarial + stream/SHA-256 + YAML schema check`
+- **Verifier Command:** `audit_ramsey_vdw + audit_sa4_adversarial + stream/SHA-256 + YAML schema check`
 - **Audit Notes:** Base coloring & factor/slack blocks verified 0 violations; slack boundary extension proved AP-free via omitted-color residue algebra; YAML/size <= 512KB & PR #471/#472 beat verified.
 
 ## Files & SHA-256 Manifest

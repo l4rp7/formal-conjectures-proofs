@@ -6,11 +6,11 @@
 
 ## Verified Result Summary
 
-Improves W(5, 8) from 86,017,086 (Monroe 2017 / PR #471 (literature)) to 132,123,533 (+46,106,447) via BCT(p=7, +2 slack) o Xu(q=1642) on W(2,8) (coloring length 132,123,532, modulus 11,494).
+**Strict New Record (MERGED in [`leaps-in-bounds#478`](https://github.com/daniel-munro/leaps-in-bounds/pull/478), 2026-12-12):** Improves `W(5, 8)` from `86,017,086` (Daniel Monroe / PR #471) to `132,123,533` (+46,106,447) via `BCT(p = 7, +2 slack)` o `Xu(q = 1642)` on `W(2, 8)` (coloring length `132,123,532`, modulus `11,494`). See [`aiXiv:2612.03872v2`](https://aixiv.online/abs/2612.03872).
 
 ## Independent Verification
 
-- **Verifier Command:** `/tmp/math_build/sa9/verifiers/audit_ramsey_vdw + /tmp/math_build/sa9/audit_sa4_adversarial + stream/SHA-256 + YAML schema check`
+- **Verifier Command:** `audit_ramsey_vdw + audit_sa4_adversarial + stream/SHA-256 + YAML schema check`
 - **Audit Notes:** Base coloring & factor/slack blocks verified 0 violations; slack boundary extension proved AP-free via omitted-color residue algebra; YAML/size <= 512KB & PR #471/#472 beat verified.
 
 ## Files & SHA-256 Manifest

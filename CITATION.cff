@@ -4,6 +4,22 @@ title: "Original Mathematical World Records, Open Conjecture Proofs, and Lean 4 
 version: "1.8.0"
 doi: "10.5281/zenodo.24713497"
 date-released: "2026-12-11"
+identifiers:
+  - type: doi
+    value: "10.5281/zenodo.25102078"
+    description: "Zenodo Release v1.8.0"
+  - type: url
+    value: "https://aixiv.online/abs/2612.03871"
+    description: "aiXiv:2612.03871v2 — Sharpened Analytic and Structural Bounds for Erdos Problems #169, #153, and #1011"
+  - type: url
+    value: "https://aixiv.online/abs/2612.03872"
+    description: "aiXiv:2612.03872v2 — Forty-Two New Certified Extremal Records and Two Explicit Recurrence Certificates"
+  - type: url
+    value: "https://aixiv.online/abs/2612.03873"
+    description: "aiXiv:2612.03873v4 — Exact Covering Deficits for Four-Prime Odd Moduli, Finite Frontier Values for Erdos #796, and Lean 4 Formalizations"
+  - type: url
+    value: "https://aixiv.online/abs/2612.02722"
+    description: "aiXiv:2612.02722v5 — VeriBound"
 authors:
   - family-names: "Bendkule"
     given-names: "Shlok"

@@ -6,11 +6,11 @@
 
 ## Verified Result Summary
 
-Improves W(4, 10) from 1,189,640,579 (Monroe 2017 (literature)) to 1,189,640,580 (+1) via Xu(p=11497) +1 slack residue on W(2,10) (coloring length 1,189,640,579, modulus 11,497).
+**Explicit Recurrence Certificate (MERGED in [`leaps-in-bounds#478`](https://github.com/daniel-munro/leaps-in-bounds/pull/478), 2026-12-12):** Realizes the `+1` slack residue in Xu (2013) / Daniel Monroe (`arXiv:1603.03301` Sec. 2; *JCMCC* 2026) over the `1,189,640,579` literature entry via `Xu(p = 11497)` +1 slack on `W(2, 10)` (coloring length `1,189,640,579`, modulus `11,497`). See [`aiXiv:2612.03872v2`](https://aixiv.online/abs/2612.03872).
 
 ## Independent Verification
 
-- **Verifier Command:** `/tmp/math_build/sa9/verifiers/audit_ramsey_vdw + /tmp/math_build/sa9/audit_sa4_adversarial + stream/SHA-256 + YAML schema check`
+- **Verifier Command:** `audit_ramsey_vdw + audit_sa4_adversarial + stream/SHA-256 + YAML schema check`
 - **Audit Notes:** Base coloring & factor/slack blocks verified 0 violations; slack boundary extension proved AP-free via omitted-color residue algebra; YAML/size <= 512KB & PR #471/#472 beat verified.
 
 ## Files & SHA-256 Manifest

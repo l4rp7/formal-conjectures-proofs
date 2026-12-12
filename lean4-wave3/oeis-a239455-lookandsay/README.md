@@ -10,7 +10,7 @@ Independently compiled Lean 4 formalization OEIS_A239455_LookAndSay.lean (249 li
 
 ## Independent Verification
 
-- **Verifier Command:** `python3 audit_lean.py /working_dir/c_a1ee20e69d56f745/artifacts/math_campaign/sa8/OEIS_A239455_LookAndSay.lean + package_wave.py formal-conjectures gate`
+- **Verifier Command:** `python3 audit_lean.py OEIS_A239455_LookAndSay.lean + package_wave.py formal-conjectures gate`
 - **Audit Notes:** Wave 3.5 CRITIC_PASS: doc-comment wording cleaned (0 raw regex hits), line-by-line diff confirmed only comment edits (zero theorem/proof modifications), independent lake_mathlib_v4.33.1 compile exit 0 (4.46s, 0 warnings), 5/5 theorems verified with standard axioms only.
 
 ## Files & SHA-256 Manifest
