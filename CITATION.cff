@@ -6,6 +6,9 @@ doi: "10.5281/zenodo.24713497"
 date-released: "2026-12-11"
 identifiers:
   - type: doi
+    value: "10.6084/m9.figshare.35306311"
+    description: "Figshare Preprint Archive v1.8.0"
+  - type: doi
     value: "10.5281/zenodo.25102078"
     description: "Zenodo Release v1.8.0"
   - type: url

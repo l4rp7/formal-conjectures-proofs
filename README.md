@@ -4,6 +4,10 @@
 
 <h1 align="center">Formal Conjectures &amp; Open-Problem Resolutions</h1>
 
+
+<p align="center">
+  <strong>Author:</strong> <a href="https://l4rp7.github.io/">Shlok Bendkule</a> · <a href="https://orcid.org/0009-0004-8376-4387">ORCID 0009-0004-8376-4387</a> · <a href="https://doi.org/10.6084/m9.figshare.35306311">Figshare Preprint DOI 10.6084/m9.figshare.35306311</a>
+</p>
 <p align="center">
   <strong>4 publicly listed <a href="https://aixiv.online/">aiXiv</a> preprints</strong>,
   <strong>104 kernel-verified Lean 4 theorems</strong> across <strong>19 <a href="https://github.com/google-deepmind/formal-conjectures">google-deepmind/formal-conjectures</a> PRs</strong> &amp; standalone modules,
