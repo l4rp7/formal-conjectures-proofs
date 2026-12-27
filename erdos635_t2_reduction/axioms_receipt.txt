@@ -1,0 +1,17 @@
+# Lean 4 Kernel Verification Receipt
+Timestamp (UTC): 2026-12-27T06:42:11.522786+00:00
+Toolchain: Lean (version 4.33.1, x86_64-unknown-linux-gnu, commit 819816b2e0a3bf405af45ae5c7af2491d8f5bee6, Release)
+Command: ELAN_TOOLCHAIN=leanprover/lean4:v4.33.1 lean Erdos635_t2_Reduction.lean
+Exit Code: 0
+Warnings/Errors: 0
+
+## Verbatim #print axioms Output
+'Erdos635.erdos635_lower_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos635.erdos635_pow2_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos635.erdos635_hall_reduction' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos635.erdos635_of_hall_condition' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos635.erdos635_single_odd_clique_cover' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos635.clique_pair_2m' depends on axioms: [propext, Quot.sound]
+'Erdos635.clique_triple_3m_4m_6m' depends on axioms: [propext, Quot.sound]
+'Erdos635.clique_quad_6k_8k_9k_12k' depends on axioms: [propext, Quot.sound]
+'Erdos635.boundary_disjoint_a_ge_3' depends on axioms: [propext, Classical.choice, Quot.sound]
