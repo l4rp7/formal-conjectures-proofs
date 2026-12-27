@@ -1,0 +1,14 @@
+=== LEAN VERSION ===
+Lean (version 4.33.1, x86_64-unknown-linux-gnu, commit 819816b2e0a3bf405af45ae5c7af2491d8f5bee6, Release)
+=== SORRY COUNT ===
+1
+=== AXIOMS & COMPILATION OUTPUT ===
+'OEIS_A394815.a394815_dvd_6' depends on axioms: [propext, Quot.sound]
+'OEIS_A394815.a394815_v2_pos_even' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OEIS_A394815.a394815_v3_pos_even' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OEIS_A394815.a394815_dvd_36' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OEIS_A394815.a394815_odd_exp_prime_congruence' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OEIS_A394815.a394815_at_most_one_odd_exp_prime' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OEIS_A394815.a394815_canonical_factorization' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OEIS_A394815.witness_5652' depends on axioms: [propext, Classical.choice, Quot.sound]
+=== EXIT CODE: 0 ===

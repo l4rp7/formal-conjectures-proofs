@@ -1,0 +1,6 @@
+=== OEIS A014865 COMMENTS ENTRY (COPY-PASTE READY) ===
+
+Proof of Harvey P. Dale's 2020 conjecture: Setting s(0) = 0, induction gives 196*s(k) + 14*k = 15*(15^k - 1) for all k >= 0. (1) If k = 2^e * u with e >= 1 and u odd, then 2^(e+2) divides 15^k - 1 (by induction on e, starting from 225^u == 1 (mod 8) and doubling via x^2 - 1 = (x - 1)(x + 1)). If k | s(k), then 2^e | s(k), so 2^(e+2) divides both 196*s(k) and 15*(15^k - 1), hence 2^(e+2) | 14*k = 2^(e+1)*(7*u), contradicting that u is odd; thus every term is odd. (2) Suppose k > 1 divides s(k) and is not divisible by 3, 5, or 7 (nor by 2, by (1)). Let p be the smallest prime factor of k; then p >= 11, so gcd(p, 15) = gcd(p, 14) = 1, and gcd(k, p - 1) = 1 by minimality of p. Since p | k | s(k), p divides 15*(15^k - 1), so 15^k == 1 (mod p). Together with 15^(p-1) == 1 (mod p) by Fermat's Little Theorem and gcd(k, p - 1) = 1, this forces 15 == 1 (mod p), contradicting p >= 11. Thus every term > 1 is divisible by 3, 5, or 7. (3) Consequently, every term > 7 has a proper divisor in {3, 5, 7} and is composite. - _Shlok Bendkule_, Dec 27 2026
+
+=== OEIS EDIT SUMMARY / COMMENT LINE ===
+Added elementary proof of all three parts of Harvey P. Dale's Dec 04 2020 conjecture. Drafted with AI assistance and independently verified in Lean 4 (v4.33.1).

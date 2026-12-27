@@ -1,0 +1,12 @@
+=== LEAN VERSION ===
+Lean (version 4.33.1, x86_64-unknown-linux-gnu, commit 819816b2e0a3bf405af45ae5c7af2491d8f5bee6, Release)
+=== SORRY COUNT ===
+1
+=== AXIOMS & COMPILATION OUTPUT ===
+'OEIS_A014865.s_closed_form' depends on axioms: [propext, Quot.sound]
+'OEIS_A014865.a014865_odd' depends on axioms: [propext, Quot.sound]
+'OEIS_A014865.a014865_dvd_3_or_5_or_7' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OEIS_A014865.a014865_gt_7_composite' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OEIS_A014865.a014865_all_three_parts' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OEIS_A014865.witnesses_A014865' depends on axioms: [propext]
+=== EXIT CODE: 0 ===
