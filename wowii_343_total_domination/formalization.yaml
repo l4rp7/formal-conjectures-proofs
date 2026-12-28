@@ -1,0 +1,118 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/main/schema/formalization.schema.json
+# SPDX-License-Identifier: Apache-2.0
+version: "v0.4"
+release_version: "1.0.0"
+
+project:
+  name: "Proof of Written on the Wall II Conjecture 343: Total Domination, Annihilation Number, and Degree-2 Components in Finite Trees"
+  description: >-
+    Standalone zero-Mathlib Lean 4.36.0 proof of Written on the Wall II (Graffiti.pc) Conjecture
+    343 (posed 18 February 2009) and its sharper structural tree bounds. Structured as an isolated
+    zero-import Challenge.lean statement file (160 lines, with 4 deliberate by sorry proof
+    placeholders and zero sorry in definitions) paired with Solution.lean. All four compared
+    Solution theorems in Solution.lean discharge those statements with zero sorry, zero admit,
+    zero native_decide, and zero custom axioms, auditing strictly within [propext,
+    Classical.choice, Quot.sound]:
+    (1) WOWII343.annihilationNumber_ge_half: for every finite simple graph G on n vertices,
+    A(G) >= floor(n/2).
+    (2) WOWII343.nonpath_tree_two_mul_total_dom_le: for every non-path finite tree T on n > 2
+    vertices (Delta(T) >= 3), 2 * gamma_t(T) <= n + c(T[D_2]), proved via a 4-state
+    finite-automaton structural induction on rooted trees.
+    (3) WOWII343.tree_total_dom_le_half_add_deg2_components: for every finite tree T on n > 2
+    vertices, gamma_t(T) <= floor(n/2) + ceil(c(T[D_2])/2) (sharp on paths P_{4q+2} and
+    subdivided stars S_{2m}^{(3)}).
+    (4) WOWII343.wowii_343: for every finite tree T on n > 2 vertices with degree-2 vertices,
+    gamma_t(T) <= A(T^c) + ceil(c(T[D_2])/2).
+  authors:
+    - "Shlok Bendkule (ORCID: 0009-0004-8376-4387, GitHub: l4rp7)"
+  responsible_maintainers:
+    - "Shlok Bendkule"
+  license: "Apache-2.0"
+
+classification:
+  arxiv:
+    - "math.CO"
+    - "cs.LO"
+  msc2020:
+    - "05C69"
+    - "05C05"
+    - "05C07"
+    - "03B35"
+    - "68V15"
+
+sources:
+  - title: "Written on the Wall II — Conjectures of Graffiti.pc (Conjecture 343)"
+    authors:
+      - "Ermelinda DeLaViña"
+    id: "https://www.uhd.edu/academics/sciences/mathematics-statistics/wowii/index.html"
+    type: "website"
+    location: "Conjecture 343 (posed 18 February 2009), Definitions 31, 89, 94, and 117"
+    relationship: "independently-proves"
+    author_endorsement: "not-contacted"
+    note: >-
+      Resolves open Conjecture 343 (gamma_t(T) <= A(T^c) + ceil(c(T[D_2])/2) for every tree T on
+      n > 2 vertices with degree-2 vertices) via the sharper universal bound
+      gamma_t(T) <= floor(n/2) + ceil(c(T[D_2])/2) and the universal annihilation bound
+      A(G) >= floor(n/2).
+
+status:
+  scope: >-
+    Complete zero-Mathlib Lean 4.36.0 verification of all 4 compared Solution theorems in
+    Solution.lean discharging the 4 deliberate by sorry proof placeholders in Challenge.lean
+    (zero sorry in definitions; zero sorry, zero admit, zero native_decide, and zero custom axioms
+    in Solution.lean, auditing strictly within [propext, Classical.choice, Quot.sound]).
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms:
+    - "propext"
+    - "Classical.choice"
+    - "Quot.sound"
+  main_results:
+    - declaration: "WOWII343.annihilationNumber_ge_half"
+      file: "Solution.lean"
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+      comparator_config: "comparator.json"
+    - declaration: "WOWII343.nonpath_tree_two_mul_total_dom_le"
+      file: "Solution.lean"
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+      comparator_config: "comparator.json"
+    - declaration: "WOWII343.tree_total_dom_le_half_add_deg2_components"
+      file: "Solution.lean"
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+      comparator_config: "comparator.json"
+    - declaration: "WOWII343.wowii_343"
+      file: "Solution.lean"
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+      comparator_config: "comparator.json"
+
+fidelity:
+  divergences: >-
+    No mathematical divergences. Finite simple graphs on Fin n, complement graph, vertex degree,
+    annihilation number A(G) (Definition 89), tree (connected and acyclic), total domination
+    number gamma_t(G) (Definition 94), and connected component count c(G[D_2]) (Definition 117)
+    are defined directly from first principles in zero-Mathlib Lean 4.36.0. Note that
+    WOWII343.tree_total_dom_le_half_add_deg2_components and WOWII343.wowii_343 use integer
+    division (c + 1) / 2 for ceil(c / 2) and n / 2 for floor(n / 2), which are exact on Nat.
+
+automation:
+  methods:
+    - method: "manual"
+      prompting_notes: "Shlok Bendkule directed open-conjecture selection, multi-platform prior-art auditing, proof strategy, and Lean 4 formalization acceptance criteria."
+    - method: "agent"
+      models:
+        - "Gemini"
+      tool_setup: "Core Lean 4.36.0 (zero Mathlib, autoImplicit = false, relaxedAutoImplicit = false)."
+      prompting_notes: "Assisted with finite-automaton structural induction discovery and zero-Mathlib Lean 4.36.0 proof engineering under human supervision."
+
+review:
+  status: "self-assessed"
+  reviewers:
+    - "Shlok Bendkule"
+  notes: >-
+    Not externally peer-reviewed. All 4 compared Solution proofs in Solution.lean discharge the 4
+    deliberate by sorry proof placeholders in Challenge.lean with zero sorry, zero warnings, and
+    zero custom axioms, auditing strictly within [propext, Classical.choice, Quot.sound].

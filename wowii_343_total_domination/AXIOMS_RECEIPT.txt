@@ -1,0 +1,8 @@
+Toolchain: leanprover/lean4:v4.36.0 (Zero-Mathlib, pure core Init)
+Build command: lake build Solution -> exit 0, 0 errors, 0 warnings, 0 sorry
+Verified at: 2026-12-27
+
+'WOWII343.annihilationNumber_ge_half' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WOWII343.nonpath_tree_two_mul_total_dom_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WOWII343.tree_total_dom_le_half_add_deg2_components' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WOWII343.wowii_343' depends on axioms: [propext, Classical.choice, Quot.sound]

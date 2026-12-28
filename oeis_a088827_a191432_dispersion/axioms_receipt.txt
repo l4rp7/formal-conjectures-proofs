@@ -1,0 +1,12 @@
+Toolchain: leanprover/lean4:v4.33.1 (Pure Lean 4 Core, zero external imports)
+Verified At (UTC): 2026-12-27T18:50:57Z
+Exit Code: 0
+Forbidden Token Audit: PASS (0 sorry, 0 admit, 0 axiom, 0 native_decide, 0 implemented_by, 0 unsafe)
+
+Verbatim #print axioms output:
+'OeisA088827A191432.rascoe_a088827_a191432_conjecture' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OeisA088827A191432.R_is_dispersion_of_s' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OeisA088827A191432.countA088827_eq_card' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OeisA088827A191432.countA088827_double' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OeisA088827A191432.s_spec' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OeisA088827A191432.check_a088827_67' depends on axioms: [propext, Classical.choice, Quot.sound]

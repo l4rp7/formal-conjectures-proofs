@@ -1,0 +1,12 @@
+'OeisA367467A367832A328987.A'_B'_C'_is_A328987Triple' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OeisA367467A367832A328987.a328987_closed_form' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OeisA367467A367832A328987.g_is_A367467' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OeisA367467A367832A328987.scheuerle_a367467_a367832_conjectures' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'OeisA367467A367832A328987.barker_a328987_recurrence_disproved' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'OeisA367467A367832A328987.spezia_a328987_asymptotic_disproved' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
