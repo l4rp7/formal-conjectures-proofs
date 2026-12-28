@@ -25,7 +25,7 @@
 
 <p align="center">
   <a href="lean-toolchain"><img src="https://img.shields.io/badge/Lean-4.33.1-0F172A?style=flat-square&logoColor=7DD3FC" alt="Lean 4.33.1" /></a>
-  <a href="https://doi.org/10.5281/zenodo.25102078"><img src="https://img.shields.io/badge/Zenodo_v1.8.0-10.5281%2Fzenodo.25102078-1D4ED8?style=flat-square" alt="Zenodo v1.8.0 DOI 10.5281/zenodo.25102078" /></a>
+  <a href="https://doi.org/10.5281/zenodo.25102078"><img src="https://img.shields.io/badge/Release_v1.11.0-Zenodo_10.5281%2Fzenodo.24713497-1D4ED8?style=flat-square" alt="Zenodo v1.8.0 DOI 10.5281/zenodo.25102078" /></a>
   <a href="https://github.com/daniel-munro/leaps-in-bounds/pull/478"><img src="https://img.shields.io/badge/leaps--in--bounds_PR_%23478-MERGED-059669?style=flat-square" alt="leaps-in-bounds PR #478 MERGED" /></a>
   <a href="https://aixiv.online/abs/2612.03871"><img src="https://img.shields.io/badge/aiXiv-2612.03871v2-B91C1C?style=flat-square" alt="aiXiv:2612.03871v2" /></a>
   <a href="https://aixiv.online/abs/2612.03872"><img src="https://img.shields.io/badge/aiXiv-2612.03872v2-B91C1C?style=flat-square" alt="aiXiv:2612.03872v2" /></a>
@@ -42,6 +42,23 @@
 > - [**aiXiv:2612.02722 (v5)**](https://aixiv.online/abs/2612.02722) ([PDF](https://aixiv.online/pdf/2612.02722v5) · [Local PDF](paper/VeriBound_Exact_Verified_Math_Bounds_2026_v5.pdf) · [LaTeX Source](paper/VeriBound_Exact_Verified_Math_Bounds_2026_v5.tex)): *VeriBound: Autonomous Discovery of Record Combinatorial, Geometric, and Algebraic Bounds via Exact Verification Gates*.
 >
 > **Standalone Zenodo Preprints & Concept DOI:** [Concept DOI `10.5281/zenodo.24713497`](https://doi.org/10.5281/zenodo.24713497) · [Release `v1.8.0` (`10.5281/zenodo.25102078`)](https://doi.org/10.5281/zenodo.25102078) · [*New Lower Bounds for Van der Waerden Numbers W(3,8) ≥ 494,286 and W(3,7) ≥ 70,361* (`10.5281/zenodo.25018754`)](https://doi.org/10.5281/zenodo.25018754) · [*Exact Q(√2) Packings of Unit Cubes in Cubes for n = 35 to 751* (`10.5281/zenodo.25019136`)](https://doi.org/10.5281/zenodo.25019136).
+
+<!-- LATEST_RELEASES_START -->
+## Latest Kernel-Verified Lean 4 Releases (`v1.9.0` – `v1.11.0`, Dec 27–28, 2026)
+
+All proofs below compile with **zero `sorry`**, **zero warnings**, and **standard Lean 4 axioms only** (`[propext, Classical.choice, Quot.sound]`), archived under Concept DOI [`10.5281/zenodo.24713497`](https://doi.org/10.5281/zenodo.24713497):
+
+- **Release [`v1.11.0`](https://github.com/l4rp7/formal-conjectures-proofs/releases/tag/v1.11.0) (Dec 28, 2026 — 4 New Conjecture Proofs):**
+  - **Written on the Wall II (Graffiti.pc) Conjecture 343** ([`wowii_343_total_domination/`](wowii_343_total_domination/) · standalone Palomar repo [`l4rp7/wowii-343-total-domination-lean4`](https://github.com/l4rp7/wowii-343-total-domination-lean4)) — Total domination conjecture open since Feb 2009 (`Lean 4.36.0`, 4 theorems, 0 Mathlib).
+  - **OEIS [A068991](https://oeis.org/A068991) — Benoit Cloitre (2003) Bernoulli Denominator Conjecture** ([`oeis_a068991_bernoulli_conjecture/`](oeis_a068991_bernoulli_conjecture/)) — Unconditional proof that squarefree $k \in \text{A068991}$ divides $\operatorname{denom}(B_{2k})$, plus complete odd squarefree classification $k \in \{1, 3, 21\}$ (`Pure Lean 4.33.1`, 6 theorems).
+  - **OEIS [A088827](https://oeis.org/A088827) / [A191432](https://oeis.org/A191432) — John Tyler Rascoe (2022) Dispersion Conjecture** ([`oeis_a088827_a191432_dispersion/`](oeis_a088827_a191432_dispersion/)) — Exact bijection between even squares / twice squares and the dispersion table of $s(n) = \lfloor n\sqrt{2} + 1/\sqrt{2} \rfloor$ (`Pure Lean 4.33.1`).
+  - **OEIS [A367467](https://oeis.org/A367467) / [A367832](https://oeis.org/A367832) / [A328987](https://oeis.org/A328987) — Thomas Scheuerle (2023) Conjectures + Refutations** ([`oeis_a367467_a367832_a328987/`](oeis_a367467_a367832_a328987/)) — Proves Scheuerle's conjectures and the exact closed form of `A328987`, and formally refutes Colin Barker's (2019) recurrence conjecture ($n = 61$) and Stefano Spezia's (2021) asymptotic conjecture (`Pure Lean 4.33.1`, 6 main theorems).
+- **Release [`v1.10.0`](https://github.com/l4rp7/formal-conjectures-proofs/releases/tag/v1.10.0) (Dec 27, 2026):**
+  - **OEIS [A394815](https://oeis.org/A394815)** ([`oeis_a394815_structure/`](oeis_a394815_structure/)) — Proves $36 \mid k$ and complete canonical factorization $k = p s^2$ (`Pure Lean 4.33.1`, 8 theorems).
+  - **OEIS [A014865](https://oeis.org/A014865) — Harvey P. Dale (2020) Conjecture** ([`oeis_a014865_conjecture/`](oeis_a014865_conjecture/)) — All 3 parts proved (`Pure Lean 4.33.1`, 6 theorems).
+- **Release [`v1.9.0`](https://github.com/l4rp7/formal-conjectures-proofs/releases/tag/v1.9.0) (Dec 27, 2026):**
+  - **Erdős #635 ($t=2$) Reduction** ([`erdos635_t2_reduction/`](erdos635_t2_reduction/)) — Kernel-verified `Pure Lean 4.33.1` $t=2$ lower bound, Hall reduction, clique-cover lemmas, and $N \le 1000$ MILP audit (9 theorems).
+<!-- LATEST_RELEASES_END -->
 
 <!-- WAVE_1_START -->
 ## Wave 1 Verified Additions (`v1.8.0`, updated 2026-12-12)
