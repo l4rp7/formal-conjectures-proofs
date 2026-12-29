@@ -1,4 +1,17 @@
 <p align="center">
+
+
+## Release `v1.12.0` (2026-12-29) — Four New Pure Lean 4 `v4.33.1` Resolutions & Formalizations
+
+All four bundles below are standalone Pure Lean 4 `v4.33.1` (zero external imports, `0` errors, `0` warnings, `0` `sorry`/`admit`/`native_decide`, standard axioms only):
+
+| Bundle | Problem | Result | Axioms | SHA-256 (`.lean`) |
+| --- | --- | --- | --- | --- |
+| [`principal_ideal_quotient_cardinality_mo506166_disproof/`](./principal_ideal_quotient_cardinality_mo506166_disproof/) | MathOverflow #506166 | **Disproved** via non-Noetherian monoid algebra $\mathbb{F}_2[S]$ ($|R/(I+J)|=2 < 4=|(I\cap J)/IJ|$) | `[propext, Classical.choice, Quot.sound]` | `1b81000c...` |
+| [`heisenberg_f3_semi_automorphisms_mo506902_disproof/`](./heisenberg_f3_semi_automorphisms_mo506902_disproof/) | MathOverflow #506902 (Q1 & Q3) | **Disproved** simultaneously via $\mathrm{Heis}_3(\mathbb{F}_3)$ (order 27, nilpotent class 2, solvable) | `[propext]` | `06cc4f0e...` |
+| [`commutative_medial_magma_mo513835_disproof/`](./commutative_medial_magma_mo513835_disproof/) | MathOverflow #513835 | **Disproved** via explicit order-4 commutative medial magma counterexample | `[propext, Classical.choice, Quot.sound]` | `873f7ce9...` |
+| [`devos_zp_choosability_n2/`](./devos_zp_choosability_n2/) | DeVos $\mathbb{Z}_p$ Choosability | **Proved** $n = 1, 2$ cases in Pure Lean 4 + $n \ge 3$ obstruction audit | `[propext, Classical.choice, Quot.sound]` | `aeff0239...` |
+
   <img src="assets/banner.png" alt="Formal Conjectures Proofs" width="100%" />
 </p>
 

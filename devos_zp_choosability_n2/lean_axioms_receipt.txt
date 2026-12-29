@@ -1,0 +1,17 @@
+======================================================================
+LEAN 4 KERNEL & AXIOMS VERIFICATION RECEIPT
+======================================================================
+Date (UTC): 2026-12-28T10:32:33Z
+Author:     Shlok Bendkule (ORCID: 0009-0004-8376-4387, GitHub: l4rp7)
+File:       devos_zp_choosability_n2.lean
+Toolchain:  leanprover/lean4:v4.33.1
+Version:    Lean (version 4.33.1, x86_64-unknown-linux-gnu, commit 819816b2e0a3bf405af45ae5c7af2491d8f5bee6, Release)
+
+--- Compilation & #print axioms output ---
+'DeVosZpChoosability.devos_choosability_n1' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DeVosZpChoosability.devos_choosability_n2' depends on axioms: [propext, Classical.choice, Quot.sound]
+Exit Code:  0
+
+--- Cheat & Axiom Audit (grep) ---
+40:  Zero sorry, zero admit, zero native_decide, standard axioms only.
+======================================================================

@@ -1,0 +1,11 @@
+Lean 4 Kernel Verification Receipt
+===================================
+Timestamp (UTC): 2026-12-28T05:43:44Z
+Lean Version:    Lean (version 4.33.1, x86_64-unknown-linux-gnu, commit 819816b2e0a3bf405af45ae5c7af2491d8f5bee6, Release)
+Target File:     commutative_medial_magma_mo513835_disproof.lean
+Exit Code:       0
+Warnings/Stderr: (none)
+Cheat Audit:     0 sorry, 0 admit, 0 native_decide, 0 custom axioms, 0 external deps
+
+Kernel Output (#print axioms MO513835Disproof.mo513835_disproof):
+'MO513835Disproof.mo513835_disproof' depends on axioms: [propext, Classical.choice, Quot.sound]

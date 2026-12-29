@@ -1,0 +1,8 @@
+Toolchain: leanprover/lean4:v4.33.1
+'MO506902Disproof.heis3_card' does not depend on any axioms
+'MO506902Disproof.heis3_mem_allElems' depends on axioms: [propext]
+'MO506902Disproof.heis3_mul_assoc' depends on axioms: [propext]
+'MO506902Disproof.heis3_nilpotent_class2' depends on axioms: [propext]
+'MO506902Disproof.heis3_solvable' depends on axioms: [propext]
+'MO506902Disproof.mo506902_question3_disproof' depends on axioms: [propext]
+'MO506902Disproof.mo506902_question1_disproof' depends on axioms: [propext]
