@@ -1,7 +1,7 @@
 cff-version: 1.2.0
 message: "If you use or reference these original mathematical world records, open conjecture proofs, or Lean 4 formalizations, please cite this archive."
 title: "Original Mathematical World Records, Open Conjecture Proofs, and Lean 4 Formalizations (Erdős #1011 & #301, Sorting Networks, OEIS, Ramsey/VdW, Fast Matrix Multiplication, Cubes in Cubes, Packomania, CodeTables & WOW-II)"
-version: "1.13.0"
+version: "1.14.0"
 doi: "10.5281/zenodo.24713497"
 date-released: "2026-12-30"
 identifiers:
@@ -122,3 +122,6 @@ keywords:
   - "MathOverflow 516405"
   - "MathOverflow 488758"
   - "finite pointed magmas"
+  - "MathOverflow 512655"
+  - "Keccak chi permutation"
+  - "cyclic trace hyperplane"

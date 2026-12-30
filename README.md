@@ -1,6 +1,14 @@
 <p align="center">
 
 
+## Release `v1.14.0` (2026-12-30) — Pure Lean 4 `v4.33.1` Resolution of MathOverflow #512655
+
+Standalone Pure Lean 4 `v4.33.1` proof (zero external imports, `0` errors, `0` warnings, `0` `sorry`/`admit`/`native_decide`, standard axioms `[propext, Classical.choice, Quot.sound]` only):
+
+| Bundle | Problem | Result | Axioms | SHA-256 (`.lean`) |
+| --- | --- | --- | --- | --- |
+| [`keccak_cyclic_trace_hyperplane_mo512655/`](./keccak_cyclic_trace_hyperplane_mo512655/) | MathOverflow #512655 (Keccak $\chi$ Cyclic Trace Hyperplane) | **Proved** YES for all odd $n \ge 1$ and all nonzero $b \in \mathbb{Z}_2^n$ (1,997 lines: Trace–Walsh identity, $\chi$ bijectivity, and 4-rule single-zero-run spanning of $U_c$) | `[propext, Classical.choice, Quot.sound]` | `17f67610...` |
+
 ## Release `v1.13.0` (2026-12-30) — Three New Pure Lean 4 `v4.33.1` Resolutions
 
 All three bundles below are standalone Pure Lean 4 `v4.33.1` (zero external imports, `0` errors, `0` warnings, `0` `sorry`/`admit`/`native_decide`, standard axioms `[propext, Classical.choice, Quot.sound]` only):

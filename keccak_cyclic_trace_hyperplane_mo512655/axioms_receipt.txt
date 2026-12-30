@@ -1,0 +1,18 @@
+# Lean 4 Kernel Verification Receipt
+Date: 2026-12-30
+Target: MathOverflow #512655 (Keccak Cyclic Trace Hyperplane Theorem)
+URL: https://mathoverflow.net/questions/512655/does-the-support-of-a-cyclic-trace-of-2-times2-sign-matrices-always-span-a-hyp
+Author: Shlok Bendkule (ORCID: 0009-0004-8376-4387, GitHub: l4rp7)
+
+Toolchain: leanprover/lean4:v4.33.1
+Lean Version: Lean (version 4.33.1, x86_64-unknown-linux-gnu, commit 819816b2e0a3bf405af45ae5c7af2491d8f5bee6, Release)
+Command: elan run leanprover/lean4:v4.33.1 lean keccak_cyclic_trace_hyperplane_mo512655.lean
+External Dependencies: None (Pure Lean 4, 0 Mathlib imports)
+Lines of Code: 1997
+Exit Code: 0
+Errors: 0
+Warnings: 0
+Forbidden Tokens (sorry / admit / custom axiom / native_decide / implemented_by): 0
+
+Verbatim `#print axioms` Output:
+'KeccakCyclicTrace.mathoverflow_512655' depends on axioms: [propext, Classical.choice, Quot.sound]
