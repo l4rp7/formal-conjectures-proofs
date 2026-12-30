@@ -1,0 +1,12 @@
+Toolchain: Lean (version 4.33.1, x86_64-unknown-linux-gnu, commit 819816b2e0a3bf405af45ae5c7af2491d8f5bee6, Release)
+Command: elan run leanprover/lean4:v4.33.1 lean finite_pointed_magma_splitting_mo488758.lean
+Exit Code: 0
+Verified At: 2026-12-29T20:49:00+05:30
+
+Verbatim Output:
+'FinitePointedMagmaSplitting.mo488758_finite_pointed_magma_splitting' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'FinitePointedMagmaSplitting.mse5127941_no_nontrivial_isolated_element' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]

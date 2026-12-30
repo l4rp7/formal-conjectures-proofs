@@ -1,6 +1,16 @@
 <p align="center">
 
 
+## Release `v1.13.0` (2026-12-30) — Three New Pure Lean 4 `v4.33.1` Resolutions
+
+All three bundles below are standalone Pure Lean 4 `v4.33.1` (zero external imports, `0` errors, `0` warnings, `0` `sorry`/`admit`/`native_decide`, standard axioms `[propext, Classical.choice, Quot.sound]` only):
+
+| Bundle | Problem | Result | Axioms | SHA-256 (`.lean`) |
+| --- | --- | --- | --- | --- |
+| [`graffiti_pc_174_disproof/`](./graffiti_pc_174_disproof/) | Graffiti.pc #174 (Written on the Wall II #174) | **Disproved** via unbounded infinite counterexample family $H_k$ (smallest $n = 28$) | `[propext, Classical.choice, Quot.sound]` | `6a81a0bc...` |
+| [`apollonian_second_eigenvalue/`](./apollonian_second_eigenvalue/) | MathOverflow #516405 (Apollonian Networks $	heta_2(G_m)$) | **Proved** $\lim_{m	o\infty} 	heta_2(G_m)/2^{m/2} = \sqrt{2}$ (2,726 lines, codimension-1 Collatz–Wielandt + 2D orthogonal star bound) | `[propext, Classical.choice, Quot.sound]` | `d6327758...` |
+| [`finite_pointed_magma_splitting_mo488758/`](./finite_pointed_magma_splitting_mo488758/) | MathOverflow #488758 & Math.SE #5127941 | **Proved** YES (MO #488758) / NO nontrivial isolated elements (Math.SE #5127941) via Tree Pumping Lemma + $\mathbb{Z}/(2L)\mathbb{Z}$ | `[propext, Classical.choice, Quot.sound]` | `b5c8e34e...` |
+
 ## Release `v1.12.0` (2026-12-29) — Four New Pure Lean 4 `v4.33.1` Resolutions & Formalizations
 
 All four bundles below are standalone Pure Lean 4 `v4.33.1` (zero external imports, `0` errors, `0` warnings, `0` `sorry`/`admit`/`native_decide`, standard axioms only):
