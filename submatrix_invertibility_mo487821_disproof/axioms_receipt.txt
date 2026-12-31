@@ -1,0 +1,17 @@
+Toolchain: Lean (version 4.33.1, x86_64-unknown-linux-gnu, commit 819816b2e0a3bf405af45ae5c7af2491d8f5bee6, Release)
+File: submatrix_invertibility_mo487821_disproof.lean (938 lines)
+Exit Code: 0
+Errors: 0
+Warnings: 0
+Cheat Audit (sorry/admit/custom axiom/native_decide/implemented_by in code): 0 matches
+Verified Date: 2026-12-30
+
+#print axioms output:
+'MO487821.gf32_is_field' depends on axioms: [propext, Quot.sound]
+'MO487821.M_k1_invertible' depends on axioms: [propext, Quot.sound]
+'MO487821.M_k2_invertible' depends on axioms: [propext, Quot.sound]
+'MO487821.M_k3_invertible' depends on axioms: [propext, Quot.sound]
+'MO487821.M_rank_3' depends on axioms: [propext, Quot.sound]
+'MO487821.refute_mo_487821_scaled' depends on axioms: [propext, Quot.sound]
+'MO487821.refute_mo_487821_literal' depends on axioms: [propext, Quot.sound]
+'MO487821.mo_487821_r2_holds' depends on axioms: [propext, Quot.sound]

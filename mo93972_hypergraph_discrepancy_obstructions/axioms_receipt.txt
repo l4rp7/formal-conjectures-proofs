@@ -1,0 +1,18 @@
+Pure Lean 4 Kernel Verification Receipt
+=======================================
+File: mo93972_hypergraph_discrepancy_obstructions.lean
+Lines: 1465
+Bytes: 75011
+SHA-256: 7e9afdbe89f5148c767affb6819f22c29bb1e7f48ebc48c3c80174e6bd72751c
+Toolchain: Lean (version 4.33.1, x86_64-unknown-linux-gnu, commit 819816b2e0a3bf405af45ae5c7af2491d8f5bee6, Release)
+Dependencies: ZERO (Pure Lean 4 core; zero Mathlib, zero external packages)
+Exit Code: 0
+Errors: 0
+Warnings: 0
+Cheat-Token Audit (comment-stripped regex: sorry|admit|axiom|native_decide|implemented_by|unsafe): 0 hits
+
+Verbatim `#print axioms` Output:
+'MO93972.universal_minority_degree_obstruction' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MO93972.mo93972_stronger_disproof' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MO93972.mo93972_parametric_k1_disproof' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MO93972.mo93972_parametric_k2_disproof' depends on axioms: [propext, Classical.choice, Quot.sound]

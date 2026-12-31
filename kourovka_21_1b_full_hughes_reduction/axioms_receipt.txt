@@ -1,0 +1,15 @@
+Pure Lean 4 Kernel Verification Receipt
+=======================================
+Date (UTC): 2026-12-30
+Toolchain: leanprover/lean4:v4.33.1 (zero external dependencies, zero Mathlib)
+File: kourovka_21_1b_full_hughes_reduction.lean
+Lines: 1320
+SHA-256: 7fa44cb25ec1cc00533fac7bc1b715c90bec92cbd6d37fe939143dd5d020701d
+Exit Code: 0
+Warnings / Errors: 0
+Comment-Stripped Cheat Audit: {"sorry": 0, "admit": 0, "axiom": 0, "native_decide": 0, "implemented_by": 0, "unsafe": 0}
+
+Verbatim `#print axioms` Output:
+'Kourovka21_1b.kourovka_21_1b_full_hughes_reduction' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Kourovka21_1b.dihedral8_sharpness_witness' does not depend on any axioms
+'Kourovka21_1b.frobenius72_composite_n4_witness' does not depend on any axioms

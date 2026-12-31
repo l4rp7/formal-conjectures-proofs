@@ -1,0 +1,22 @@
+Lean 4 Kernel Verification Receipt
+==================================
+Timestamp (UTC): 2026-12-31T05:26:00Z
+Toolchain: Lean (version 4.33.1, x86_64-unknown-linux-gnu, commit 819816b2e0a3bf405af45ae5c7af2491d8f5bee6, Release)
+File: ouyang_restricted_sumsets_all_primes.lean
+Lines: 1763
+SHA-256: 91a83f570c0c967b3835cf22f2807082edb6be5f4460ec0ef9c44283d1b00744
+Exit Code: 0
+Errors: 0
+Warnings: 0
+External Dependencies: None (Pure Lean 4 core only; zero Mathlib)
+Cheat Scan (comment-stripped regex: sorry|admit|axiom|native_decide|implemented_by|unsafe): 0 hits
+
+Verbatim `#print axioms` Output:
+'OuyangRestrictedSumsets.pollard_theorem_subcritical' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OuyangRestrictedSumsets.ouyang_pollard_all_primes' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OuyangRestrictedSumsets.ouyang_card_B_le_three' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OuyangRestrictedSumsets.cauchy_davenport' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OuyangRestrictedSumsets.ouyang_small_image_le_two' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OuyangRestrictedSumsets.ouyang_two_element_rigidity' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OuyangRestrictedSumsets.ouyang_sidon_all_primes' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OuyangRestrictedSumsets.two_element_obstruction_family' depends on axioms: [propext, Classical.choice, Quot.sound]

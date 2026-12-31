@@ -1,6 +1,19 @@
 <p align="center">
 
 
+## Release `v1.15.0` (2026-12-31) — Six New Pure Lean 4 `v4.33.1` Resolutions & Breakthroughs
+
+All six bundles below are standalone Pure Lean 4 `v4.33.1` (zero external imports, zero Mathlib, `0` errors, `0` warnings, `0` `sorry`/`admit`/`native_decide`, standard axioms only):
+
+| Bundle | Problem | Result | Axioms | SHA-256 (`.lean`) |
+| --- | --- | --- | --- | --- |
+| [`kourovka_21_2_psl2_even/`](./kourovka_21_2_psl2_even/) | Kourovka Notebook Problem 21.2 (M. Amiri, 2026) | **Proved** for the entire infinite family $\mathrm{PSL}(2, 2^f)$ ($f \ge 2$) and all abelian simple groups $C_p$, plus 8 general structural obstructions & concrete $\mathbb{F}_4$ ($A_5$), $\mathbb{F}_8$ ($\mathrm{PSL}(2,8)$) instantiations (4,744 lines; zero CFSG, zero Sylow, zero character theory) | `[propext, Classical.choice, Quot.sound]` | `ceb2cebc...` |
+| [`ouyang_restricted_sumsets_all_primes/`](./ouyang_restricted_sumsets_all_primes/) | Ouyang (2025) Conjecture 1.13 (`arXiv:2503.09121`) | **Partial Breakthrough** — Zero-Mathlib Pure Lean 4 proof of Pollard's Theorem (1974), unconditional all-prime bound $|A +_f B| \ge |A| + |B| - \Theta(\sqrt{|B|})$, complete resolution for all primes $p$ and $|B| \le 3$, plus 2-element obstruction (1,763 lines) | `[propext, Classical.choice, Quot.sound]` | `91a83f57...` |
+| [`mo93972_hypergraph_discrepancy_obstructions/`](./mo93972_hypergraph_discrepancy_obstructions/) | MathOverflow #93972 (Andrew D. King, 2012) | **Disproved** stronger sub-question ($k=4, t=2$) via 16-vertex 9-regular $K_{7,9} \cup 3K_3$ & parametric family $P(k)$ at $k=1, 2$, plus universal minority-degree obstruction theorem (1,465 lines) | `[propext, Classical.choice, Quot.sound]` | `7e9afdbe...` |
+| [`kourovka_21_1b_full_hughes_reduction/`](./kourovka_21_1b_full_hughes_reduction/) | Kourovka Notebook Problem 21.1(b) (Abdollahi–Soleimani Malekan, 2022) | **Partial Breakthrough** — Full-Hughes structural reduction ($H_n(L) = L$ for $L = H \rtimes_\beta C_n$, $[G:H] \le K$, $1 - r_n(H,\beta) \le K(1 - r_n(G,\alpha))$) plus concrete sharpness witnesses (1,320 lines) | `[propext, Classical.choice, Quot.sound]` | `7fa44cb2...` |
+| [`submatrix_invertibility_mo487821_disproof/`](./submatrix_invertibility_mo487821_disproof/) | MathOverflow #487821 (Leading Submatrix Minors) | **Disproved** at $r=3, q=32$ (both literal & Will Sawin's column-scaled form) via Segre translation oval $(1, x, x^4)^T$ over $\mathbb{F}_{32} = \mathbb{F}_2[t]/(t^5+t^2+1)$, plus proof that $r=2$ holds (938 lines) | `[propext, Quot.sound]` | `e2bc805f...` |
+| [`parity_separated_conj_10_3_i/`](./parity_separated_conj_10_3_i/) | Alanazi–Kalita–Mahanta–Saikia Conjecture 10.3(i) (`arXiv:2611.38934v1`) | **Proved** $q_{eu}^{od,(A)}(n) > 5\,q_{od}^{eu,(A)}(n)$ for all even $n \ge 2$ purely combinatorially via staircase + pure-even decomposition | `[propext, Classical.choice, Quot.sound]` | `f45e5f9c...` |
+
 ## Release `v1.14.0` (2026-12-30) — Pure Lean 4 `v4.33.1` Resolution of MathOverflow #512655
 
 Standalone Pure Lean 4 `v4.33.1` proof (zero external imports, `0` errors, `0` warnings, `0` `sorry`/`admit`/`native_decide`, standard axioms `[propext, Classical.choice, Quot.sound]` only):
@@ -56,7 +69,7 @@ All four bundles below are standalone Pure Lean 4 `v4.33.1` (zero external impor
 
 <p align="center">
   <a href="lean-toolchain"><img src="https://img.shields.io/badge/Lean-4.33.1-0F172A?style=flat-square&logoColor=7DD3FC" alt="Lean 4.33.1" /></a>
-  <a href="https://doi.org/10.5281/zenodo.25102078"><img src="https://img.shields.io/badge/Release_v1.11.0-Zenodo_10.5281%2Fzenodo.24713497-1D4ED8?style=flat-square" alt="Zenodo v1.8.0 DOI 10.5281/zenodo.25102078" /></a>
+  <a href="https://doi.org/10.5281/zenodo.25102078"><img src="https://img.shields.io/badge/Release_v1.15.0-Zenodo_10.5281%2Fzenodo.24713497-1D4ED8?style=flat-square" alt="Zenodo v1.8.0 DOI 10.5281/zenodo.25102078" /></a>
   <a href="https://github.com/daniel-munro/leaps-in-bounds/pull/478"><img src="https://img.shields.io/badge/leaps--in--bounds_PR_%23478-MERGED-059669?style=flat-square" alt="leaps-in-bounds PR #478 MERGED" /></a>
   <a href="https://aixiv.online/abs/2612.03871"><img src="https://img.shields.io/badge/aiXiv-2612.03871v2-B91C1C?style=flat-square" alt="aiXiv:2612.03871v2" /></a>
   <a href="https://aixiv.online/abs/2612.03872"><img src="https://img.shields.io/badge/aiXiv-2612.03872v2-B91C1C?style=flat-square" alt="aiXiv:2612.03872v2" /></a>

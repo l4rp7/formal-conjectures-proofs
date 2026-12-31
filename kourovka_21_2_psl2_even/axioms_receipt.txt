@@ -1,0 +1,19 @@
+Lean Toolchain: leanprover/lean4:v4.33.1
+Lean (version 4.33.1, x86_64-unknown-linux-gnu, commit 819816b2e0a3bf405af45ae5c7af2491d8f5bee6, Release)
+Verified At (UTC): 2026-12-31T10:32:05Z
+Exit Code: 0 (0 errors, 0 warnings, 0 sorry, 0 custom axioms, 0 Mathlib)
+
+'Kourovka21_2.kourovka_21_2_psl2_even' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Kourovka21_2.kourovka_21_2_of_psl2_even_partition' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Kourovka21_2.SL2.sl2_finfield2_order_partition' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Kourovka21_2.kourovka_21_2_prime_order' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Kourovka21_2.kourovka_21_2_A5' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Kourovka21_2.kourovka_21_2_PSL2_8' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Kourovka21_2.strongDom_card_eq' depends on axioms: [propext, Quot.sound]
+'Kourovka21_2.strongDom_map_one' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Kourovka21_2.strongDom_spectrum_subset' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Kourovka21_2.strongDom_prime_set_eq' depends on axioms: [propext, Quot.sound]
+'Kourovka21_2.strongDom_prime_graph_subgraph' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Kourovka21_2.strongDom_upper_set_bound' depends on axioms: [propext, Quot.sound]
+'Kourovka21_2.strongDom_torsion_ge' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Kourovka21_2.strongDom_psi_pow_le' depends on axioms: [propext, Classical.choice, Quot.sound]
