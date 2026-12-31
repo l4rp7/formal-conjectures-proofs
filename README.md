@@ -92,7 +92,7 @@ All proofs below compile with **zero `sorry`**, **zero warnings**, and **standar
 <!-- LATEST_RELEASES_END -->
 
 <!-- WAVE_1_START -->
-## Wave 1 Verified Additions (`v1.8.0`, updated 2026-12-12)
+## Verified Additions (`v1.8.0`, updated 2026-12-12)
 
 Autonomous multi-track verified campaign release authored by **Shlok Bendkule** (`l4rp7`, ORCID `0009-0004-8376-4387`; Zenodo `v1.8.0` DOI [`10.5281/zenodo.25102078`](https://doi.org/10.5281/zenodo.25102078)): **56 Critic-verified (`CRITIC_PASS`) artifacts** across **7 external boards** — comprising **6 analytic/exact Erdős & OEIS results**, **42 strict new extremal records + 2 explicit recurrence certificates** (`W(4,10)`, `W(6,10)`), and **6 sorry-free Lean 4 modules** (48 public declarations / 39 `#print axioms`-audited headline theorems), published across three publicly listed aiXiv preprints ([`2612.03871v2`](https://aixiv.online/abs/2612.03871), [`2612.03872v2`](https://aixiv.online/abs/2612.03872), [`2612.03873v4`](https://aixiv.online/abs/2612.03873)).
 
