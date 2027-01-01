@@ -1,0 +1,14 @@
+Toolchain: Lean (version 4.33.1, x86_64-unknown-linux-gnu, commit 819816b2e0a3bf405af45ae5c7af2491d8f5bee6, Release)
+Command: ELAN_TOOLCHAIN=leanprover/lean4:v4.33.1 lean prescribed_degree_parity_bipartite_rank.lean
+Timestamp (UTC): 2026-12-31T23:56:13Z
+---
+'PrescribedDegreeParity.conj_4_1_iff_odd_graphs' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PrescribedDegreeParity.completeGraph_exact_tightness' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PrescribedDegreeParity.odd_graph_even_admissible_partition' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PrescribedDegreeParity.bipartite_one_sided_completion' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PrescribedDegreeParity.bipartite_f_oe_ge_half_sides' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PrescribedDegreeParity.bipartite_f_oe_ge_rank' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PrescribedDegreeParity.bipartite_full_rank_proves_conj_4_1' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PrescribedDegreeParity.bipartite_f_oe_ge_half_sub_two_rank' depends on axioms: [propext, Classical.choice, Quot.sound]
+---
+Exit Code: 0

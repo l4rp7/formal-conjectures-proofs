@@ -1,6 +1,16 @@
 <p align="center">
 
 
+## Release `v1.16.0` (2027-01-01) — Three New Pure Lean 4 `v4.33.1` Breakthroughs
+
+All three bundles below are standalone Pure Lean 4 `v4.33.1` (zero external imports, zero Mathlib, `0` errors, `0` warnings, `0` `sorry`/`admit`/`native_decide`, standard axioms only):
+
+| Bundle | Problem | Result | Axioms | SHA-256 (`.lean`) |
+| --- | --- | --- | --- | --- |
+| [`kourovka_19_82_fitting_height/`](./kourovka_19_82_fitting_height/) | Kourovka Notebook Problem 19.82 (P. Shumyatsky) | **Partial Breakthrough** — Zero-CFSG resolution of $h^*(G) \le 2$, constrained $h^*(G) = 3$, and semisimple non-trivial component-permutation $h^*(G) = 3$ via exact truncation equivalence, zero-Sylow constrained lifting & Schmidt solubility (4,066 lines) | `[propext, Classical.choice, Quot.sound]` | `80ae43c5...` |
+| [`prescribed_degree_parity_bipartite_rank/`](./prescribed_degree_parity_bipartite_rank/) | Ai–Guo–Gutin–Hao–Yeo Conjecture 4.1 (`arXiv:2509.01428v2`) | **Partial Breakthrough** — Exact odd-graph reduction, Gallai–Sutner complement partition, and bipartite $\mathbb{F}_2$-rank triple lower bound ($f_{oe}(G) \ge \lceil n/4 \rceil$, $f_{oe}(G) \ge k$, $f_{oe}(G) + 2k \ge \lceil n/2 \rceil$) (2,978 lines) | `[propext, Classical.choice, Quot.sound]` | `aec9c722...` |
+| [`barely_lonely_runners_sum_triple/`](./barely_lonely_runners_sum_triple/) | Yi–Gill–Kim–Bu Conjecture 1.20 (`arXiv:2610.40694v3`) | **Partial Breakthrough** — Hybrid Head-Interval + Lacunary Tail bridge at threshold $1/n$ (and general $p/q$), divisibility & dilated modular middle-third obstructions, and exact `ArchimedeanOrderedField` closed-cover boundary certificates for $\{1,2,6,11\}$ and $\{1,2,3,4\}$ (1,462 lines) | `[propext, Classical.choice, Quot.sound]` | `cb5bb370...` |
+
 ## Release `v1.15.0` (2026-12-31) — Six New Pure Lean 4 `v4.33.1` Resolutions & Breakthroughs
 
 All six bundles below are standalone Pure Lean 4 `v4.33.1` (zero external imports, zero Mathlib, `0` errors, `0` warnings, `0` `sorry`/`admit`/`native_decide`, standard axioms only):

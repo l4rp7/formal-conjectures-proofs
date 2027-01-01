@@ -1,0 +1,33 @@
+=== Toolchain ===
+Lean (version 4.33.1, x86_64-unknown-linux-gnu, commit 819816b2e0a3bf405af45ae5c7af2491d8f5bee6, Release)
+
+=== Kernel Verification & #print axioms ===
+'Kourovka19_82.fitting_mulNormal' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Kourovka19_82.kourovka_19_82_truncation_equiv' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Kourovka19_82.kourovka_19_82_constrained_lifting' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Kourovka19_82.isNilpotent_of_central_quotient' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Kourovka19_82.non_nilpotent_has_solvable_height_two' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Kourovka19_82.kourovka_19_82_height_le_two' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Kourovka19_82.kourovka_19_82_constrained_h3_solvable_quotient' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Kourovka19_82.kourovka_19_82_constrained_h3_of_lifted_schmidt' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Kourovka19_82.kourovka_19_82_minimal_counterexample_h_ge_3' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Kourovka19_82.kourovka_19_82_minimal_counterexample_soluble_quotient' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Kourovka19_82.kourovka_19_82_minimal_counterexample_center_trivial' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Kourovka19_82.kourovka_19_82_minimal_counterexample_indecomposable' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Kourovka19_82.coprime_commute_in_nilpotent' depends on axioms: [propext]
+'Kourovka19_82.kourovka_19_82_semisimple_component_perm' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+Exit code: 0
+Lines: 4066
+Forbidden tokens (sorry/admit/axiom/native_decide/implemented_by/unsafe/partial):
+NONE (0 matches)

@@ -1,0 +1,27 @@
+# Lean 4 Kernel Verification & Axioms Receipt
+Date: 2027-01-01
+Toolchain: leanprover/lean4:v4.33.1
+Lean (version 4.33.1, x86_64-unknown-linux-gnu, commit 819816b2e0a3bf405af45ae5c7af2491d8f5bee6, Release)
+
+## Command
+ELAN_TOOLCHAIN=leanprover/lean4:v4.33.1 lean barely_lonely_runners_sum_triple.lean
+
+## Output
+'BarelyLonelyRunners.AOF.rational_witness_implies_real' depends on axioms: [propext, Quot.sound]
+'BarelyLonelyRunners.AOF.mlLeReal_of_half_interval' depends on axioms: [propext, Quot.sound]
+'BarelyLonelyRunners.divisibility_obstruction' depends on axioms: [propext, Quot.sound]
+'BarelyLonelyRunners.divisibility_obstruction_n' depends on axioms: [propext, Quot.sound]
+'BarelyLonelyRunners.dilated_modular_lower_bound' depends on axioms: [propext, Quot.sound]
+'BarelyLonelyRunners.dilated_modular_middle_third' depends on axioms: [propext, Quot.sound]
+'BarelyLonelyRunners.dilated_modular_middle_third_n' depends on axioms: [propext, Quot.sound]
+'BarelyLonelyRunners.interval_sum_free_sharp_bound' depends on axioms: [propext, Quot.sound]
+'BarelyLonelyRunners.interval_sum_free_conjecture_1_20' depends on axioms: [propext, Quot.sound]
+'BarelyLonelyRunners.hybrid_interval_lacunary_general' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BarelyLonelyRunners.hybrid_interval_lacunary_conjecture_1_20' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'BarelyLonelyRunners.pure_lacunary_conjecture_1_20' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BarelyLonelyRunners.sharp_boundary_1_2_6_11' depends on axioms: [propext, Quot.sound]
+'BarelyLonelyRunners.barely_lonely_1_2_3_4' depends on axioms: [propext, Quot.sound]
+
+Exit Code: 0

@@ -1,6 +1,6 @@
 schema_version: "1.0"
-version: "1.14.0"
-date_released: "2026-12-04"
+version: "1.16.0"
+date_released: "2027-01-01"
 doi: "10.5281/zenodo.24713498"
 title: "Kernel-Verified Lean 4.33.1 Proofs and Open Conjecture Resolutions"
 authors:
